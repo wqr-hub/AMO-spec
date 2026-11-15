@@ -3,6 +3,7 @@
 ## Unreleased / English-only public content and trilingual README
 
 - Converted all Git-tracked copy, templates, comments, and documentation to English.
+- Added a `Homiuno (Home Inventory AI)` reference implementation section to `amo.home` with application scenarios, Core mapping, end-to-end flow, and non-certification boundaries.
 - Kept English, Simplified Chinese, and Traditional Chinese only in `README.md`.
 - Promoted the English Core V0.2.0 text to the canonical `specification/AMO-Core.md`.
 - Removed obsolete archive copies; V0.1.1 remains available in Git history.

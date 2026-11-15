@@ -121,6 +121,13 @@ class RepositoryStructureTests(unittest.TestCase):
         self.assertIn("- Status: Draft", rfc)
         self.assertIn("0.2.0", profiles)
 
+    def test_home_reference_implementation_is_documented(self):
+        home = (ROOT / "extensions/home/README.md").read_text(encoding="utf-8")
+        self.assertIn("Reference Implementation Example: Homiuno", home)
+        self.assertIn("first production-oriented reference implementation candidate", home)
+        self.assertIn("not a certified implementation", home)
+        self.assertIn("amo.home:ADJUST_INVENTORY", home)
+
     def test_placeholder_directories_removed(self):
         removed = [
             "schemas/agent",
