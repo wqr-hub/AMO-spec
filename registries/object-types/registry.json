@@ -11,7 +11,7 @@
       "namespace": "amo.core",
       "status": "ACTIVE",
       "since": "0.2.0",
-      "spec": "specification/AMO-Core.md#43-对象类型"
+      "spec": "specification/AMO-Core.md#43-object-types"
     },
     {
       "id": "amo.home:FAMILY",

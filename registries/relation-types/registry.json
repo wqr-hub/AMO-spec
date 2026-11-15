@@ -4,14 +4,14 @@
   "status": "PUBLIC_PREVIEW",
   "maintainer": "AMO project maintainers (preview responsibility)",
   "entries": [
-    {"id": "amo.core:RELATED_TO", "name": "Related To", "description": "General semantic association.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-标准关系类型"},
-    {"id": "amo.core:CONTAINS", "name": "Contains", "description": "The source contains the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-标准关系类型"},
-    {"id": "amo.core:PART_OF", "name": "Part Of", "description": "The source is part of the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-标准关系类型"},
-    {"id": "amo.core:LOCATED_IN", "name": "Located In", "description": "The source is located in the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-标准关系类型"},
-    {"id": "amo.core:OWNED_BY", "name": "Owned By", "description": "The source is owned by the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-标准关系类型"},
-    {"id": "amo.core:ASSOCIATED_WITH", "name": "Associated With", "description": "General association between objects.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-标准关系类型"},
-    {"id": "amo.core:DEPENDS_ON", "name": "Depends On", "description": "The source depends on the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-标准关系类型"},
-    {"id": "amo.core:REFERENCES", "name": "References", "description": "The source references the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-标准关系类型"},
+    {"id": "amo.core:RELATED_TO", "name": "Related To", "description": "General semantic association.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-standard-relation-types"},
+    {"id": "amo.core:CONTAINS", "name": "Contains", "description": "The source contains the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-standard-relation-types"},
+    {"id": "amo.core:PART_OF", "name": "Part Of", "description": "The source is part of the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-standard-relation-types"},
+    {"id": "amo.core:LOCATED_IN", "name": "Located In", "description": "The source is located in the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-standard-relation-types"},
+    {"id": "amo.core:OWNED_BY", "name": "Owned By", "description": "The source is owned by the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-standard-relation-types"},
+    {"id": "amo.core:ASSOCIATED_WITH", "name": "Associated With", "description": "General association between objects.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-standard-relation-types"},
+    {"id": "amo.core:DEPENDS_ON", "name": "Depends On", "description": "The source depends on the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-standard-relation-types"},
+    {"id": "amo.core:REFERENCES", "name": "References", "description": "The source references the target.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#73-standard-relation-types"},
     {"id": "amo.home:BELONGS_TO_FAMILY", "name": "Belongs To Family", "description": "A Home object belongs to a family data boundary.", "namespace": "amo.home", "status": "PUBLIC_PREVIEW", "since": "0.1.0", "version": "0.1.0", "spec": "extensions/home/README.md", "manifest": "extensions/home/extension.json"}
   ]
 }

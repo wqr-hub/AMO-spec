@@ -12,7 +12,8 @@ INTERNAL = ROOT / "internal"
 SKILL_ROOT = ROOT / ".agents/skills/amo-project-maintainer"
 LINK_TO_INTERNAL = re.compile(r"\]\([^)]*(?:^|/)internal/")
 LOCAL_ABSOLUTE_PATH = re.compile(r"(?:/Users/|/Volumes/)[^\s`)]+")
-PRICE_MARKERS = re.compile(r"(?:¥|CNY|RMB|人民币)\s*\d")
+PRICE_MARKERS = re.compile(r"(?:¥|CNY|RMB)\s*\d")
+HAN_CHARACTERS = re.compile(r"[\u3400-\u9fff]")
 PUBLIC_DIRS = {
     ".agents", ".github", "LICENSES", "examples", "extensions", "proposals",
     "registries", "schemas", "sdk", "specification", "tests", "tools",
@@ -60,6 +61,15 @@ def main():
         for path in tracked_paths:
             if path == "internal" or path.startswith("internal/"):
                 errors.append(f"tracked internal path: {path}")
+            if path == "README.md":
+                continue
+            candidate = ROOT / path
+            try:
+                text = candidate.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            if HAN_CHARACTERS.search(text):
+                errors.append(f"non-README tracked text contains Han characters: {path}")
 
     status = run("git", "status", "--porcelain=v1", "--untracked-files=all")
     if status.returncode == 0:

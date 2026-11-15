@@ -1,39 +1,39 @@
 # AMO Package Specification
 
-- 状态：Not specified
-- 相关 Core：§17.3、§21、§27.3
-- 相关 RFC：[RFC-0004](../proposals/RFC-0004-package-format.md)
+- Status: Not specified
+- Related Core: §17.3, §21, §27.3
+- Related RFC: [RFC-0004](../proposals/RFC-0004-package-format.md)
 
-## 1. 当前状态
+## 1. Current Status
 
-AMO Core V0.2.0 尚未定义正式 `.amo` Package 格式。`examples/home/household.json` 只是对象集合测试夹具，不是 Package、传输协议或归档格式。
+AMO Core V0.2.0 does not define a formal `.amo` Package. `examples/home/household.json` is only an object collection fixture, not a Package, transport protocol, or archive.
 
-应用现有的 `.amo` 2.0 包属于应用格式，不能仅改版本常量就声明为 Core Package。
+An application's existing `.amo` 2.0 format is not an AMO Package merely because its version constant changed.
 
-## 2. 未来 Package 必须覆盖
+## 2. Required Future Coverage
 
-- 归档布局、Manifest 和媒体资源寻址。
-- Core、对象 Schema、扩展和 Action 的版本声明。
-- 文件数量、总大小、解压体积和压缩比限制。
-- 校验和、完整性验证、发布者身份与可选签名。
-- 可选加密、密钥管理和解密失败行为。
-- 路径规范化、符号链接、可执行内容和 MIME 类型处理。
-- 导入事务、零写入或补偿结果、幂等重试和恢复。
-- 身份、关系、未知字段、未知扩展和原始时间的保真。
-- 迁移报告、数据损失披露和隐私过滤。
+- Archive layout, Manifest, and media resource addressing.
+- Core, object schema, extension, and Action version declarations.
+- File count, total size, extracted size, and compression-ratio limits.
+- Checksums, integrity verification, publisher identity, and optional signatures.
+- Optional encryption, key management, and decryption failure behavior.
+- Path normalization, symlinks, executable content, and MIME type handling.
+- Import transaction, zero-write or compensating results, retry, and recovery.
+- Identity, relation, unknown-field, unknown-extension, and original-time fidelity.
+- Migration reports, data-loss disclosure, and privacy filtering.
 
-## 3. 导入安全基线
+## 3. Import Security Baseline
 
-实现处理任何包时应至少防范路径遍历、格式错误 JSON、解压炸弹、超大文件、恶意扩展和标识符冲突。对象数据 **MUST** 按不可信数据处理，不能被自动执行。
+Implementations must defend against path traversal, malformed JSON, archive bombs, oversized files, hostile extensions, and identifier conflicts. Object data MUST be treated as untrusted and cannot execute automatically.
 
-校验和只能检测意外变化，不能单独证明发布者身份。没有签名验证时不得声称包来源可信。
+A checksum detects accidental change but cannot prove publisher identity. Without signature verification, a package cannot be claimed as publisher-authenticated.
 
-## 4. 完成门槛
+## 4. Completion Criteria
 
-RFC-0004 被接受前，仓库只提供对象集合示例和迁移报告样例。正式 Package 规范至少需要：
+Before RFC-0004 is accepted, this repository provides only object collection examples and migration samples. A formal Package specification needs:
 
-1. 机器可验证 Manifest Schema。
-2. 规范的导入/导出成功与错误语义。
-3. 安全测试夹具。
-4. 至少两个实现的可移植性验证。
-5. 对未知字段、未知扩展和未解析引用的保真证据。
+1. A machine-validated Manifest schema.
+2. Defined success and error semantics for import/export.
+3. Security fixtures.
+4. Portability evidence from at least two implementations.
+5. Fidelity evidence for unknown fields, unknown extensions, and unresolved references.

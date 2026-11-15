@@ -1,31 +1,31 @@
-# amo.home Profiles 提案
+# amo.home Profiles Proposal
 
-- 状态：Draft
-- 目标扩展版本：`amo.home 0.2.0`（建议，尚未发布）
-- 相关 RFC：[RFC-0008](../../../proposals/RFC-0008-home-0.2-profiles.md)
+- Status: Draft
+- Target extension version: `amo.home 0.2.0` (proposed, not released)
+- Related RFC: [RFC-0008](../../../proposals/RFC-0008-home-0.2-profiles.md)
 
-Home Profiles 用于表达家庭领域可选能力，同时保持 `amo.home 0.1.0` 的 FAMILY、SPACE、ITEM_INSTANCE、库存、位置与写 Action 契约不变。
+Home Profiles express optional household capabilities while preserving the existing `amo.home 0.1.0` family, space, item, inventory, location, and write-Action contract.
 
-## Profile
+## Profiles
 
-| Profile | 文档 | 草案 Schema | 目的 |
+| Profile | Document | Draft Schemas | Purpose |
 |---|---|---|---|
-| Memory | [memory-profile.md](memory-profile.md) | `schemas/extensions/home/memory.schema.json` | 家庭记忆分类、确认、撤回和范围 |
-| Query | [query-profile.md](query-profile.md) | `schemas/extensions/home/query-request.schema.json`、`query-result.schema.json` | 只读空间内容、寻物和来源区分 |
-| Observation | [observation-profile.md](observation-profile.md) | `schemas/extensions/home/observation.schema.json` | 图像 Asset/Region 与物品观察 |
+| Memory | [memory-profile.md](memory-profile.md) | `schemas/extensions/home/memory.schema.json` | Household memory classification, confirmation, withdrawal, and scope |
+| Query | [query-profile.md](query-profile.md) | `schemas/extensions/home/query-request.schema.json`, `query-result.schema.json` | Read-only space contents, item location, and source distinction |
+| Observation | [observation-profile.md](observation-profile.md) | `schemas/extensions/home/observation.schema.json` | Image Asset/Region item observation |
 
-## 支持模型
+## Support Model
 
-- Profile 是可选能力，不要求所有家庭应用实现聊天、图像识别或向量检索。
-- 实现应声明支持的 Profile 和子集，而不是声称“完整 Home 0.2.0”。
-- 旧 `0.1.0` Reader 可以保留未知 Profile 字段，但不能执行未知 Action 或把 Profile 数据当库存权威值。
-- Profile 版本与 Core、对象 `schema_version`、应用 Package 和实现版本是不同版本轴。
-- Profile 草案中的能力名称在输入、输出和授权规则稳定前不进入正式注册表。
+- Profiles are optional capabilities. Not every household application needs chat, image recognition, or vector search.
+- Implementations declare supported Profiles and subsets instead of claiming complete `amo.home 0.2.0` support.
+- An older `0.1.0` Reader may preserve unknown Profile fields but must not execute unknown Actions or treat Profile data as authoritative inventory.
+- Profile versions are separate from Core, object `schema_version`, application Package, and implementation versions.
+- Draft Profile capability names do not enter the formal registry until inputs, outputs, and authorization rules stabilize.
 
-## 核心语义
+## Core Boundaries
 
-- 记忆不是库存，位置记忆不是实时 `LOCATED_IN`。
-- 查询不是写入，查询结果必须区分当前状态、确认记忆和相似候选。
-- 撤回共享不是删除实体；墓碑与访问撤回分别表达。
-- 名称不是身份，同名空间不得按名称合并。
-- 记录引用必须保留稳定 ID、方向、来源和未解析状态。
+- Memory is not inventory, and location memory is not a live `LOCATED_IN` relation.
+- A query is not a write. Results distinguish current state, confirmed memory, and similarity candidates.
+- Sharing revocation is not entity deletion. Tombstones and access withdrawal are distinct.
+- Names are not identity. Same-name spaces must not be merged by name.
+- Record references preserve stable IDs, direction, provenance, and unresolved status.

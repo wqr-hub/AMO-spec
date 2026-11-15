@@ -1,36 +1,34 @@
-# RFC-0006：同步机制
+# RFC-0006: Synchronization
 
-- 状态：Draft
-- 优先级：P1
-- 相关条款：Core §5.6、§6.4、§11、§27.4
+- Status: Draft
+- Priority: P1
+- Related clauses: Core §5.6, §6.4, §11, §27.4
 
-## 问题
+## Problem
 
-多设备与跨应用同步需要因果顺序、冲突解决、删除传播和恢复语义。对象版本号不足以单独表达关系图或扩展数据的并发修改。
+Multi-device and cross-application synchronization needs causal ordering, conflict resolution, deletion propagation, and recovery. Object version alone cannot express concurrent changes to relation graphs or extension data.
 
-## 当前提案
+## Current Proposal
 
-- 保留稳定对象、关系、Event 和 tombstone 身份。
-- 明确对象状态、关系和扩展的冲突粒度。
-- 删除和身份合并必须可传播且不可被旧副本静默恢复。
-- 未解析引用和未知扩展在同步后仍保留方向、属性和来源。
-- 同步不强制某一种 CRDT 算法。
-- 对象版本与传输游标/序列号分离；增量游标过期不等于实体删除。
-- 删除墓碑、隐私撤回、共享访问撤回和业务归档分别表达。
-- 拒绝旧状态复活；全量恢复必须声明一致截止点。
-- 撤回共享应清理共享检索索引和附件访问，但不自动删除合法私有副本。
+- Preserve stable object, relation, Event, and tombstone identities.
+- Define conflict granularity for object state, relations, and extensions.
+- Deletion and identity merge propagate and cannot be silently restored by stale replicas.
+- Unknown extensions and unresolved references preserve direction, properties, and provenance.
+- Synchronization does not mandate a specific CRDT.
+- Object version is separate from transport cursor/sequence. Expired increments do not mean entity deletion.
+- Tombstone, privacy withdrawal, sharing-access withdrawal, and business archival are separate states.
+- Full recovery declares a consistent cutoff, and sharing withdrawal cleans shared indexes and attachment access without deleting valid private copies.
 
-## 待决问题
+## Open Questions
 
-- 因果元数据、设备时钟偏差和排序依据。
-- 合并策略、用户确认和审计事件。
-- Policy 撤销与离线 Action 的交互。
-- 加密数据、密钥轮换和跨租户同步边界。
-- PRIVATE 数据经授权同步或加密备份的条件，以及撤回传播。
+- Causal metadata, device clock skew, and ordering.
+- Merge strategy, user confirmation, and audit Events.
+- Policy revocation and offline Actions.
+- Authorized synchronization or encrypted backup of PRIVATE data and withdrawal propagation.
+- Encryption, key rotation, and cross-tenant boundaries.
 
-## 验收
+## Acceptance
 
-- 并发修改、删除恢复、关系冲突和身份合并有可复现测试。
-- 未知数据和未解析引用不会因同步丢失。
-- 同步状态能解释冲突处理结果。
-- 多设备恢复、墓碑、撤回和共享索引清理有可复现家庭场景。
+- Concurrent modification, deletion recovery, relation conflict, identity merge, and sharing-index cleanup have reproducible tests.
+- Unknown data and unresolved references are not lost.
+- Synchronization state explains conflict outcomes.

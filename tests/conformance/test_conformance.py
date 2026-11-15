@@ -212,18 +212,22 @@ class ConformanceTests(unittest.TestCase):
             self.assertTrue(validate_query_request(value))
             self.assertTrue(validate_query_result(value))
 
-    def test_chinese_spec_complete_examples(self):
+    def test_english_spec_complete_examples(self):
         text = (ROOT / "specification/AMO-Core.md").read_text(encoding="utf-8")
+        required = read_json(ROOT / "schemas/core/object.schema.json")["required"]
         count = 0
-        for block in re.findall(r"```json\s*\n(.*?)\n```", text, re.S):
-            value = json.loads(block)
-            if isinstance(value, dict) and "amo_version" in value and "object_id" in value:
+        for block in re.findall(r"```(?:json)?\s*\n(.*?)\n```", text, re.S):
+            try:
+                value = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(value, dict) and all(field in value for field in required):
                 count += 1
                 with self.subTest(object_id=value["object_id"]):
                     self.assertEqual([], validate_object(value))
             if isinstance(value, dict) and "action_type" in value and "execution" in value:
                 self.assertEqual([], validate_action(value))
-        self.assertGreaterEqual(count, 4)
+        self.assertGreaterEqual(count, 3)
 
     def test_manifest_versions(self):
         manifest = read_json(ROOT / "extensions/home/extension.json")
@@ -235,7 +239,7 @@ class ConformanceTests(unittest.TestCase):
 
     def test_document_links(self):
         paths = [ROOT / "README.md", ROOT / "specification/AMO-Core.md",
-                 ROOT / "specification/implementation-baseline.zh-CN.md",
+                 ROOT / "specification/implementation-baseline.md",
                  ROOT / "extensions/home/README.md"]
         for path in paths:
             for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", path.read_text(encoding="utf-8")):

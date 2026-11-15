@@ -1,33 +1,33 @@
-# RFC-0002：Action Contract
+# RFC-0002: Action Contract
 
-- 状态：Draft
-- 优先级：P0
-- 相关条款：Core §8、§9、§15、§19
+- Status: Draft
+- Priority: P0
+- Related clauses: Core §8, §9, §15, §19
 
-## 问题
+## Problem
 
-Agent 与应用需要共享可审计、可授权、可重试的操作契约，而不是依赖应用特定命令或客户端自证审批。
+Agents and applications need an auditable, authorized, retryable operation contract instead of application-specific commands or client-asserted approval.
 
-## 当前提案
+## Current Proposal
 
-- 请求包含稳定 Action ID、命名空间类型、目标、可信 Actor、输入、前置条件和执行模式。
-- `PROPOSE`、`VALIDATE` 不提交业务状态；`EXECUTE` 重新检查授权、版本和审批。
-- 写操作使用 `expected_version`，检查与写入处于同一原子边界。
-- 成功写操作推进一次版本并返回新版本及 Event ID。
-- 幂等键绑定作用域和规范载荷指纹；同键异载荷返回 `IDEMPOTENCY_CONFLICT`。
-- 客户端 `APPROVED` 不构成可信审批。
-- 只读 Query、Memory 检索和 Observation 读取不属于写 Action，不保留执行许可，也不推进对象版本。
+- A request contains a stable Action ID, namespaced type, target, trusted Actor, input, preconditions, and execution mode.
+- `PROPOSE` and `VALIDATE` do not commit business state. `EXECUTE` checks authorization, version, and approval again.
+- Writes use `expected_version`; check and write share an atomic boundary.
+- A successful write increments the version once and returns the new version and Event ID.
+- Idempotency keys bind to scope and a canonical payload fingerprint. A different payload under the same key returns `IDEMPOTENCY_CONFLICT`.
+- Client `APPROVED` status is not trusted approval.
+- Read-only queries, Memory retrieval, and Observation reads are not write Actions. They do not retain execution permission or advance versions.
 
-## 待决问题
+## Open Questions
 
-- 幂等键保留 TTL、跨设备作用域和过期重试建议。
-- 长时间运行 Action 的轮询、取消和恢复模型。
-- 批量 Action、跨多个对象的事务和补偿语义。
-- Action 发现和传输协议是否进入 Core 或独立 Agent 规范。
+- Recommended TTL, cross-device scope, and expired-retry behavior for idempotency keys.
+- Polling, cancellation, and recovery for long-running Actions.
+- Batch Actions, multi-object transactions, and compensation.
+- Whether Action discovery and transport belong in Core or a separate Agent specification.
 
-## 验收
+## Acceptance
 
-- 授权拒绝、版本冲突、幂等冲突和重复副作用均有行为测试。
-- 业务提交与结果记录间的崩溃可恢复。
-- 审批变化或载荷变化会阻止旧审批复用。
-- 查询或读取失败不能被记录为成功写 Action 或实体删除。
+- Authorization denial, version conflict, idempotency conflict, and duplicate side effects have behavior tests.
+- Recovery works after a failure between business commit and result recording.
+- Approval or payload changes prevent reuse of old approval.
+- A failed query or read cannot be recorded as a successful write or entity deletion.

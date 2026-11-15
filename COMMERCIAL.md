@@ -1,86 +1,86 @@
 # AMO Commercial Model
 
-状态：已采纳的商业模式，非当前收费承诺。当前仓库尚未开放付费计划、认证报名或商业合同入口。
+Status: Adopted commercial model, not a current pricing commitment. The repository does not yet offer paid plans, certification enrollment, or commercial contract intake.
 
-AMO 采用 **Open Standard, Open Ecosystem**：标准开放，商业价值来自更高可靠性、效率、部署和官方保障。
+AMO follows **Open Standard, Open Ecosystem**: the standard is open, and commercial value comes from greater reliability, efficiency, deployment, and official assurance.
 
-## 核心原则
+## Core Principles
 
-- AMO Core、Schema、基础 Validator 和基础测试集允许个人、团队及企业免费使用，包括商业产品。
-- AMO 不向使用 Core 收取“入场费”。
-- 付费对象是额外工具、企业服务、托管部署、官方审核和品牌权益。
-- 商业收入不得削弱规范开放性、社区评审或认证标准的可复核性。
-- 认证不能等同于购买；企业应能通过公开测试集自行证明兼容性。
-- 付费不能购买通过结论；公开测试、准确自测声明和官方认证必须保持可区分。
+- AMO Core, schemas, the baseline Validator, and baseline test suites are free for individuals, teams, and companies, including commercial products.
+- AMO does not charge an entry fee for using Core.
+- Paid offerings are additional tools, enterprise services, hosted deployment, official review, and brand rights.
+- Commercial revenue must not weaken standards openness, community review, or the reproducibility of certification criteria.
+- Certification is not equivalent to purchase. Companies can use the public test suite to prove compatibility themselves.
+- Payment cannot buy a passing result. Public tests, accurate self-declarations, and official certification must remain distinct.
 
-## 三层商业体系
+## Three Commercial Layers
 
 ### 1. AMO Open Core
 
-永久免费：
+Free:
 
-- Core Specification 与公开专题规范。
-- JSON Schema 和基础离线 Validator。
-- Object、Identity、State、Relation、Capability、Policy。
-- Evidence、Event、Memory、Embedding Reference。
-- Domain Extension 规范与基础 fixtures。
-- 基础一致性和互操作测试集。
+- The Core Specification and public topic specifications.
+- JSON schemas and the baseline offline Validator.
+- Object, Identity, State, Relation, Capability, and Policy.
+- Evidence, Event, Memory, and Embedding Reference.
+- Domain Extension rules and baseline fixtures.
+- Baseline conformance and interoperability tests.
 
-允许任何个人、团队或企业用于商业产品。许可见 [LICENSE](LICENSE)。
+Any individual, team, or company may use these in commercial products. See [LICENSE](LICENSE).
 
 ### 2. AMO Professional
 
-商业增值工具与服务：
+Commercial tools and services:
 
-- 企业级 Validator、TCK 和自动化一致性平台。
-- 高级 SDK、迁移 Converter、对象/关系/记录 Inspector。
-- 私有化部署、企业集成、审计和运维工具。
-- 架构咨询、定制 Domain Extension、迁移实施。
-- 技术支持、SLA、培训与联合调试。
+- Enterprise Validator, TCK, and automation platforms.
+- Advanced SDKs, migration Converter, and object/relation/record Inspector.
+- Private deployment, enterprise integration, audit, and operations tooling.
+- Architecture consulting, custom Domain Extensions, and migration delivery.
+- Technical support, SLAs, training, and joint debugging.
 
 ### 3. AMO Certified
 
-官方认证与品牌权益：
+Official certification and brand rights:
 
-- AMO Compatible 兼容性审核。
-- AMO Certified 产品认证。
-- 官方认证标识使用许可。
-- 认证证书、目录展示和合作伙伴计划。
-- 定期复审、版本升级复核和争议处理。
+- AMO Compatible review.
+- AMO Certified product certification.
+- Authorization to use official certification marks.
+- Certificates, catalog listings, and partner programs.
+- Periodic review, version-upgrade review, and dispute handling.
 
-详细规则见 [GOVERNANCE.md](GOVERNANCE.md)和 [TRADEMARK.md](TRADEMARK.md)。
+See [GOVERNANCE.md](GOVERNANCE.md) and [TRADEMARK.md](TRADEMARK.md).
 
-## 认证原则
+## Certification Principles
 
-1. 认证标准和测试范围公开可审查。
-2. 企业可使用公开测试集进行免费自测，并发布准确的兼容声明。
-3. 付费购买的是官方审核、复现、证书、复审和品牌使用权，不是“通过资格”。
-4. 认证不得因客户身份、付费金额或合作关系降低技术要求。
-5. 认证结果应列出 Core/扩展版本、测试范围、已知限制和有效期。
-6. 伪报、越权使用标识或未披露限制可导致认证暂停或撤销。
+1. Certification criteria and test scope are public and reviewable.
+2. Companies may use the public test suite for free self-testing and publish accurate compatibility statements.
+3. Payment covers official review, reproduction, certificates, review cycles, and brand usage; it does not buy "permission to pass."
+4. Customer identity, payment amount, or partnership must not lower technical requirements.
+5. Certification results must list Core and extension versions, test scope, known limitations, and validity.
+6. Misrepresentation, unauthorized mark usage, or undisclosed limitations may suspend or revoke certification.
 
-## 公开定价边界
+## Public Pricing Boundary
 
-- 当前不公布套餐价格、折扣、收入目标或企业报价。
-- 公开文档只说明免费范围、收费服务类型和认证原则。
-- 未定价格、成本、客户分层和商业假设属于内部规划，不进入仓库。
-- 未来价格只有在完成客户验证、成本测算、法务审查和交付能力确认后才能公开。
-- 正式报价必须单独声明版本、有效期、税费、SLA、交付范围、退款和续费条件。
+- The project does not currently publish plan prices, discounts, revenue targets, or enterprise quotes.
+- Public documents describe only the free scope, paid service types, and certification principles.
+- Tentative pricing, costs, customer segmentation, and commercial assumptions remain internal planning and do not enter the repository.
+- Future prices may be published only after customer validation, cost analysis, legal review, and delivery-capability confirmation.
+- A formal quote must state its version, validity period, taxes, SLA, delivery scope, refund policy, and renewal terms.
 
-## 收入方向
+## Revenue Directions
 
-| 方向 | 内容 | 前提 |
+| Direction | Content | Prerequisite |
 |---|---|---|
-| 认证 | 官方审核、证书、复审、品牌 | 公开标准、可复现测试 |
-| 企业工具 | Validator、TCK、迁移和诊断平台 | 与开放基础工具明确分层 |
-| Cloud / Enterprise | 托管同步、权限治理、审计和私有部署 | 安全与 Package/Agent 规范成熟 |
-| 技术服务 | 架构、扩展、迁移、支持和 SLA | 不改变 Core 许可 |
+| Certification | Official review, certificates, re-review, and brand rights | Public criteria and reproducible tests |
+| Enterprise tools | Validator, TCK, migration, and diagnostic platforms | Clear separation from open baseline tools |
+| Cloud / Enterprise | Hosted synchronization, permission governance, audit, and private deployment | Mature Package, Agent, Security, and Sync specifications |
+| Technical services | Architecture, extensions, migration, support, and SLAs | Must not change the Core license |
 
-## 当前不承诺
+## Current Non-Commitments
 
-- 不承诺具体发布日期、价格、服务等级或认证范围。
-- 不开放“付费即可获得兼容性”的流程。
-- 不把认证作为采用 AMO Core 的前提。
-- 不以商业合作替代 RFC、公开评审或维护者决策。
+- No specific release date, price, service level, or certification scope is promised.
+- The project does not offer a "pay to become compatible" process.
+- Certification is not required to adopt AMO Core.
+- Commercial relationships do not replace RFCs, public review, or maintainer decisions.
 
-商业合作不应影响规范技术判断；治理边界见 [GOVERNANCE.md](GOVERNANCE.md#商业与认证治理)。
+Commercial relationships must not influence technical standards decisions. See [GOVERNANCE.md](GOVERNANCE.md#commercial-and-certification-governance).

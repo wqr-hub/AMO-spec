@@ -1,17 +1,17 @@
 # AMO Validator
 
-预览 Validator 提供：
+The preview Validator provides:
 
-- 严格 JSON 读取：拒绝重复键和非有限数常量。
-- Core Object、Action Request 和 Action Result Schema 校验。
-- 带时区 RFC 3339 时间格式检查。
-- Home Family/Location 关系基数、空间环、跨家庭位置和投影检查。
-- Home Action 的最小版本、幂等键和输入检查。
-- 请求与成功结果的目标、版本推进和事件关联检查。
-- Memory、Event、Evidence、Asset、Region、Embedding、Observation 和 Query 的 Draft 记录检查。
-- Memory 确认条件、Event 时间/版本顺序、Region 坐标边界、Observation Region 身份和 Query 完整性语义。
+- Strict JSON reading with duplicate-key and non-finite-number rejection.
+- Core Object, Action Request, Action Result, and Draft record schema validation.
+- RFC 3339 timestamp validation with offsets.
+- Home family/location cardinality, space cycle, cross-family location, and projection checks.
+- Home Action minimum version, idempotency-key, and input checks.
+- Request/result target, version-increment, and Event-reference checks.
+- Draft checks for Memory, Event, Evidence, Asset, Region, Embedding, Observation, and Query.
+- Memory confirmation, Event time/version order, Region bounds, Observation Region identity, and Query completeness semantics.
 
-## 命令
+## Commands
 
 ```sh
 python tools/validator/validate.py --kind object examples/core/object.json
@@ -25,8 +25,8 @@ python tools/validator/validate.py --kind query-result examples/home/query-resul
 python tools/validator/validate.py --kind observation examples/home/observation.json
 ```
 
-`--allow-unresolved` 只适用于 bundle，允许外部关系目标尚未载入。该模式会打印警告，因为图完整性和写入安全尚未建立。
+`--allow-unresolved` applies only to bundles and permits external relation targets to be absent. It prints a warning because graph completeness and write safety are not established.
 
-## 边界
+## Boundaries
 
-Validator 不执行 Policy 条件、审批验证、幂等存储、事务、并发或迁移。它通过 Schema 不能证明 Level 1/2/3 一致性，也不能证明 Action、Query 或 Observation 已获授权。
+The Validator does not execute Policy conditions, verify approval, persist idempotency, run transactions, test concurrency, or perform migrations. Schema success cannot prove Level 1, 2, or 3 conformance or that an Action, Query, or Observation is authorized.

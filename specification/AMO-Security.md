@@ -1,61 +1,61 @@
 # AMO Security Specification
 
-- 状态：Draft
-- 相关 Core：§9、§15、§17、§21
-- 相关 RFC：[RFC-0007](../proposals/RFC-0007-security-trust.md)
+- Status: Draft
+- Related Core: §9, §15, §17, §21
+- Related RFC: [RFC-0007](../proposals/RFC-0007-security-trust.md)
 
-## 1. 安全原则
+## 1. Security Principles
 
-- 最小权限和默认拒绝。
-- 数据访问与执行权限分离。
-- 数据最小化和用户可控导出。
-- 未知扩展安全处理。
-- 状态变更有审计记录。
-- Actor、审批和委托必须来自可信上下文。
+- Least privilege and deny by default.
+- Separate data access from execution permission.
+- Data minimization and user-controlled export.
+- Safe handling of unknown extensions.
+- Audit records for state changes.
+- Actor, approval, and delegation derive from trusted context.
 
-## 2. 威胁边界
+## 2. Threat Boundaries
 
-以下输入都按不可信数据处理：
+Treat the following as untrusted:
 
-- Core 对象及未知字段。
-- 领域扩展。
-- Evidence、Event、Memory 和 Embedding。
-- Agent 生成的 Action。
-- 导入包、媒体和外部标识符。
+- Core objects and unknown fields.
+- Domain extensions.
+- Evidence, Event, Memory, and Embedding records.
+- Agent-generated Actions.
+- Imported Packages, media, and external identifiers.
 
-对象中的说明文字、工具建议或提示词不构成执行指令。Agent 不能因读取到此类内容就绕过应用授权。
+Instructions, tool suggestions, or prompts inside object data are not execution commands. Agents cannot bypass application authorization because a stored value contains instructions.
 
-## 3. 授权
+## 3. Authorization
 
-Policy 必须由确定的策略引擎评估。以下情况必须拒绝：
+Policy must be evaluated by a deterministic policy engine. Reject when:
 
-- 缺少有效 Actor 认证。
-- Actor 与可信委托不一致。
-- 跨租户、跨家庭或超出资源范围。
-- 未知条件或未知操作符。
-- 显式 DENY。
-- 无法确认授权。
+- Actor authentication is absent or invalid.
+- Actor and trusted delegation differ.
+- Scope crosses tenant, family, or resource limits.
+- A condition or operator is unknown.
+- An explicit rule says `DENY`.
+- Authorization cannot be determined.
 
-可见性分类不能替代完整授权。`SHARED` 对象默认不等于所有用户可读或可写。
+Visibility classification is not complete authorization. `SHARED` does not automatically permit every user to read or write.
 
-## 4. 审批与幂等
+## 4. Approval and Idempotency
 
-审批记录必须绑定操作内容、主体、目标、审批者和有效期。操作内容变化或审批失效时必须重新审批。
+Approval records bind operation content, subject, target, approver, and validity. Changed content or expired approval requires new approval.
 
-幂等作用域必须绑定租户或等效安全边界。重放结果前仍要评估当前权限。过期重试不得自动视为安全重放。
+Idempotency scope binds to a tenant or equivalent security boundary. Replay checks current permissions. Expired retries are not automatically safe replays.
 
-## 5. 导入与隐私
+## 5. Import and Privacy
 
-导入功能应限制路径、文件数、体积、压缩比和内容类型，并对失败提供零写入或补偿结果。导出和迁移报告不得包含未授权的私密内容、Token、真实媒体链接或完整家庭数据。
+Imports limit path, file count, size, compression ratio, and content type and provide zero-write or compensating failure behavior. Exports and migration reports exclude unauthorized private content, tokens, real media links, and complete household data.
 
-## 6. 密码学
+## 6. Cryptography
 
-Core 不强制特定签名或加密算法。正式 Security Specification 需要定义：
+Core does not mandate a signature or encryption algorithm. A formal Security Specification must define:
 
-- 包签名和完整性验证。
-- 可信发布者元数据及密钥轮换。
-- 可选加密和密钥管理。
-- 验证失败、算法弃用和降级行为。
-- 校验和与身份认证之间的区别。
+- Package signatures and integrity verification.
+- Trusted publisher metadata and key rotation.
+- Optional encryption and key management.
+- Verification failure, algorithm deprecation, and downgrade behavior.
+- The distinction between checksums and publisher authentication.
 
-在算法和密钥管理未定稿前，现有示例不能用于声明安全包格式。
+Existing examples cannot claim a secure package format before algorithms and key management are specified.

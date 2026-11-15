@@ -1,36 +1,35 @@
-# RFC-0004：Package 格式
+# RFC-0004: Package Format
 
-- 状态：Draft
-- 优先级：P0
-- 相关条款：Core §17.3、§21、§27.3
+- Status: Draft
+- Priority: P0
+- Related clauses: Core §17.3, §21, §27.3
 
-## 问题
+## Problem
 
-数据可移植性需要可验证的归档、Manifest、资源引用、完整性保护和失败恢复，而不是未定义的对象 JSON 数组。
+Portability requires a verifiable archive, Manifest, resource references, integrity protection, and failure recovery, not an undefined JSON array.
 
-## 当前提案
+## Current Proposal
 
-- Package 包含 Manifest、Core 对象、扩展载荷、媒体和迁移报告。
-- Manifest 声明 Core、Schema、扩展、Action 和格式版本。
-- 导入限制文件数、大小、解压体积、压缩比、路径和 MIME 类型。
-- 导入失败提供零写入或明确补偿结果。
-- 未知字段、未知扩展、稳定 ID、关系和原始时间必须保留。
-- 校验和不能替代发布者签名。
-- Package 必须能携带独立 Memory、Evidence、Event、Asset、Region 和 Embedding Reference，并区分对象、关系与记录计数。
-- Asset 使用内容地址和显式资源引用；Region 不得伪装成仅允许 object ID 的 Core Relation。
-- 导入失败或部分资源缺失必须报告未解析引用和数据损失，不能仅凭对象 Schema 通过宣称完整可移植。
+- A Package contains a Manifest, Core objects, extension payloads, media, and migration reports.
+- The Manifest declares Core, schema, extension, Action, and format versions.
+- Import limits file count, total size, extracted size, compression ratio, paths, and MIME types.
+- Import failure produces zero writes or an explicit compensating result.
+- Unknown fields, extensions, stable IDs, relations, and original time semantics are preserved.
+- Checksums do not replace publisher signatures.
+- A Package can carry independent Memory, Evidence, Event, Asset, Region, and Embedding Reference records and reports object, relation, and record counts separately.
+- Asset uses content addressing and explicit resource references. Region must not be disguised as a Relation field intended only for object IDs.
+- Missing assets or partial resources produce unresolved-reference and data-loss reports; schema success alone cannot prove portability.
 
-## 待决问题
+## Open Questions
 
-- 默认是否使用 ZIP，是否允许其他归档容器。
-- Manifest 路径、媒体寻址和去重规则。
-- 签名、加密、密钥轮换和算法弃用。
-- 部分导入、分片、断点恢复和重复导入语义。
-- Asset/Region 坐标转换、媒体寻址、去重和包内资源完整性。
+- Default ZIP use and other archive containers.
+- Manifest paths, media addressing, deduplication, and Asset/Region coordinate conversion.
+- Signatures, encryption, key rotation, and algorithm deprecation.
+- Partial import, chunking, resumable import, and repeated import.
 
-## 验收
+## Acceptance
 
-- 安全导入测试覆盖路径遍历和解压炸弹。
-- 两个实现完成含未知数据的往返。
-- 迁移报告能识别未解析引用、冲突和数据损失。
-- 包含独立记录、未知 Profile 和缺失媒体的往返测试。
+- Security tests cover path traversal and archive bombs.
+- Two implementations round-trip unknown data.
+- Migration reports identify unresolved references, conflicts, and data loss.
+- Independent records, unknown Profiles, and missing media are included in round-trip testing.

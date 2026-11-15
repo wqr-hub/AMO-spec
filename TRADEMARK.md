@@ -1,41 +1,41 @@
 # AMO Trademark Policy
 
-状态：Draft 政策。AMO 名称、Logo 和认证标识的正式注册状态、申请主体和地域范围仍待发布前确认。
+Status: Draft policy. The registration status, applicant, and geographic scope for the AMO name, logo, and certification marks remain subject to confirmation before public launch.
 
-本政策独立于 [LICENSE](LICENSE)。CC BY 4.0 和 Apache License 2.0 不授予使用 AMO 名称、Logo、认证徽章或其他品牌标识的权利。
+This policy is independent of [LICENSE](LICENSE). CC BY 4.0 and Apache License 2.0 do not grant rights to use the AMO name, logo, certification badge, or other brand identifiers.
 
-## 允许的指称性使用
+## Permitted Referential Use
 
-在事实准确且不暗示官方背书的前提下，可以：
+When statements are accurate and do not imply official endorsement, you may:
 
-- 说明产品“使用 AMO Core V0.2.0”或“实现 amo.home 0.1.0”。
-- 在技术文章、比较、培训和接口文档中引用 AMO 名称和规范链接。
-- 使用文字描述兼容范围、已测试版本和已知限制。
+- State that a product uses AMO Core V0.2.0 or implements `amo.home 0.1.0`.
+- Quote the AMO name and specification links in technical articles, comparisons, training, and interface documents.
+- Describe compatibility scope, tested versions, and known limitations in text.
 
-指称性使用必须与实际测试和声明一致。不得写成“AMO 认证”或使用官方徽章。
+Referential use must match actual testing and declarations. It must not claim "AMO Certified" status or use official badges.
 
-## 需要授权的使用
+## Uses Requiring Authorization
 
-以下用途需要单独书面授权：
+Written authorization is required for:
 
-- AMO Logo、图标、认证徽章和官方视觉资产。
-- “AMO Certified”“AMO Compatible Certified”等官方认证名称。
-- 暗示与 AMO 维护者存在合作、赞助、官方推荐或认证关系的表述。
-- 将 AMO 名称用于产品名、公司名、域名、应用市场名称或付费培训品牌。
-- 认证合作伙伴、审核机构或官方生态目录身份。
+- AMO logos, icons, certification badges, and official visual assets.
+- Official names such as "AMO Certified" and "AMO Compatible Certified".
+- Statements implying partnership, sponsorship, official recommendation, or certification by AMO maintainers.
+- Use of AMO in a product name, company name, domain, app-market name, or paid training brand.
+- Certification partner, audit-body, or official catalog identities.
 
-## 兼容声明与认证
+## Compatibility Claims and Certification
 
-- “通过公开测试集”只是技术结果，不等于官方认证。
-- 官方认证必须列出 Core/扩展版本、测试范围、限制和有效期。
-- 认证标识仅可由授权产品在有效期内、声明范围内使用。
-- 产品变更、测试失效、未披露限制或误导性宣传可导致暂停或撤销授权。
-- 认证撤销不等于撤销 Core 许可；采用开放标准仍然免费。
+- Passing a public test suite is a technical result, not official certification.
+- Official certification must list Core and extension versions, test scope, limitations, and validity.
+- Certified marks may be used only by authorized products within their active scope and validity period.
+- Product changes, failed tests, undisclosed limitations, or misleading promotion may suspend or revoke authorization.
+- Revoking certification does not revoke the Core license. Adopting the open standard remains free.
 
-## 无默示许可
+## No Implied Permission
 
-- 购买商业服务或通过认证不会获得规范所有权或技术否决权。
-- 赞助、咨询或商业合作不自动授予 Logo 或认证标识使用权。
-- 第三方商标归其各自权利人所有。
+- Purchasing a commercial service or obtaining certification grants no ownership of the specification or technical veto power.
+- Sponsorship, consulting, or commercial partnership does not automatically grant logo or certification-mark rights.
+- Third-party trademarks belong to their respective owners.
 
-正式发布前，维护者应补充注册信息、授权申请流程、联系人、地域和争议处理条款。
+Before public launch, maintainers must add registration information, an authorization-request process, contact details, geographic scope, and dispute terms.

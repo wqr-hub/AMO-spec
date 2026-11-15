@@ -1,31 +1,31 @@
-# 安全策略
+# Security Policy
 
-## 报告安全问题
+## Reporting Security Issues
 
-不要通过公开 Issue 披露可利用漏洞、私密家庭数据、凭据、未修复的导入绕过或可复现的攻击载荷。
+Do not disclose exploitable vulnerabilities, private household data, credentials, unresolved import bypasses, or reproducible attack payloads in a public Issue.
 
-仓库公开后，优先使用 GitHub Security Advisory 私密报告。当前预览阶段尚未配置专用安全邮箱；维护者应在正式公开发布前补齐联系渠道和响应时限。
+After the repository is public, prefer GitHub Security Advisory for private reporting. The preview currently has no dedicated security mailbox. Maintainers must add a contact channel and response expectations before public release.
 
-报告应包含受影响版本、攻击前提、影响范围、最小复现，以及是否涉及数据泄漏或未授权 Action。请删除真实个人信息和访问凭据。
+A report should include affected versions, attack prerequisites, impact, minimal reproduction, and whether it involves data exposure or unauthorized Actions. Remove real personal information and access credentials.
 
-## 安全边界
+## Security Boundaries
 
-- 导入对象、扩展、Evidence 和 Memory 都按不可信数据处理。
-- 对象中的文本或元数据不得被解释为可执行指令。
-- Capability 不授予权限；无法确认授权时必须拒绝。
-- 客户端提交的审批状态不是可信凭证。
-- 验证 Schema 通过不等于安全、授权或事务正确。
-- Package 导入需要限制文件数、解压体积、压缩比、路径和内容类型。
+- Imported objects, extensions, Evidence, and Memory are untrusted data.
+- Text or metadata in objects must not be interpreted as executable instructions.
+- Capability does not grant permission. Deny when authorization cannot be established.
+- Client-submitted approval status is not a trusted credential.
+- Schema validation does not prove security, authorization, or transaction correctness.
+- Package import must limit file count, extracted size, compression ratio, paths, and content types.
 
-## 范围内
+## In Scope
 
-- 未授权读取、修改、导出或重放。
-- Actor 伪造、跨租户或跨家庭访问。
-- 版本冲突、幂等键复用和部分提交导致的重复副作用。
-- 路径遍历、解压炸弹、格式错误包和恶意扩展。
-- 未知字段或扩展导致的数据丢失、执行或策略绕过。
-- 签名、校验和或发布者身份验证缺陷。
+- Unauthorized read, modification, export, or replay.
+- Actor forgery and cross-tenant or cross-family access.
+- Duplicate side effects from version conflicts, idempotency reuse, or partial commit.
+- Path traversal, archive bombs, malformed packages, and hostile extensions.
+- Data loss, execution, or policy bypass through unknown fields or extensions.
+- Signature, checksum, or publisher-identity verification flaws.
 
-## 披露与修复
+## Disclosure and Remediation
 
-维护者应先确认影响、准备修复和回归测试，再协调披露。涉及规范的缺陷可能同时需要规范勘误、Schema 更新和参考测试；不能只修改某一实现而不记录兼容性影响。
+Maintainers should confirm impact, prepare a fix and regression tests, and coordinate disclosure. A specification defect may require an erratum, schema update, and reference tests together. An implementation-only patch must still document compatibility impact.

@@ -1,36 +1,34 @@
 # AMO Synchronization Specification
 
-- 状态：Not specified
-- 相关 Core：§5.6、§6.4、§11、§27.4
-- 相关 RFC：[RFC-0006](../proposals/RFC-0006-synchronization.md)
+- Status: Not specified
+- Related Core: §5.6, §6.4, §11, §27.4
+- Related RFC: [RFC-0006](../proposals/RFC-0006-synchronization.md)
 
-## 1. 当前状态
+## 1. Current Status
 
-AMO Core V0.2.0 不强制 CRDT、操作日志、向量时钟或任何同步算法。`state.version` 只表达对象状态修订，不足以单独定义跨设备排序、合并或冲突解决。
+AMO Core V0.2.0 does not mandate CRDTs, operation logs, vector clocks, or any synchronization algorithm. `state.version` expresses object state revision but does not define cross-device ordering, merge, or conflict resolution.
 
-## 2. 需要保留的信息
+## 2. Information to Preserve
 
-同步实现应至少保留：
+- Stable object and relation identity.
+- Deletion tombstones and reasons.
+- Object state version.
+- Stable Event identity, time, Actor, and correlation.
+- Unknown fields and extensions with original semantics.
+- Direction and properties of unresolved relations.
+- Conflict source, resolution result, and audit record.
 
-- 稳定对象和关系身份。
-- 删除墓碑及删除原因。
-- 对象状态版本。
-- Event 稳定身份、时间、Actor 和关联标识。
-- 未知字段和未知扩展的原始语义。
-- 未解析关系的方向和属性。
-- 冲突来源、处理结果和审计记录。
+## 3. Future Specification Questions
 
-## 3. 未来规范问题
+- Conflict granularity for one object, relation graphs, Policy, and extension payloads.
+- Causal order, concurrent detection, and device clock skew.
+- Deletion, restoration, identity merge, and relation reconnection.
+- Idempotent import, duplicate Events, and partial recovery.
+- Synchronization of encrypted data and permission-revocation propagation.
+- Authorization semantics for offline changes when Policy versions change.
 
-- 单一对象、关系图、策略和扩展载荷的冲突粒度。
-- 因果顺序、并发检测和设备时钟偏差。
-- 删除、恢复、身份合并和关系重连语义。
-- 幂等导入、重复事件和部分同步恢复。
-- 加密数据上的同步与权限撤销传播。
-- 离线修改与 Policy 版本变化的授权语义。
+## 4. Temporary Implementation Boundary
 
-## 4. 临时实施边界
+Existing synchronization architecture may remain until this specification is finalized, but implementations must document conflict resolution and recovery semantics. A larger object version does not imply that the entire relation graph or all extension data is newer.
 
-在同步规范定稿前，实现可以保留现有同步架构，但必须明确其冲突解决和恢复语义。不得把“对象版本较大”直接等同于整个关系图或所有扩展数据都更新。
-
-跨设备传输仍应遵守数据所有权、导出授权和 Package 安全边界。当前仓库不提供同步测试套件。
+Cross-device transfer still follows data ownership, export authorization, and Package security boundaries. The repository does not yet provide a synchronization test suite.

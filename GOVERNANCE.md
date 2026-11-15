@@ -1,73 +1,73 @@
-# 治理
+# Governance
 
-AMO 目标是作为开放标准维护。治理过程应公开、可追踪，并明确区分规范决策、参考实现和认证状态。
+AMO is maintained as an open standard. Governance must be public and traceable and must distinguish standards decisions, reference implementations, and certification status.
 
-## 维护者职责
+## Maintainer Responsibilities
 
-AMO Maintainers 负责：
+AMO Maintainers are responsible for:
 
-- 评审 Core 与专题规范变更。
-- 管理版本、发布说明和兼容性声明。
-- 维护对象类型、关系、能力、证据、事件及扩展注册表。
-- 评审领域扩展与撤回建议。
-- 解决规范歧义并记录理由。
-- 维护一致性与互操作测试的范围。
-- 保持认证标准、测试范围和商业服务边界公开可审查。
+- Reviewing Core and topic specification changes.
+- Managing versions, release notes, and compatibility declarations.
+- Maintaining object, relation, capability, evidence, event, and extension registries.
+- Reviewing domain extensions and withdrawal proposals.
+- Resolving specification ambiguity with a recorded rationale.
+- Maintaining the scope of conformance and interoperability tests.
+- Keeping certification criteria, test scope, and commercial-service boundaries public and reviewable.
 
-当前预览版由 AMO 项目维护者承担临时责任。正式维护者名单、任期和冲突处理规则应在首个稳定版本前公布。
+The current preview is maintained under temporary AMO project responsibility. A formal maintainer roster, terms, and conflict-handling process must be published before the first stable release.
 
-## 决策原则
+## Decision Principles
 
-- 优先保护身份稳定性、数据所有权和前向兼容。
-- 不把某个应用、数据库、模型或传输协议固化为 Core 前提。
-- Capability、Policy 和 Approval 必须保持分离。
-- 安全默认拒绝；无法确认授权时不得执行 Action。
-- 未经验证的能力只能标记为 experimental。
-- 商业合作、认证收入或客户关系不得改变规范技术结论。
+- Protect identity stability, data ownership, and forward compatibility.
+- Do not make one application, database, model, or transport protocol a Core prerequisite.
+- Keep Capability, Policy, and Approval separate.
+- Deny by default; do not execute an Action when authorization cannot be established.
+- Mark unverified capabilities as experimental.
+- Commercial relationships, certification revenue, and customer relationships must not change technical standards conclusions.
 
-## RFC 流程
+## RFC Process
 
 ```text
-草案 -> 社区评审 -> 维护者评审 -> 接受 / 拒绝 -> 实施 -> 发布
+Draft -> Community Review -> Maintainer Review -> Accept / Reject -> Implement -> Release
 ```
 
-1. 在 `proposals/` 新增或修改 RFC，说明动机、范围、兼容性、安全影响、迁移方式和未决问题。
-2. 公开征集意见，至少保留一个可审查的评审周期。
-3. 维护者给出接受、修改后接受、延期或拒绝决定，并记录理由。
-4. 接受后同步修改规范、Schema、注册表、示例和测试。
-5. 只有发布版本和兼容性声明完成后，RFC 状态才改为 `Accepted` 或 `Implemented`。
+1. Add or update an RFC under `proposals/` with motivation, scope, compatibility, security impact, migration, and open questions.
+2. Request public feedback for at least one reviewable period.
+3. Maintainers record a decision to accept, accept with changes, defer, or reject, with rationale.
+4. After acceptance, update specifications, schemas, registries, examples, and tests together.
+5. Change an RFC to `Accepted` or `Implemented` only after the release and compatibility declaration are complete.
 
-规范文本中的 `MUST`、`SHOULD` 和 `MAY` 以 [Core §3](specification/AMO-Core.md#3-规范性术语) 为准。
+Normative `MUST`, `SHOULD`, and `MAY` wording follows [Core §3](specification/AMO-Core.md#3-normative-terminology).
 
-## 版本与兼容性
+## Versions and Compatibility
 
-- Core 使用 `MAJOR.MINOR.PATCH`。
-- MAJOR 表示不兼容的结构或语义变化。
-- MINOR 表示向后兼容的新增内容和可选字段。
-- PATCH 表示非破坏性修正。
-- 扩展使用独立版本和闭下界、开上界兼容范围。
-- 未测试的 Core 版本不得仅凭相近版本号列入 `tested_core_versions`。
+- Core uses `MAJOR.MINOR.PATCH`.
+- MAJOR indicates incompatible structural or semantic change.
+- MINOR indicates backward-compatible additions and optional fields.
+- PATCH indicates non-breaking corrections.
+- Extensions use independent versions and inclusive lower/exclusive upper compatibility ranges.
+- An untested Core version must not be listed in `tested_core_versions` merely because the version numbers are close.
 
-## 扩展注册
+## Extension Registration
 
-命名空间必须声明维护者、版本、兼容范围、对象类型、关系和能力。扩展进入注册表不等于通过安全审查。未知扩展必须作为数据保留，不能被 Core Reader 自动执行。
+Namespaces must declare maintainer, version, compatibility range, object types, relations, and capabilities. Registry entry does not mean security approval. Unknown extensions must be preserved as data and must not be executed by a Core Reader.
 
-## 商业与认证治理
+## Commercial and Certification Governance
 
-商业模式见 [COMMERCIAL.md](COMMERCIAL.md)，品牌规则见 [TRADEMARK.md](TRADEMARK.md)。
+See [COMMERCIAL.md](COMMERCIAL.md) for the commercial model and [TRADEMARK.md](TRADEMARK.md) for brand rules.
 
-- AMO Core 的商业使用保持免费；付费集中在企业工具、服务、托管、官方审核和品牌权益。
-- 认证标准、测试范围、版本要求和已知限制必须公开，企业可以自行复现测试。
-- 认证费用只能购买官方审核、复现、证书、复审和标识授权，不能购买通过结论。
-- 技术规范决策与认证商业决策分轨记录。发生利益冲突时，相关人员应披露并回避相应决策。
-- 认证必须声明有效期、支持范围和撤销条件；重大变更需要复审。
-- 认证合作方和审核机构应公开身份、职责和利益关系。
-- 商业服务可以独立终止，但不能撤回已按开放许可发布的 Core、Schema 或测试集许可。
+- Commercial use of AMO Core remains free. Paid offerings focus on enterprise tools, services, hosting, official review, and brand rights.
+- Certification criteria, test scope, version requirements, and known limitations must be public and reproducible by companies.
+- Certification fees may cover official review, reproduction, certificates, periodic review, and mark authorization. They must not buy a passing conclusion.
+- Standards decisions and certification commercial decisions follow separate records. Participants must disclose and recuse themselves from conflicts.
+- Certification must state validity, supported scope, and revocation conditions. Material changes require re-review.
+- Certification partners and review bodies must disclose identity, responsibilities, and conflicts of interest.
+- A commercial service may end independently, but it cannot withdraw licenses already granted under the open Core, schema, or baseline test licenses.
 
-## 发布与声明
+## Release and Claims
 
-发布说明至少记录规范版本、Schema 版本、示例修订、测试结果和已知限制。实现兼容声明必须列出实际测试过的版本、扩展、Action 和一致性级别；未验证内容标记为 experimental。
+Release notes must record specification versions, schema versions, example revisions, test results, and known limitations. Implementation compatibility declarations must list tested versions, extensions, Actions, and conformance levels. Unverified content must be marked experimental.
 
-## 公开反馈
+## Public Feedback
 
-一般规范讨论使用 GitHub Issues；安全敏感问题使用仓库 Security Advisory，详见 [SECURITY.md](SECURITY.md)。维护者应保留影响规范解释的重大讨论链接。
+General standards discussion uses GitHub Issues. Sensitive security reports use the repository Security Advisory process described in [SECURITY.md](SECURITY.md). Maintainers should retain links to material discussions that affect specification interpretation.

@@ -1,34 +1,33 @@
-# RFC-0005：Agent 接口
+# RFC-0005: Agent Interface
 
-- 状态：Draft
-- 优先级：P1
-- 相关条款：Core §15、§22、§27.2
+- Status: Draft
+- Priority: P1
+- Related clauses: Core §15, §22, §27.2
 
-## 问题
+## Problem
 
-AMO 定义对象与 Action 语义，但尚未定义 Agent 如何发现能力、协商版本、提交请求和跟踪长期任务。AMO 不寻求替代 MCP。
+AMO defines object and Action semantics but not how Agents discover capabilities, negotiate versions, submit requests, or track long-running work. AMO does not seek to replace MCP.
 
-## 当前提案
+## Current Proposal
 
-- 保持语义层与传输层分离。
-- Agent 可经 REST、MCP、本地接口或其他传输交换 AMO 结构。
-- 能力发现必须区分“支持”和“有权执行”。
-- Action 状态与错误结构保持一致。
-- 认证、委托和结果重放必须由接收方可信处理。
-- Query 是只读发现能力，结果必须区分当前状态、确认记忆和相似候选，并声明完整性。
-- 未授权、未同步和未知结果不能表述为实体不存在。
+- Keep semantic and transport layers separate.
+- Agents may exchange AMO structures through REST, MCP, local interfaces, or other transports.
+- Capability discovery must distinguish "supported" from "authorized."
+- Action status and error structures remain consistent.
+- Authentication, delegation, and result replay must use trusted receiver-side controls.
+- Query is read-only discovery. Results distinguish current state, confirmed memory, and similarity candidates and declare completeness.
+- Unauthorized, unsynchronized, and unknown outcomes must not be represented as entity absence.
 
-## 待决问题
+## Open Questions
 
-- 最小发现文档和能力协商格式。
-- 同步请求与异步任务的生命周期。
-- 取消、进度、部分结果和重试。
-- 传输安全、版本协商和 MCP 映射。
-- Home Query Profile 的发现方式、能力粒度和分页/快照一致性。
+- Minimum discovery document and capability negotiation format.
+- Synchronous and asynchronous task lifecycles.
+- Cancellation, progress, partial results, and retries.
+- Transport security, version negotiation, MCP mapping, and Home Query capability granularity.
 
-## 验收
+## Acceptance
 
-- 至少两种传输承载相同 Action 语义。
-- 未知能力、版本不兼容和传输失败可区分。
-- 传输层不能绕过 Policy、审批或幂等检查。
-- 查询调用不写入、不推进版本，也不保留执行许可。
+- At least two transports carry equivalent Action semantics.
+- Unknown capabilities, incompatible versions, and transport failures are distinguishable.
+- Transport cannot bypass Policy, approval, or idempotency.
+- Query invocations do not write, advance versions, or retain execution permission.

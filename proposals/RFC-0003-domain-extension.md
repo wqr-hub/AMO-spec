@@ -1,34 +1,34 @@
-# RFC-0003：领域扩展
+# RFC-0003: Domain Extensions
 
-- 状态：Draft
-- 优先级：P0
-- 相关条款：Core §14、§20
+- Status: Draft
+- Priority: P0
+- Related clauses: Core §14, §20
 
-## 问题
+## Problem
 
-行业数据不能持续堆入 Core，但扩展必须可识别、可版本化、可验证并保持未知数据安全。
+Industry data cannot keep expanding Core, yet extensions must remain identifiable, versioned, verifiable, and safe for unknown-data handling.
 
-## 当前提案
+## Current Proposal
 
-- 命名空间使用 `amo.<domain>` 并声明维护者。
-- Manifest 声明版本、Core 兼容范围、测试版本、对象类型、关系和能力。
-- 领域权威数据位于 `extensions[extension_id]`。
-- 未知扩展原位置保留，绝不自动执行。
-- 扩展升级必须提供迁移规则。
-- 领域可选能力应使用可独立发现和声明的 Profile；支持子集必须在兼容声明中列出。
-- 旧扩展版本保留原有 fixtures，不能只修改版本常量后覆盖。
+- Namespaces use `amo.<domain>` and declare a maintainer.
+- The Manifest declares version, Core compatibility, tested versions, object types, relations, and capabilities.
+- Domain authoritative data lives under `extensions[extension_id]`.
+- Unknown extensions stay in place and are never executed automatically.
+- Extension upgrades provide migration rules.
+- Optional capabilities use independently discoverable Profiles, and implementations declare subsets.
+- Old extension versions retain their fixtures; a version-constant change must not overwrite the previous artifacts.
 
-## 待决问题
+## Open Questions
 
-- Manifest JSON Schema、签名和注册审批流程。
-- 扩展所有权、撤销、转移和弃用。
-- 扩展能否定义投影，以及投影如何保持原子一致。
-- 扩展之间的依赖和冲突解析。
-- Profile 是否属于 Manifest 一级对象，以及如何表达单 Profile 版本和支持子集。
+- Manifest JSON Schema, signing, and registration review.
+- Ownership, revocation, transfer, and deprecation.
+- Whether extensions may define projections and how atomic consistency is maintained.
+- Dependency and conflict resolution.
+- Whether Profile is a first-class Manifest object and how Profile versions/subsets are declared.
 
-## 验收
+## Acceptance
 
-- 至少两个扩展可通过同一 Manifest 检查。
-- 未知扩展和未知字段往返不丢失。
-- 无效扩展载荷、版本冲突和依赖错误有结构化报告。
-- 未支持 Profile 被保留或明确报告，不导致合法 Core 对象整体拒绝。
+- At least two extensions pass the same Manifest checks.
+- Unknown extensions and fields round-trip without loss.
+- Invalid payloads, version conflicts, and dependency errors produce structured reports.
+- Unsupported Profiles are preserved or reported without rejecting a valid Core object.

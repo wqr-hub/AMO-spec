@@ -4,14 +4,14 @@
   "status": "PUBLIC_PREVIEW",
   "maintainer": "AMO project maintainers (preview responsibility)",
   "entries": [
-    {"id": "amo.core:OBJECT_CREATED", "name": "Object Created", "description": "An object was created.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-初始-core-事件类型"},
-    {"id": "amo.core:OBJECT_UPDATED", "name": "Object Updated", "description": "An object was updated.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-初始-core-事件类型"},
-    {"id": "amo.core:OBJECT_DELETED", "name": "Object Deleted", "description": "An object was deleted.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-初始-core-事件类型"},
-    {"id": "amo.core:OBJECT_ARCHIVED", "name": "Object Archived", "description": "An object was archived.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-初始-core-事件类型"},
-    {"id": "amo.core:RELATION_CREATED", "name": "Relation Created", "description": "A relation was created.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-初始-core-事件类型"},
-    {"id": "amo.core:RELATION_REMOVED", "name": "Relation Removed", "description": "A relation was removed.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-初始-core-事件类型"},
-    {"id": "amo.core:POLICY_UPDATED", "name": "Policy Updated", "description": "An object policy was updated.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-初始-core-事件类型"},
-    {"id": "amo.core:OBSERVATION_RECORDED", "name": "Observation Recorded", "description": "An observation was recorded.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-初始-core-事件类型"},
-    {"id": "amo.core:ACTION_EXECUTED", "name": "Action Executed", "description": "An Action was executed.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-初始-core-事件类型"}
+    {"id": "amo.core:OBJECT_CREATED", "name": "Object Created", "description": "An object was created.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-initial-core-event-types"},
+    {"id": "amo.core:OBJECT_UPDATED", "name": "Object Updated", "description": "An object was updated.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-initial-core-event-types"},
+    {"id": "amo.core:OBJECT_DELETED", "name": "Object Deleted", "description": "An object was deleted.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-initial-core-event-types"},
+    {"id": "amo.core:OBJECT_ARCHIVED", "name": "Object Archived", "description": "An object was archived.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-initial-core-event-types"},
+    {"id": "amo.core:RELATION_CREATED", "name": "Relation Created", "description": "A relation was created.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-initial-core-event-types"},
+    {"id": "amo.core:RELATION_REMOVED", "name": "Relation Removed", "description": "A relation was removed.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-initial-core-event-types"},
+    {"id": "amo.core:POLICY_UPDATED", "name": "Policy Updated", "description": "An object policy was updated.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-initial-core-event-types"},
+    {"id": "amo.core:OBSERVATION_RECORDED", "name": "Observation Recorded", "description": "An observation was recorded.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-initial-core-event-types"},
+    {"id": "amo.core:ACTION_EXECUTED", "name": "Action Executed", "description": "An Action was executed.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#113-initial-core-event-types"}
   ]
 }

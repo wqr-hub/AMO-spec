@@ -1,33 +1,33 @@
-# RFC-0001：对象身份
+# RFC-0001: Object Identity
 
-- 状态：Draft
-- 优先级：P0
-- 相关条款：Core §5、§18、§21
+- Status: Draft
+- Priority: P0
+- Related clauses: Core §5, §18, §21
 
-## 问题
+## Problem
 
-AMO 需要稳定、可全局区分且可迁移的对象身份，同时兼容现有应用的历史 ID。仅依赖数据库行号、名称匹配或新前缀会破坏引用和身份连续性。
+AMO needs stable, globally distinguishable, migratable object identity while accommodating historical IDs. Database row numbers, name matching, or forced new prefixes can break references and continuity.
 
-## 当前提案
+## Current Proposal
 
-- `object_id` 在相关身份空间内唯一，更新和移动不改变。
-- 推荐 `amo:<namespace>:<identifier>`，标识符部分使用 UUIDv7、ULID 或其他抗碰撞方案。
-- 不强制历史稳定 ID 改成新前缀。
-- 身份合并保留旧 ID、external IDs、关系、事件和证据来源。
-- 删除系统保留 tombstone 或等效删除标记。
-- AI 相似度未经策略许可不得覆盖已确认身份。
-- 显示名称不是身份。导入同名对象时必须保留独立 ID，不能按名称合并。
+- `object_id` is unique within its identity space and remains stable through updates and moves.
+- The recommended form is `amo:<namespace>:<identifier>`, using UUIDv7, ULID, or another collision-resistant identifier.
+- Historical stable IDs do not need a new prefix.
+- Identity merge preserves old IDs, external IDs, relations, Events, and Evidence provenance.
+- Deletion preserves a tombstone or equivalent marker.
+- AI similarity must not overwrite confirmed identity without policy permission.
+- Display names are not identities. Imported same-name objects retain distinct IDs.
 
-## 待决问题
+## Open Questions
 
-- 是否需要统一的全局命名空间注册机构？
-- 如何定义“相关身份空间”和跨租户冲突？
-- 合并后哪些 ID 作为主 ID，旧 ID 如何表达别名关系？
-- tombstone 的最小字段、保留期限和隐私删除如何协调？
+- Is a global namespace registry required?
+- How is the relevant identity space and cross-tenant conflict defined?
+- Which ID becomes primary after merge, and how are old IDs represented as aliases?
+- How do minimum tombstone fields, retention periods, and privacy erasure interact?
 
-## 验收
+## Acceptance
 
-- 同实体跨数据库迁移保持 `object_id`。
-- 新旧 ID 映射、引用重写和数据损失可审计。
-- 未知外部 ID 和嵌套身份元数据可无损保留。
-- 同家庭同名空间可并存，删除后同名重建获得新 ID。
+- Migration preserves `object_id` across databases.
+- Old-to-new ID mappings, reference rewrites, and data loss are auditable.
+- Unknown external IDs and nested identity metadata round-trip.
+- Same-name spaces coexist, and deleting then recreating one produces a new ID.

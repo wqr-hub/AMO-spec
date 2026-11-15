@@ -27,6 +27,7 @@ class RepositoryStructureTests(unittest.TestCase):
             "SECURITY.md",
             "CODE_OF_CONDUCT.md",
             "specification/AMO-Core.md",
+            "specification/implementation-baseline.md",
             "specification/AMO-Domain-Extension.md",
             "specification/AMO-Agent.md",
             "specification/AMO-Package.md",
@@ -67,10 +68,10 @@ class RepositoryStructureTests(unittest.TestCase):
 
     def test_canonical_spec_only(self):
         canonical = (ROOT / "specification/AMO-Core.md").read_text(encoding="utf-8")
-        self.assertIn("# AMO Core 核心规范 V0.2.0", canonical)
+        self.assertIn("# AMO Core Specification V0.2.0", canonical)
         self.assertGreater(len(canonical), 35_000)
-        self.assertIn("# 23. 建议的 GitHub 仓库结构", canonical)
-        self.assertIn("# 28. 结论", canonical)
+        self.assertIn("# 23. Proposed GitHub Repository Structure", canonical)
+        self.assertIn("# 28. Conclusion", canonical)
         self.assertFalse((ROOT / "AMO-Core-Specification-V0.2.0.zh-CN.md").exists())
 
     def test_all_json_files_are_strict_json(self):
@@ -117,8 +118,8 @@ class RepositoryStructureTests(unittest.TestCase):
         self.assertEqual("0.1.0", manifest["version"])
         profiles = (ROOT / "extensions/home/profiles/README.md").read_text(encoding="utf-8")
         rfc = (ROOT / "proposals/RFC-0008-home-0.2-profiles.md").read_text(encoding="utf-8")
-        self.assertIn("状态：Draft", profiles)
-        self.assertIn("- 状态：Draft", rfc)
+        self.assertIn("- Status: Draft", profiles)
+        self.assertIn("- Status: Draft", rfc)
         self.assertIn("0.2.0", profiles)
 
     def test_placeholder_directories_removed(self):
@@ -145,11 +146,11 @@ class RepositoryStructureTests(unittest.TestCase):
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         commercial = (ROOT / "COMMERCIAL.md").read_text(encoding="utf-8")
         trademark = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
-        self.assertIn("不限制", license_text)
-        self.assertIn("商业使用", license_text)
-        self.assertIn("认证不能等同于购买", commercial)
-        self.assertIn("不能购买通过结论", commercial)
-        self.assertIn("不授予使用 AMO 名称", trademark)
+        self.assertIn("does not restrict", license_text)
+        self.assertIn("commercial products", license_text)
+        self.assertIn("Certification is not equivalent to purchase", commercial)
+        self.assertIn("Payment cannot buy a passing result", commercial)
+        self.assertIn("do not grant rights to use the AMO name", trademark)
 
     def test_valid_and_invalid_examples(self):
         self.assertEqual([], validate_object(read_json(ROOT / "examples/core/object.json")))
@@ -222,6 +223,28 @@ class RepositoryStructureTests(unittest.TestCase):
             with self.subTest(document=path.relative_to(ROOT)):
                 self.assertNotIn("/Users/", text)
                 self.assertNotIn("/Volumes/", text)
+
+    def test_only_readme_contains_chinese(self):
+        chinese = re.compile(r"[\u3400-\u9fff]")
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or path.name.startswith("._"):
+                continue
+            if any(part in {".git", ".obsidian", "internal"} for part in path.parts):
+                continue
+            if path == ROOT / "README.md":
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            with self.subTest(document=path.relative_to(ROOT)):
+                self.assertIsNone(chinese.search(text))
+
+    def test_readme_has_three_language_versions(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("## English", readme)
+        self.assertIn("## \u7b80\u4f53\u4e2d\u6587", readme)
+        self.assertIn("## \u7e41\u9ad4\u4e2d\u6587", readme)
 
 
 if __name__ == "__main__":

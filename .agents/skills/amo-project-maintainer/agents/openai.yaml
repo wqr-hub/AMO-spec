@@ -1,5 +1,5 @@
 interface:
-  display_name: "AMO 工程维护"
+  display_name: "AMO Project Maintainer"
   short_description: "Keep public AMO content safe, consistent, and testable"
   default_prompt: "Use $amo-project-maintainer to update this AMO repository without leaking internal planning."
 policy:

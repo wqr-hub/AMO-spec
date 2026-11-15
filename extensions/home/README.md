@@ -1,45 +1,45 @@
-# amo.home 0.1.0 最小预览扩展
+# amo.home 0.1.0 Minimal Preview Extension
 
-适配 Core 0.2.0 / 2026-11-11 实施基线。维护责任暂由当前 AMO 项目维护者承担；尚未建立正式命名空间注册机构。此扩展不是当前 home-app 已实现的声明。
+Compatible with Core 0.2.0 and the 2026-11-11 implementation baseline. The current AMO maintainers hold temporary responsibility; no formal namespace registry exists. This extension is not a declaration that the reference application is implemented.
 
-`amo.home 0.1.0` 的 Manifest 和发布范围保持不变。2026-11-15 采纳的 Memory、Query、Observation 内容位于 [Profiles 草案](profiles/README.md)和 [RFC-0008](../../proposals/RFC-0008-home-0.2-profiles.md)，在评审完成前不构成 0.1.0 能力。
+The `amo.home 0.1.0` Manifest and release scope remain unchanged. Memory, Query, and Observation material adopted on 2026-11-15 is in the [Profiles Draft](profiles/README.md) and [RFC-0008](../../proposals/RFC-0008-home-0.2-profiles.md) and is not a 0.1.0 capability before review.
 
-## 对象范围
+## Object Scope
 
-- `amo.home:FAMILY`：家庭数据边界，identity.name 为家庭显示名；家庭本身不是 USER 或 ORGANIZATION Actor。
-- `amo.home:SPACE`：房间、柜、冰箱、分层等空间，层级通过 LOCATED_IN 表达。
-- `amo.home:ITEM_INSTANCE`：实际库存实例，名称、别名及外部身份在 identity；品类、品牌、库存等在 `extensions["amo.home"]`。
+- `amo.home:FAMILY`: household data boundary; `identity.name` is the display name. A family is not a USER or ORGANIZATION Actor.
+- `amo.home:SPACE`: room, cabinet, refrigerator, shelf, or other storage space. Hierarchy uses `LOCATED_IN`.
+- `amo.home:ITEM_INSTANCE`: physical inventory instance. Name, aliases, and external identity belong in `identity`; category, brand, inventory, and other business data belong in `extensions["amo.home"]`.
 
-独立商品目录 ITEM、成员、提醒、购物单等留待后续扩展，不要求应用立即将其对象化。未来新增类型不能成为 Core Reader 拒绝整个对象的理由。
+Independent product catalog items, members, reminders, and shopping lists remain future work. Applications are not required to model them immediately. A new type must not cause a Core Reader to reject the whole object.
 
-## 扩展字段
+## Extension Fields
 
-所有 Home 对象必须带 `extensions["amo.home"].extension_version="0.1.0"`，对象 schema_version 同为 `0.1.0`。ITEM_INSTANCE 必须带 inventory.quantity 和非空 inventory.unit；quantity 是有限非负数。业务属性 category、category_code、brand 可选。
+Every Home object must include `extensions["amo.home"].extension_version="0.1.0"` and object `schema_version="0.1.0"`. An ITEM_INSTANCE must include `inventory.quantity` and a non-empty `inventory.unit`; quantity is a finite non-negative number. `category`, `category_code`, and `brand` are optional.
 
-item/space 必须通过 `amo.home:BELONGS_TO_FAMILY` 关系指向一个 FAMILY。物品最多一条直接 LOCATED_IN 指向 SPACE；无位置是允许状态。空间最多一个父 SPACE，空间关系不得形成环；同一家庭的不同空间可以同名，名称不是身份。
+Items and spaces must have one `amo.home:BELONGS_TO_FAMILY` relation to a FAMILY. An item has at most one direct `LOCATED_IN` relation to a SPACE; no location is allowed. A space has at most one parent SPACE and space cycles are forbidden. Different spaces in the same family may share a name; names are not identity.
 
-storage.space_id 是可选兼容投影；存在时必须与 LOCATED_IN 一致。数量在 inventory 中是权威值；本预览扩展不声明 state.values.quantity 投影，Home 对象不得输出该键。所有家庭关系与位置关系的目标如果暂未载入，Reader 可以保留未解析引用，但 Writer 执行移动前必须解析并授权。
+`storage.space_id` is an optional compatibility projection and must match `LOCATED_IN` when present. Inventory quantity under `inventory` is authoritative. This preview does not define a `state.values.quantity` projection and Home objects must not emit that key. Unresolved family or location targets may be preserved by a Reader; a Writer must resolve and authorize them before moving an item.
 
-## 能力与动作
+## Capabilities and Actions
 
-- ADJUST_INVENTORY：设置绝对数量，不是增减 delta。输入为 quantity 和 unit，不隐式换算单位。
-- MOVE_ITEM：输入为 to_space_id，不接受名称代替稳定 ID。
+- `ADJUST_INVENTORY`: sets an absolute quantity, not a delta. Input uses `quantity` and `unit`; unit conversion is implicit-free and unsupported.
+- `MOVE_ITEM`: input uses `to_space_id`; stable IDs are required, not names.
 
-两种动作均使用命名空间 action_type，要求 expected_version；EXECUTE 要求幂等键。能力声明附 input_schema/output_schema 和风险等级；实际权限始终由 Policy 决定。
+Both Actions use namespaced `action_type`, require `expected_version`, and require an idempotency key for `EXECUTE`. Capabilities include input/output schemas and risk level. Policy, not Capability, grants permission.
 
-## 语义边界
+## Semantic Boundaries
 
-- **记忆不是库存**：Memory 保存未来推理上下文，不是当前 State。位置记忆是历史陈述，不生成或覆盖 `amo.core:LOCATED_IN`。
-- **查询不是写入**：空间内容、寻物和记忆检索均为只读。查询结果必须区分当前状态、确认记忆和相似候选，不能保留执行许可。
-- **未知不等于不存在**：未授权、未同步或索引不完整时不得报告“家里不存在”，应返回明确的部分或拒绝原因。
-- **撤回共享不是删除实体**：共享访问撤回、隐私撤回、同步墓碑和业务删除分别表达，不能只用一个状态或布尔值。
-- **名称不是身份**：同一家庭不同空间可以同名。应用可施加更窄的命名规则，但导入外部合法同名空间时不得按名称合并或静默丢弃。
-- **记录不是 Core Object**：Memory、Event、Asset、Region 和 Embedding Reference 使用独立记录身份和显式引用，不能复制为新的 Home 对象类型来规避 Core 记录语义。
+- **Memory is not inventory.** Memory is future reasoning context, not current State. A location note is a historical statement and must not create or overwrite `amo.core:LOCATED_IN`.
+- **A query is not a write.** Space contents, item location, and memory retrieval are read-only. Query results distinguish current state, confirmed memory, and similarity candidates and do not retain execution permission.
+- **Unknown does not mean absent.** When authorization, synchronization, or indexing is incomplete, do not report "not in the household"; return an explicit partial or denial reason.
+- **Sharing revocation is not entity deletion.** Sharing access withdrawal, privacy withdrawal, synchronization tombstones, and business deletion are separate concepts.
+- **Names are not identity.** Different spaces in one family may share a name. Applications may impose narrower naming rules, but imports of valid external same-name spaces must not merge or silently drop them.
+- **Records are not Core Objects.** Memory, Event, Asset, Region, and Embedding Reference use independent record identities and explicit references. Do not create duplicate Home object types to bypass record semantics.
 
-上述解释不引入 `amo.home 0.2.0` 的强制字段。新增 Profile 的支持子集、版本和兼容声明仍待 RFC 接受。
+These interpretations do not add mandatory `amo.home 0.2.0` fields. Profile support subsets, versions, and compatibility declarations remain subject to RFC acceptance.
 
-## 演进与验证
+## Evolution and Validation
 
-Manifest 使用闭下界/开上界版本范围，当前只测试 0.2.0。升级必须记录迁移规则，不得只修改版本常量。
+The Manifest uses an inclusive lower and exclusive upper version range and currently tests only Core 0.2.0. An upgrade must document migration rules; changing a version constant is not sufficient.
 
-参见 [结构 Schema](../../schemas/extensions/home.schema.json)、[对象集合示例](../../examples/home/household.json)、[同名空间 fixture](../../examples/home/same-name-spaces.json)、[Profiles 草案](profiles/README.md)和 [实施基线](../../specification/implementation-baseline.zh-CN.md)。Schema 负责字段类型与必填，Validator 补关系基数、引用、空间环、存储投影、记录时间和 Profile 有限语义；授权、幂等、同步与事务由实际执行器验收。
+See the [object schema](../../schemas/extensions/home.schema.json), [household example](../../examples/home/household.json), [same-name fixture](../../examples/home/same-name-spaces.json), [Profiles Draft](profiles/README.md), and [implementation baseline](../../specification/implementation-baseline.md). Schemas validate field types and required values; the Validator adds relation cardinality, references, space cycles, storage projections, record time, and limited Profile semantics. Authorization, idempotency, synchronization, and transactions remain implementation requirements.

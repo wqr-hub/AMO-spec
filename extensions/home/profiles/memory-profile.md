@@ -1,62 +1,60 @@
 # Home Memory Profile
 
-- 状态：Draft
-- 建议版本：`amo.home 0.2.0`
-- Core 记录：[memory.schema.json](../../../schemas/core/memory.schema.json)
-- Home 覆盖：[memory.schema.json](../../../schemas/extensions/home/memory.schema.json)
+- Status: Draft
+- Proposed version: `amo.home 0.2.0`
+- Core record: [memory.schema.json](../../../schemas/core/memory.schema.json)
+- Home overlay: [memory.schema.json](../../../schemas/extensions/home/memory.schema.json)
 
-## 1. 目的
+## 1. Purpose
 
-家庭记忆保存偏好、习惯、位置说明和家庭规则，供未来推理引用。它不保存当前库存，不替代 State，也不生成 `LOCATED_IN` 关系。
+Household Memory stores preferences, habits, location notes, and household rules for future reasoning. It does not store current inventory, replace State, or create `LOCATED_IN` relations.
 
-## 2. 数据放置
+## 2. Data Placement
 
-通用 Memory 记录使用 Core 配套 Schema。家庭分类放在：
+Use the Core Memory record schema for the common record. Household classification belongs under:
 
 ```text
 extensions["amo.home"]
 ```
 
-示例字段：
-
-| 字段 | 说明 |
+| Field | Meaning |
 |---|---|
-| `profile_version` | Profile 草案版本 |
-| `memory_kind` | PREFERENCE、HABIT、LOCATION_NOTE 或 HOUSEHOLD_RULE |
-| `family_object_id` | 家庭数据边界稳定 ID |
-| `subject_object_ids` | 可选的主题对象 |
-| `location_context.space_object_id` | 历史位置说明中的空间引用，不是当前关系 |
+| `profile_version` | Draft Profile version |
+| `memory_kind` | `PREFERENCE`, `HABIT`, `LOCATION_NOTE`, or `HOUSEHOLD_RULE` |
+| `family_object_id` | Stable household data-boundary ID |
+| `subject_object_ids` | Optional subject objects |
+| `location_context.space_object_id` | Space reference in a historical location note, not a current relation |
 
-`extensions["amo.home"].storage` 只属于 Home 对象的位置投影，不能用于 Memory。出现该字段应视为模型混用并拒绝写入。
+`extensions["amo.home"].storage` belongs only to a Home object's location projection and must not be used in Memory. Presence of that field is a model-confusion error and must be rejected.
 
-## 3. 确认与生命周期
+## 3. Confirmation and Lifecycle
 
-- `PROPOSED`：模型或系统候选，未获得用户确认。
-- `CONFIRMED`：由可信主体确认，必须保留确认主体和时间。
-- `REJECTED`：明确拒绝的候选，不等于删除历史记录。
-- `WITHDRAWN`：用户撤回或隐私撤回，应停止召回和共享分发。
-- `EXPIRED`：现实有效期结束。
-- `DELETED`：记录逻辑删除；实际物理清除由隐私政策决定。
+- `PROPOSED`: a model or system candidate without user confirmation.
+- `CONFIRMED`: confirmed by a trusted subject; retain confirmation subject and time.
+- `REJECTED`: a candidate explicitly rejected; not equivalent to deleting history.
+- `WITHDRAWN`: user or privacy withdrawal; stop recall and shared distribution.
+- `EXPIRED`: the real-world validity period has ended.
+- `DELETED`: logical record deletion; physical erasure depends on privacy policy.
 
-不能把内部数据库的 `approved/rejected/active` 原样冻结为 AMO 枚举。适配器必须给出映射和不可映射项。
+Application-specific states such as `approved`, `rejected`, and `active` must not be frozen directly as AMO enums. Adapters must publish mappings and unmappable cases.
 
-## 4. 来源与共享
+## 4. Provenance and Sharing
 
-- Memory 应保留来源对象、Event、Evidence 或用户表达。
-- 内容哈希可用于去重提示，但不能作为 `memory_id`。
-- 相同文本不必然是同一条记忆；家庭、主体、时间和确认上下文可能不同。
-- “帮我记”是否默认共享由家庭策略决定，不能成为 Core 或 Home 默认授权规则。
-- 共享召回必须重新评估访问策略；撤回共享应清理共享检索和附件访问。
+- Memory should preserve source objects, Events, Evidence, or user statements.
+- A content hash may support duplicate hints but cannot be the `memory_id`.
+- Identical text does not necessarily represent the same memory; family, subject, time, and confirmation context can differ.
+- Whether "remember this" defaults to shared recall is a household policy decision, not a Core or Home default.
+- Shared recall must re-evaluate authorization. Sharing revocation must clean shared indexes and attachment access.
 
-## 5. 查询边界
+## 5. Query Boundary
 
-记忆列表和检索是只读操作。只有明确的写入请求、可信 Actor 和授权通过后才能保存或修改记忆。
+Memory listing and retrieval are read-only. Saving or changing Memory requires an explicit write request, trusted Actor, and successful authorization.
 
-位置记忆示例：“牛奶通常在上层”。这是历史陈述，不是“牛奶现在位于上层”。在回答中应标注为已确认记忆，而不是当前对象状态。
+Example location note: "Milk is usually kept on the upper shelf." This is a historical statement, not "Milk is currently on the upper shelf." Answers must identify it as confirmed memory, not current object state.
 
-## 6. 未决问题
+## 6. Open Questions
 
-- Memory 是否应拥有独立版本和 Action 目标寻址。
-- 家庭记忆是否需要独立共享范围字段，还是完全依赖可信 Policy。
-- 内容相同但来源不同的多条记忆如何合并、并列或提示冲突。
-- 撤回后保留的最小审计信息与隐私删除期限。
+- Should Memory have an independent version and Action target addressing model?
+- Does household Memory need a separate sharing-scope field, or should Policy fully determine access?
+- How should identical content from different sources be merged, shown side by side, or reported as conflicting?
+- What minimum audit information survives withdrawal, and for how long?

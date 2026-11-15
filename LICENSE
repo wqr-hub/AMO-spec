@@ -1,27 +1,27 @@
 # AMO Component Licensing
 
-AMO 使用按组件区分的开放许可，不限制个人、团队或企业将 AMO Core 用于商业产品。各组件默认许可如下，生效日期为 2026-11-15。
+AMO uses component-specific open licenses and does not restrict individuals, teams, or companies from using AMO Core in commercial products. The default licensing below applies from 2026-11-15.
 
-| 组件 | 许可 |
+| Component | License |
 |---|---|
-| `specification/` 及其他规范、说明和治理文档 | Creative Commons Attribution 4.0 International（CC BY 4.0） |
-| `schemas/`、`tools/`、`tests/`、`sdk/` 中的代码或 Schema | Apache License 2.0 |
-| `examples/` 中的 JSON fixtures 和可执行代码 | Apache License 2.0 |
-| 参考实现代码 | Apache License 2.0 |
-| 基础一致性与互操作测试集 | Apache License 2.0 |
-| 第三方内容或资产 | 保留其原始许可与归属 |
+| `specification/` and other standards, explanatory, and governance documents | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| Code and schemas in `schemas/`, `tools/`, `tests/`, and `sdk/` | Apache License 2.0 |
+| JSON fixtures and executable code in `examples/` | Apache License 2.0 |
+| Reference implementation code | Apache License 2.0 |
+| Baseline conformance and interoperability test suites | Apache License 2.0 |
+| Third-party content or assets | Their original license and attribution |
 
-许可全文：
+License texts:
 
 - [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
 - [Apache License 2.0](LICENSES/Apache-2.0.txt)
 
-## 明确边界
+## Explicit Boundaries
 
-- 上述许可允许商业使用、修改和分发，不要求购买 AMO 使用许可证。
-- AMO 名称、Logo、认证标识和品牌权益不由本文件授权，适用 [TRADEMARK.md](TRADEMARK.md)。
-- 企业工具、私有化部署、技术支持、咨询、培训、官方审核和认证等增值服务适用 [COMMERCIAL.md](COMMERCIAL.md)及单独商业合同。
-- 通过公开测试或获得官方认证是不同概念；付费不能购买测试通过结论。
-- 领域扩展可声明自己的组件许可，但不得静默限制 Core 的开放使用。未明确声明时，不推定额外授权。
+- These licenses permit commercial use, modification, and distribution. No AMO usage license must be purchased.
+- AMO names, logos, certification marks, and brand rights are not licensed here and are governed by [TRADEMARK.md](TRADEMARK.md).
+- Enterprise tools, private deployment, technical support, consulting, training, official review, and certification are optional services governed by [COMMERCIAL.md](COMMERCIAL.md) and separate commercial agreements.
+- Passing public tests and obtaining official certification are distinct. Payment cannot buy a passing test result.
+- Domain extensions may declare their own component licenses but must not silently restrict open use of Core. No additional permission is implied when a license is not declared.
 
-如组件目录中存在更具体的许可声明，以该声明为准。CC BY 4.0 和 Apache License 2.0 的正式文本如与本说明冲突，以许可全文为准。
+If a component directory contains a more specific license statement, that statement controls. If this summary conflicts with the full CC BY 4.0 or Apache License 2.0 text, the full license text controls.

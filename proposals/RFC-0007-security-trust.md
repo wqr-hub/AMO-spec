@@ -1,35 +1,34 @@
-# RFC-0007：安全与信任
+# RFC-0007: Security and Trust
 
-- 状态：Draft
-- 优先级：P1
-- 相关条款：Core §9、§15、§17、§21
+- Status: Draft
+- Priority: P1
+- Related clauses: Core §9, §15, §17, §21
 
-## 问题
+## Problem
 
-AMO 对象会进入 AI、Agent、导入导出和多应用场景。需要明确可信身份、授权、审批、导入安全和发布者验证边界。
+AMO objects flow through AI, Agents, import/export, and multi-application environments. Trusted identity, authorization, approval, import safety, and publisher verification need explicit boundaries.
 
-## 当前提案
+## Current Proposal
 
-- 默认拒绝；无法判断授权时不得执行。
-- Actor 必须来自认证上下文或经过验证的委托。
-- Capability、Policy 和 Approval 严格分离。
-- 导入对象和扩展按不可信数据处理。
-- 导出与迁移报告执行隐私过滤。
-- 校验和、签名、加密和发布者身份分别定义。
-- 共享撤回必须传播到检索索引、附件访问和时间线投影。
-- PRIVATE 不等于只能保存在单一设备；经授权的同步或加密备份仍需保持租户隔离和撤回传播。
+- Deny by default. Do not execute when authorization cannot be determined.
+- Actor identity comes from authentication or verified delegation.
+- Capability, Policy, and Approval remain separate.
+- Imported objects and extensions are untrusted data.
+- Export and migration reports apply privacy filtering.
+- Checksum, signature, encryption, and publisher identity are separate.
+- Sharing revocation propagates to search indexes, attachment access, and timeline projections.
+- PRIVATE does not mean single-device-only; authorized synchronization or encrypted backup preserves tenant isolation and withdrawal propagation.
 
-## 待决问题
+## Open Questions
 
-- 审批记录的独立 Schema 和信任根。
-- 签名包、密钥轮换、发布者撤销和算法弃用。
-- 字段级敏感数据和隐私删除与审计保留的冲突。
-- 跨租户、跨家庭代理和 Agent 委托的最小要求。
-- 家庭共享记忆、Event 和 Asset/Region 的敏感字段与撤回审计。
+- Independent approval records and trust roots.
+- Signed packages, key rotation, publisher revocation, and algorithm deprecation.
+- Field-level sensitive data, privacy erasure, and audit retention.
+- Cross-tenant, cross-family delegation and Home sharing sensitivity.
 
-## 验收
+## Acceptance
 
-- 伪造 Actor、失效审批、未知条件和跨边界访问均被拒绝。
-- 恶意 Package 在写入前被限制或拒绝。
-- 安全声明明确已测试范围，不以 Schema 通过代替安全认证。
-- 私密变更不进入共享时间线，撤回后不泄漏旧名称、图片或记忆正文。
+- Forged Actors, expired approval, unknown conditions, and cross-boundary access are rejected.
+- Malicious Packages are limited or rejected before writes.
+- Security claims identify tested scope and do not use schema success as certification.
+- Private changes stay out of shared timelines, and withdrawal does not expose old names, images, or memory text.

@@ -1,29 +1,29 @@
 # Schemas
 
-当前 Schema 分为稳定预览结构、Draft 配套记录和 Draft Home Profiles。所有 `$ref` 使用本地 JSON Pointer，`$id` 中的 `amo.local` 仅表示离线预览。
+Schemas are grouped into preview structures, Draft companion records, and Draft Home Profiles. All `$ref` values use local JSON Pointers. The `amo.local` `$id` host marks offline preview schemas.
 
 ## Core
 
-| Schema | 状态 | 用途 |
+| Schema | Status | Purpose |
 |---|---|---|
-| `core/object.schema.json` | Public Preview | Core Object 封套 |
+| `core/object.schema.json` | Public Preview | Core Object envelope |
 | `core/action-request.schema.json` | Public Preview | Action Request |
 | `core/action-result.schema.json` | Public Preview | Action Result |
-| `core/memory.schema.json` | Draft | 独立 Memory |
-| `core/evidence.schema.json` | Draft | 独立 Evidence |
-| `core/event.schema.json` | Draft | 独立 Event |
-| `core/asset.schema.json` | Draft | 内容寻址 Asset |
+| `core/memory.schema.json` | Draft | Independent Memory |
+| `core/evidence.schema.json` | Draft | Independent Evidence |
+| `core/event.schema.json` | Draft | Independent Event |
+| `core/asset.schema.json` | Draft | Content-addressed Asset |
 | `core/region.schema.json` | Draft | Asset Region |
-| `core/embedding-reference.schema.json` | Draft | Embedding 元数据与引用 |
+| `core/embedding-reference.schema.json` | Draft | Embedding metadata and reference |
 
 ## Home
 
-| Schema | 状态 | 用途 |
+| Schema | Status | Purpose |
 |---|---|---|
-| `extensions/home.schema.json` | Public Preview 0.1.0 | Home 对象载荷 |
-| `extensions/home/memory.schema.json` | Draft 0.2.0 Profile | Home 记忆分类 |
-| `extensions/home/query-request.schema.json` | Draft 0.2.0 Profile | 只读 Query 请求 |
-| `extensions/home/query-result.schema.json` | Draft 0.2.0 Profile | Query 来源与完整性 |
-| `extensions/home/observation.schema.json` | Draft 0.2.0 Profile | Asset/Region 物品观察 |
+| `extensions/home.schema.json` | Public Preview 0.1.0 | Home object payload |
+| `extensions/home/memory.schema.json` | Draft 0.2.0 Profile | Home memory classification |
+| `extensions/home/query-request.schema.json` | Draft 0.2.0 Profile | Read-only Query request |
+| `extensions/home/query-result.schema.json` | Draft 0.2.0 Profile | Query sources and completeness |
+| `extensions/home/observation.schema.json` | Draft 0.2.0 Profile | Asset/Region item observation |
 
-`schemas/agent/` 和 `schemas/package/` 在正式 Schema 出现前不建立空占位目录。相关草案见 [AMO-Agent.md](../specification/AMO-Agent.md)、[AMO-Package.md](../specification/AMO-Package.md)和 [AMO-Records.md](../specification/AMO-Records.md)。
+No empty `schemas/agent/` or `schemas/package/` directories exist before formal schemas. See [AMO-Agent.md](../specification/AMO-Agent.md), [AMO-Package.md](../specification/AMO-Package.md), and [AMO-Records.md](../specification/AMO-Records.md).
