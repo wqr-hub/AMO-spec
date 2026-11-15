@@ -33,7 +33,7 @@ Run before committing:
 python tools/validator/validate.py --kind bundle examples/home/household.json
 python tools/validator/validate.py --kind action examples/home/adjust-inventory.action.json
 python -m unittest discover -s tests -v
-python .agents/skills/amo-project-maintainer/scripts/check_public_repo.py
+python tools/check_public_repo.py
 ```
 
 ## Documentation Conventions

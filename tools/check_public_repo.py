@@ -7,16 +7,16 @@ import sys
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[1]
 INTERNAL = ROOT / "internal"
-SKILL_ROOT = ROOT / ".agents/skills/amo-project-maintainer"
+AGENTS = ROOT / ".agents"
 LINK_TO_INTERNAL = re.compile(r"\]\([^)]*(?:^|/)internal/")
 LOCAL_ABSOLUTE_PATH = re.compile(r"(?:/Users/|/Volumes/)[^\s`)]+")
 PRICE_MARKERS = re.compile(r"(?:¥|CNY|RMB)\s*\d")
 HAN_CHARACTERS = re.compile(r"[\u3400-\u9fff]")
 PUBLIC_DIRS = {
-    ".agents", ".github", "LICENSES", "examples", "extensions", "proposals",
-    "registries", "schemas", "sdk", "specification", "tests", "tools",
+    ".github", "LICENSES", "examples", "extensions", "proposals", "registries",
+    "schemas", "sdk", "specification", "tests", "tools",
 }
 PUBLIC_FILES = {
     "README.md", "LICENSE", "TRADEMARK.md", "COMMERCIAL.md", "CONTRIBUTING.md",
@@ -42,11 +42,16 @@ def main():
         if ignored_result.returncode != 0:
             errors.append("internal/ exists but is not ignored by Git")
 
+    if AGENTS.exists():
+        ignored_result = run("git", "check-ignore", "-q", ".agents")
+        if ignored_result.returncode != 0:
+            errors.append(".agents/ exists but is not ignored by Git")
+
     if (ROOT / "migration").exists():
         errors.append("public migration/ must be stored under internal/migration/")
 
     for child in ROOT.iterdir():
-        if child.name in {".git", ".obsidian", "internal"} or child.name.startswith("."):
+        if child.name in {".git", ".obsidian", "internal", ".agents"} or child.name.startswith("."):
             continue
         if child.is_dir() and child.name not in PUBLIC_DIRS:
             warnings.append(f"public directory is not declared in README structure: {child.name}/")
@@ -61,6 +66,8 @@ def main():
         for path in tracked_paths:
             if path == "internal" or path.startswith("internal/"):
                 errors.append(f"tracked internal path: {path}")
+            if path == ".agents" or path.startswith(".agents/"):
+                errors.append(f"tracked local-only path: {path}")
             if path == "README.md":
                 continue
             candidate = ROOT / path
@@ -74,14 +81,15 @@ def main():
     status = run("git", "status", "--porcelain=v1", "--untracked-files=all")
     if status.returncode == 0:
         for line in status.stdout.splitlines():
+            code = line[:2]
             path = line[3:].strip()
             if path == "internal/" or path.startswith("internal/"):
                 errors.append(f"internal path appears in git status: {path}")
+            if (path == ".agents/" or path.startswith(".agents/")) and "D" not in code:
+                errors.append(f"local-only path appears in git status: {path}")
 
     for path in ROOT.rglob("*.md"):
-        if any(part in {".git", ".obsidian", "internal"} for part in path.parts):
-            continue
-        if SKILL_ROOT in path.parents:
+        if any(part in {".git", ".obsidian", "internal", ".agents"} for part in path.parts):
             continue
         try:
             text = path.read_text(encoding="utf-8")

@@ -59,8 +59,7 @@ class RepositoryStructureTests(unittest.TestCase):
             "proposals/RFC-0007-security-trust.md",
             "proposals/RFC-0008-home-0.2-profiles.md",
             ".github/workflows/validate.yml",
-            ".agents/skills/amo-project-maintainer/SKILL.md",
-            ".agents/skills/amo-project-maintainer/scripts/check_public_repo.py",
+            "tools/check_public_repo.py",
         ]
         for relative in expected:
             with self.subTest(path=relative):
@@ -76,7 +75,7 @@ class RepositoryStructureTests(unittest.TestCase):
 
     def test_all_json_files_are_strict_json(self):
         for path in ROOT.rglob("*.json"):
-            if any(part in {".git", ".obsidian", "internal"} for part in path.parts):
+            if any(part in {".git", ".obsidian", "internal", ".agents"} for part in path.parts):
                 continue
             with self.subTest(path=path.relative_to(ROOT)):
                 read_json(path)
@@ -168,7 +167,7 @@ class RepositoryStructureTests(unittest.TestCase):
     def test_current_markdown_links_resolve(self):
         link_pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
         for path in ROOT.rglob("*.md"):
-            if path.name.startswith("._") or any(part in {".git", ".obsidian", "internal"} for part in path.parts):
+            if path.name.startswith("._") or any(part in {".git", ".obsidian", "internal", ".agents"} for part in path.parts):
                 continue
             for target in link_pattern.findall(path.read_text(encoding="utf-8")):
                 if "://" in target or target.startswith(("#", "/")):
@@ -185,16 +184,7 @@ class RepositoryStructureTests(unittest.TestCase):
     def test_internal_planning_is_gitignored(self):
         ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
         self.assertIn("/internal/", ignored)
-
-    def test_amo_skill_is_complete(self):
-        skill_dir = ROOT / ".agents/skills/amo-project-maintainer"
-        skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
-        interface = (skill_dir / "agents/openai.yaml").read_text(encoding="utf-8")
-        self.assertIn("name: amo-project-maintainer", skill)
-        self.assertNotIn("[TODO:", skill)
-        self.assertIn("internal/", skill)
-        self.assertIn("allow_implicit_invocation: true", interface)
-        self.assertTrue((skill_dir / "scripts/check_public_repo.py").exists())
+        self.assertIn("/.agents/", ignored)
 
     def test_readme_links_stay_in_public_structure(self):
         allowed_top_level = {
@@ -217,7 +207,7 @@ class RepositoryStructureTests(unittest.TestCase):
 
     def test_public_markdown_has_no_local_absolute_paths(self):
         for path in ROOT.rglob("*.md"):
-            if path.name.startswith("._") or any(part in {".git", ".obsidian", "internal"} for part in path.parts):
+            if path.name.startswith("._") or any(part in {".git", ".obsidian", "internal", ".agents"} for part in path.parts):
                 continue
             text = path.read_text(encoding="utf-8")
             with self.subTest(document=path.relative_to(ROOT)):
@@ -229,7 +219,7 @@ class RepositoryStructureTests(unittest.TestCase):
         for path in ROOT.rglob("*"):
             if not path.is_file() or path.name.startswith("._"):
                 continue
-            if any(part in {".git", ".obsidian", "internal"} for part in path.parts):
+            if any(part in {".git", ".obsidian", "internal", ".agents"} for part in path.parts):
                 continue
             if path == ROOT / "README.md":
                 continue

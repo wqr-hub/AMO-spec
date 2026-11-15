@@ -36,7 +36,6 @@ AMO (AI Managed Object) is a common object language for AI systems and Agents. T
 ├── CODE_OF_CONDUCT.md
 ├── LICENSES/         Full CC BY 4.0 and Apache-2.0 texts
 ├── .github/          CI, Issue, and PR templates
-├── .agents/          Project maintenance Skill
 ├── specification/   Core and topic specifications
 ├── schemas/         Core, record, and Profile JSON Schemas
 ├── registries/      Preview identifier registries
@@ -86,8 +85,6 @@ Discuss problems and compatibility before proposing an RFC through the [governan
 
 Specification documents use CC BY 4.0; schemas, code, tests, and examples use Apache License 2.0. Both permit commercial use. AMO names, logos, and certification marks follow the separate [TRADEMARK.md](TRADEMARK.md). Commercial service boundaries are in [COMMERCIAL.md](COMMERCIAL.md).
 
-The project maintenance Skill is under `.agents/skills/amo-project-maintainer/` and checks internal/public isolation, version boundaries, structure, language policy, and tests before changes.
-
 ## 简体中文
 
 AMO（AI Managed Object，AI 管理对象）是面向 AI 系统与 Agent 的通用对象语言。项目采用 **Open Standard, Open Ecosystem（开放标准、开放生态）**：Core 可免费用于个人、团队和商业产品，商业价值来自企业工具、官方认证、托管服务和技术支持。
@@ -122,7 +119,6 @@ AMO（AI Managed Object，AI 管理对象）是面向 AI 系统与 Agent 的通�
 ├── CODE_OF_CONDUCT.md
 ├── LICENSES/         CC BY 4.0 与 Apache-2.0 正式文本
 ├── .github/          CI、Issue 与 PR 模板
-├── .agents/          项目维护 Skill
 ├── specification/   Core 与专题规范
 ├── schemas/         Core、记录与 Profile JSON Schema
 ├── registries/      预览标识注册表
@@ -173,8 +169,6 @@ python3 -m venv /tmp/amo-v02-venv
 
 规范文档采用 CC BY 4.0；Schema、代码、测试和示例采用 Apache License 2.0，两者均允许商业使用。AMO 名称、Logo 和认证标识适用独立的 [TRADEMARK.md](TRADEMARK.md)，商业服务边界见 [COMMERCIAL.md](COMMERCIAL.md)。
 
-项目维护 Skill 位于 `.agents/skills/amo-project-maintainer/`，会在改动前检查内部/公开隔离、版本边界、结构、语言政策和测试。
-
 ## 繁體中文
 
 AMO（AI Managed Object，AI 管理物件）是面向 AI 系統與 Agent 的通用物件語言。專案採用 **Open Standard, Open Ecosystem（開放標準、開放生態）**：Core 可免費用於個人、團隊與商業產品，商業價值來自企業工具、官方認證、託管服務與技術支援。
@@ -209,7 +203,6 @@ AMO（AI Managed Object，AI 管理物件）是面向 AI 系統與 Agent 的通�
 ├── CODE_OF_CONDUCT.md
 ├── LICENSES/         CC BY 4.0 與 Apache-2.0 正式文本
 ├── .github/          CI、Issue 與 PR 範本
-├── .agents/          專案維護 Skill
 ├── specification/   Core 與專題規範
 ├── schemas/         Core、紀錄與 Profile JSON Schema
 ├── registries/      預覽識別碼登錄表
@@ -259,5 +252,3 @@ python3 -m venv /tmp/amo-v02-venv
 規範變更應先說明問題與相容性，再透過[治理流程](GOVERNANCE.md#rfc-process)提交 RFC。Schema、範例與測試必須同步更新。安全問題依 [SECURITY.md](SECURITY.md) 回報。
 
 規範文件採用 CC BY 4.0；Schema、程式碼、測試與範例採用 Apache License 2.0，兩者均允許商業使用。AMO 名稱、Logo 與認證標識適用獨立的 [TRADEMARK.md](TRADEMARK.md)，商業服務邊界見 [COMMERCIAL.md](COMMERCIAL.md)。
-
-專案維護 Skill 位於 `.agents/skills/amo-project-maintainer/`，會在改動前檢查內部/公開隔離、版本邊界、結構、語言政策與測試。

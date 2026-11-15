@@ -3,6 +3,7 @@
 | Tool | Status | Purpose |
 |---|---|---|
 | [Validator](validator/) | Preview | Validate Core, Home, Action, Result, and Draft Records/Profiles |
+| Content boundary checker | Preview | Check public/internal/local-only separation, language policy, structure, and tentative-price markers |
 | Converter | Planned | Application/AMO migration, ID mapping, and loss reporting |
 | Inspector | Planned | Diagnose objects, relations, extensions, references, and compatibility claims |
 
