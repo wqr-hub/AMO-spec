@@ -1,0 +1,22 @@
+{
+  "observation_id": "amo:observation:PHOTO001-001",
+  "profile_version": "0.2.0",
+  "family_object_id": "home-family-001",
+  "asset_id": "amo:asset:PHOTO001",
+  "regions": [
+    {
+      "region_id": "amo:region:PHOTO001-001",
+      "region_kind": "ITEM",
+      "object_ids": ["amo:home:ITEM001"],
+      "labels": ["banana"]
+    }
+  ],
+  "evidence_ids": ["amo:evidence:PHOTO001-001"],
+  "detector": {
+    "provider": "example-provider",
+    "model_id": "example-object-detector",
+    "model_version": "1.0"
+  },
+  "observed_at": "2026-11-12T08:00:00Z",
+  "recorded_at": "2026-11-12T08:00:01Z"
+}

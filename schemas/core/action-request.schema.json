@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/action-request.schema.json",
+  "type": "object",
+  "required": ["action_id", "action_type", "target", "actor", "input", "execution"],
+  "properties": {
+    "action_id": {"type": "string", "minLength": 1},
+    "action_type": {"type": "string", "minLength": 1},
+    "target": {"type": "object", "required": ["object_id"], "properties": {"object_id": {"type": "string", "minLength": 1}}},
+    "actor": {"type": "object", "required": ["actor_id", "actor_type"], "properties": {"actor_id": {"type": "string", "minLength": 1}, "actor_type": {"type": "string", "minLength": 1}}},
+    "input": {"type": "object"},
+    "preconditions": {"type": "object", "properties": {"expected_version": {"type": "integer", "minimum": 0}}},
+    "execution": {"type": "object", "required": ["mode"], "properties": {"mode": {"enum": ["PROPOSE", "VALIDATE", "EXECUTE"]}, "idempotency_key": {"type": "string", "minLength": 1}}},
+    "approval": {"type": "object", "properties": {"required": {"type": "boolean"}}},
+    "requested_at": {"type": "string", "format": "date-time"}
+  }
+}

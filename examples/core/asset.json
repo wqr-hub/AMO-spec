@@ -1,0 +1,16 @@
+{
+  "asset_id": "amo:asset:PHOTO001",
+  "content_hash": {
+    "algorithm": "SHA-256",
+    "value": "8d969eef6ecad3c29a3a629280e686cff8ca7c05a1f3badf1d7c0e7e5f2a3b4c"
+  },
+  "media_type": "image/jpeg",
+  "content_reference": "package://assets/photo-001.jpg",
+  "byte_size": 284992,
+  "dimensions": {
+    "width": 2048,
+    "height": 1536
+  },
+  "status": "AVAILABLE",
+  "created_at": "2026-11-12T08:00:00Z"
+}

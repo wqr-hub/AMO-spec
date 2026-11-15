@@ -1,0 +1,60 @@
+[
+  {
+    "amo_version": "0.2.0",
+    "object_id": "home-family-001",
+    "object_type": "amo.home:FAMILY",
+    "schema_version": "0.1.0",
+    "identity": {"name": "Example Family"},
+    "state": {"status": "ACTIVE", "version": 1, "values": {}},
+    "relations": [],
+    "capabilities": [],
+    "policy": {"visibility": "PRIVATE", "access_rules": []},
+    "extensions": {"amo.home": {"extension_version": "0.1.0"}},
+    "created_at": "2026-11-10T00:00:00Z",
+    "updated_at": "2026-11-10T00:00:00Z"
+  },
+  {
+    "amo_version": "0.2.0",
+    "object_id": "amo:home:SPACE-NORTH",
+    "object_type": "amo.home:SPACE",
+    "schema_version": "0.1.0",
+    "identity": {"name": "Storage"},
+    "state": {"status": "ACTIVE", "version": 1, "values": {}},
+    "relations": [
+      {
+        "relation_id": "rel-space-north-family",
+        "relation_type": "amo.home:BELONGS_TO_FAMILY",
+        "source_object_id": "amo:home:SPACE-NORTH",
+        "target_object_id": "home-family-001",
+        "properties": {}
+      }
+    ],
+    "capabilities": [],
+    "policy": {"visibility": "PRIVATE", "access_rules": []},
+    "extensions": {"amo.home": {"extension_version": "0.1.0"}},
+    "created_at": "2026-11-10T00:00:00Z",
+    "updated_at": "2026-11-10T00:00:00Z"
+  },
+  {
+    "amo_version": "0.2.0",
+    "object_id": "amo:home:SPACE-SOUTH",
+    "object_type": "amo.home:SPACE",
+    "schema_version": "0.1.0",
+    "identity": {"name": "Storage"},
+    "state": {"status": "ACTIVE", "version": 1, "values": {}},
+    "relations": [
+      {
+        "relation_id": "rel-space-south-family",
+        "relation_type": "amo.home:BELONGS_TO_FAMILY",
+        "source_object_id": "amo:home:SPACE-SOUTH",
+        "target_object_id": "home-family-001",
+        "properties": {}
+      }
+    ],
+    "capabilities": [],
+    "policy": {"visibility": "PRIVATE", "access_rules": []},
+    "extensions": {"amo.home": {"extension_version": "0.1.0"}},
+    "created_at": "2026-11-10T00:00:00Z",
+    "updated_at": "2026-11-10T00:00:00Z"
+  }
+]

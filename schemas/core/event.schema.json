@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/event.schema.json",
+  "type": "object",
+  "required": ["event_id", "event_type", "target", "actor", "changes", "occurred_at", "recorded_at"],
+  "properties": {
+    "event_id": {"$ref": "#/$defs/id"},
+    "event_type": {"$ref": "#/$defs/id"},
+    "target": {
+      "type": "object",
+      "required": ["target_type", "target_id"],
+      "properties": {
+        "target_type": {"enum": ["OBJECT", "RELATION", "RECORD", "SYSTEM"]},
+        "target_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "actor": {"$ref": "#/$defs/actor"},
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "change_type"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "change_type": {"enum": ["CREATE", "UPDATE", "DELETE", "RESTORE", "OTHER"]},
+          "old_value": {},
+          "new_value": {}
+        }
+      }
+    },
+    "object_version_before": {"type": "integer", "minimum": 0},
+    "object_version_after": {"type": "integer", "minimum": 0},
+    "action_id": {"$ref": "#/$defs/id"},
+    "correlation_id": {"$ref": "#/$defs/id"},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "actor": {
+      "type": "object",
+      "required": ["actor_id", "actor_type"],
+      "properties": {
+        "actor_id": {"$ref": "#/$defs/id"},
+        "actor_type": {"enum": ["USER", "AGENT", "APPLICATION", "SERVICE", "ORGANIZATION", "SYSTEM"]}
+      }
+    }
+  }
+}

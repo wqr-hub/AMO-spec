@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/extensions/home/memory.schema.json",
+  "type": "object",
+  "required": ["extensions"],
+  "properties": {
+    "extensions": {
+      "type": "object",
+      "required": ["amo.home"],
+      "properties": {
+        "amo.home": {
+          "type": "object",
+          "required": ["profile_version", "memory_kind", "family_object_id"],
+          "properties": {
+            "profile_version": {"const": "0.2.0"},
+            "memory_kind": {"enum": ["PREFERENCE", "HABIT", "LOCATION_NOTE", "HOUSEHOLD_RULE"]},
+            "family_object_id": {"$ref": "#/$defs/id"},
+            "subject_object_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+            "location_context": {
+              "type": "object",
+              "properties": {
+                "space_object_id": {"$ref": "#/$defs/id"}
+              }
+            }
+          },
+          "not": {"required": ["storage"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

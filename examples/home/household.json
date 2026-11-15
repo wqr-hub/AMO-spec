@@ -1,0 +1,33 @@
+[
+  {
+    "amo_version": "0.2.0", "object_id": "home-family-001", "object_type": "amo.home:FAMILY", "schema_version": "0.1.0",
+    "identity": {"name": "Example Family"}, "state": {"status": "ACTIVE", "version": 1, "values": {}},
+    "relations": [], "capabilities": [], "policy": {"visibility": "PRIVATE", "access_rules": []},
+    "extensions": {"amo.home": {"extension_version": "0.1.0"}},
+    "created_at": "2026-11-10T00:00:00Z", "updated_at": "2026-11-10T00:00:00Z"
+  },
+  {
+    "amo_version": "0.2.0", "object_id": "amo:home:FRIDGE001", "object_type": "amo.home:SPACE", "schema_version": "0.1.0",
+    "identity": {"name": "Fridge"}, "state": {"status": "ACTIVE", "version": 1, "values": {}},
+    "relations": [{"relation_id": "rel-fridge-family", "relation_type": "amo.home:BELONGS_TO_FAMILY", "source_object_id": "amo:home:FRIDGE001", "target_object_id": "home-family-001", "properties": {}}],
+    "capabilities": [], "policy": {"visibility": "PRIVATE", "access_rules": []},
+    "extensions": {"amo.home": {"extension_version": "0.1.0"}},
+    "created_at": "2026-11-10T00:00:00Z", "updated_at": "2026-11-10T00:00:00Z"
+  },
+  {
+    "amo_version": "0.2.0", "object_id": "amo:home:ITEM001", "object_type": "amo.home:ITEM_INSTANCE", "schema_version": "0.1.0",
+    "identity": {"name": "Banana", "aliases": ["Bananas"], "external_ids": []},
+    "state": {"status": "ACTIVE", "version": 2, "values": {}},
+    "relations": [
+      {"relation_id": "rel-item-family", "relation_type": "amo.home:BELONGS_TO_FAMILY", "source_object_id": "amo:home:ITEM001", "target_object_id": "home-family-001", "properties": {}},
+      {"relation_id": "rel-item-fridge", "relation_type": "amo.core:LOCATED_IN", "source_object_id": "amo:home:ITEM001", "target_object_id": "amo:home:FRIDGE001", "properties": {}}
+    ],
+    "capabilities": [
+      {"capability_id": "amo.home:ADJUST_INVENTORY", "input_schema": {"type": "object", "required": ["quantity", "unit"], "properties": {"quantity": {"type": "number", "minimum": 0}, "unit": {"type": "string", "minLength": 1}}}, "output_schema": {"type": "object", "required": ["new_version"], "properties": {"new_version": {"type": "integer", "minimum": 0}}}, "risk_level": "L1"},
+      {"capability_id": "amo.home:MOVE_ITEM", "input_schema": {"type": "object", "required": ["to_space_id"], "properties": {"to_space_id": {"type": "string", "minLength": 1}}}, "output_schema": {"type": "object", "required": ["new_version"]}, "risk_level": "L1"}
+    ],
+    "policy": {"visibility": "SHARED", "access_rules": [{"effect": "ALLOW", "subject": {"actor_type": "AGENT", "actor_id": "home-assistant"}, "actions": ["amo.home:ADJUST_INVENTORY", "amo.home:MOVE_ITEM"], "resource_scope": {"object_ids": ["amo:home:ITEM001"]}, "conditions": []}]},
+    "extensions": {"amo.home": {"extension_version": "0.1.0", "inventory": {"quantity": 2, "unit": "pcs"}, "storage": {"space_id": "amo:home:FRIDGE001"}}},
+    "created_at": "2026-11-10T00:00:00Z", "updated_at": "2026-11-10T00:00:00Z"
+  }
+]

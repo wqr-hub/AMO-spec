@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/asset.schema.json",
+  "type": "object",
+  "required": ["asset_id", "content_hash", "media_type", "content_reference", "status", "created_at"],
+  "properties": {
+    "asset_id": {"$ref": "#/$defs/id"},
+    "content_hash": {
+      "type": "object",
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": {"enum": ["SHA-256", "SHA-512", "OTHER"]},
+        "value": {"type": "string", "minLength": 1}
+      }
+    },
+    "media_type": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "content_reference": {"type": "string", "minLength": 1},
+    "byte_size": {"type": "integer", "minimum": 0},
+    "dimensions": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      }
+    },
+    "status": {"enum": ["AVAILABLE", "MISSING", "CORRUPT", "INVALID"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

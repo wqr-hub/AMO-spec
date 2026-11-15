@@ -1,0 +1,35 @@
+name: Bug report
+description: 报告 Schema、文档、Validator 或测试缺陷
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿在此公开安全漏洞、真实家庭数据、凭据或私密媒体链接。安全问题请使用 Security Advisory。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题摘要
+      description: 说明实际行为与预期行为。
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 相关版本
+      placeholder: Core 0.2.0 / amo.home 0.1.0 / commit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最小复现
+      description: 提供命令、输入夹具或最小 JSON。不要包含真实私密数据。
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 兼容性与安全影响
+      description: 是否影响身份、未知字段、Action、授权或迁移保真？

@@ -1,0 +1,38 @@
+{
+  "memory_id": "amo:memory:INVALID001",
+  "memory_type": "CONTEXT",
+  "scope": {
+    "scope_type": "FAMILY",
+    "scope_id": "home-family-001"
+  },
+  "content": {
+    "text": "Milk is on the upper shelf."
+  },
+  "provenance": {
+    "source_type": "USER_STATEMENT"
+  },
+  "confirmation": {
+    "status": "CONFIRMED",
+    "confirmed_by": {
+      "actor_type": "USER",
+      "actor_id": "user-001"
+    },
+    "confirmed_at": "2026-11-13T09:30:00Z"
+  },
+  "lifecycle": {
+    "status": "ACTIVE",
+    "changed_at": "2026-11-13T09:30:00Z"
+  },
+  "extensions": {
+    "amo.home": {
+      "profile_version": "0.2.0",
+      "memory_kind": "LOCATION_NOTE",
+      "family_object_id": "home-family-001",
+      "storage": {
+        "space_id": "amo:home:FRIDGE001"
+      }
+    }
+  },
+  "created_at": "2026-11-13T09:30:00Z",
+  "updated_at": "2026-11-13T09:30:00Z"
+}

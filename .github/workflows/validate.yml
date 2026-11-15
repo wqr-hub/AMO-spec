@@ -1,0 +1,42 @@
+name: Validate AMO preview
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Validate fixtures
+        run: |
+          python tools/validator/validate.py --kind object examples/core/object.json
+          python tools/validator/validate.py --kind bundle examples/home/household.json
+          python tools/validator/validate.py --kind action examples/agent/action-request.json
+          python tools/validator/validate.py --kind result \
+            --request examples/home/adjust-inventory.action.json \
+            examples/home/adjust-inventory.result.json
+          python tools/validator/validate.py --kind memory examples/home/memory-record.json
+          python tools/validator/validate.py --kind evidence examples/core/evidence-record.json
+          python tools/validator/validate.py --kind query-result examples/home/query-result.json
+          python tools/validator/validate.py --kind observation examples/home/observation.json
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check public/internal boundary
+        run: python .agents/skills/amo-project-maintainer/scripts/check_public_repo.py

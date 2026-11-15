@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/extensions/home.schema.json",
+  "type": "object",
+  "properties": {
+    "extensions": {"type": "object", "properties": {"amo.home": {"$ref": "#/$defs/payload"}}}
+  },
+  "allOf": [{
+    "if": {"required": ["object_type"], "properties": {"object_type": {"enum": ["amo.home:FAMILY", "amo.home:SPACE", "amo.home:ITEM_INSTANCE"]}}},
+    "then": {"required": ["extensions"], "properties": {"schema_version": {"const": "0.1.0"}, "extensions": {"required": ["amo.home"]}}}
+  }, {
+    "if": {"required": ["object_type"], "properties": {"object_type": {"const": "amo.home:ITEM_INSTANCE"}}},
+    "then": {"properties": {"extensions": {"properties": {"amo.home": {"required": ["inventory"]}}}}}
+  }],
+  "$defs": {
+    "payload": {"type": "object", "required": ["extension_version"], "properties": {
+      "extension_version": {"const": "0.1.0"},
+      "inventory": {"type": "object", "required": ["quantity", "unit"], "properties": {"quantity": {"type": "number", "minimum": 0}, "unit": {"type": "string", "minLength": 1, "pattern": "\\S"}}},
+      "storage": {"type": "object", "properties": {"space_id": {"type": "string", "minLength": 1}}}
+    }}
+  }
+}

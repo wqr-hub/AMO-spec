@@ -1,0 +1,31 @@
+{
+  "query_id": "amo:query:HOME001",
+  "profile_version": "0.2.0",
+  "status": "SUCCEEDED",
+  "outcome": "FOUND",
+  "completeness": "COMPLETE",
+  "result_sources": ["CURRENT_STATE", "CONFIRMED_MEMORY"],
+  "items": [
+    {
+      "source_type": "CURRENT_STATE",
+      "object_id": "amo:home:ITEM001",
+      "match_kind": "EXACT",
+      "object_version": 2,
+      "observed_at": "2026-11-15T09:59:00Z",
+      "summary": "Banana is currently located in the refrigerator."
+    },
+    {
+      "source_type": "CONFIRMED_MEMORY",
+      "object_id": "amo:home:ITEM001",
+      "match_kind": "MEMORY",
+      "observed_at": "2026-11-13T09:30:00Z",
+      "summary": "Milk is usually stored on the upper refrigerator shelf."
+    }
+  ],
+  "coverage": {
+    "partial_reasons": [],
+    "evaluated_object_count": 1,
+    "unresolved_reference_count": 0
+  },
+  "generated_at": "2026-11-15T10:00:01Z"
+}

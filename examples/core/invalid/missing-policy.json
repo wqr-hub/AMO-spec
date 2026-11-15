@@ -1,0 +1,18 @@
+{
+  "amo_version": "0.2.0",
+  "object_id": "amo:core:INVALID001",
+  "object_type": "amo.core:OBJECT",
+  "schema_version": "0.2.0",
+  "identity": {
+    "name": "Invalid Object"
+  },
+  "state": {
+    "status": "ACTIVE",
+    "version": 1,
+    "values": {}
+  },
+  "relations": [],
+  "capabilities": [],
+  "created_at": "2026-11-10T00:00:00Z",
+  "updated_at": "2026-11-10T00:00:00Z"
+}

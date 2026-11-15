@@ -1,0 +1,21 @@
+{
+  "action_id": "amo:action:01JACTION001",
+  "action_type": "amo.core:UPDATE",
+  "target": {
+    "object_id": "amo:core:01JXYZ123456789"
+  },
+  "actor": {
+    "actor_type": "AGENT",
+    "actor_id": "assistant-001"
+  },
+  "input": {
+    "state.values.temperature": 24.5
+  },
+  "preconditions": {
+    "expected_version": 1
+  },
+  "execution": {
+    "mode": "VALIDATE"
+  },
+  "requested_at": "2026-11-10T00:00:00Z"
+}

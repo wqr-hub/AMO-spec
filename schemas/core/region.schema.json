@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/region.schema.json",
+  "type": "object",
+  "required": ["region_id", "asset_id", "coordinate_system", "bbox", "created_at"],
+  "properties": {
+    "region_id": {"$ref": "#/$defs/id"},
+    "asset_id": {"$ref": "#/$defs/id"},
+    "coordinate_system": {
+      "type": "object",
+      "required": ["kind", "origin", "x_axis", "y_axis", "units"],
+      "properties": {
+        "kind": {"enum": ["NORMALIZED", "PIXEL"]},
+        "origin": {"enum": ["TOP_LEFT", "BOTTOM_LEFT"]},
+        "x_axis": {"enum": ["RIGHT"]},
+        "y_axis": {"enum": ["DOWN", "UP"]},
+        "units": {"enum": ["NORMALIZED", "PIXEL"]},
+        "reference_width": {"type": "integer", "minimum": 1},
+        "reference_height": {"type": "integer", "minimum": 1}
+      }
+    },
+    "bbox": {
+      "type": "object",
+      "required": ["x_min", "y_min", "x_max", "y_max"],
+      "properties": {
+        "x_min": {"type": "number", "minimum": 0},
+        "y_min": {"type": "number", "minimum": 0},
+        "x_max": {"type": "number", "minimum": 0},
+        "y_max": {"type": "number", "minimum": 0}
+      }
+    },
+    "labels": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "object_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "sequence": {"type": "integer", "minimum": 0},
+    "created_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

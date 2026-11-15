@@ -1,0 +1,29 @@
+{
+  "amo_version": "0.2.0",
+  "object_id": "amo:core:01JXYZ123456789",
+  "object_type": "amo.core:OBJECT",
+  "schema_version": "0.2.0",
+  "identity": {
+    "name": "Example Object",
+    "aliases": [],
+    "external_ids": []
+  },
+  "state": {
+    "status": "ACTIVE",
+    "version": 1,
+    "values": {}
+  },
+  "relations": [],
+  "capabilities": [],
+  "policy": {
+    "visibility": "PRIVATE",
+    "access_rules": []
+  },
+  "evidence_refs": [],
+  "event_refs": [],
+  "memory_refs": [],
+  "embedding_refs": [],
+  "extensions": {},
+  "created_at": "2026-11-10T00:00:00Z",
+  "updated_at": "2026-11-10T00:00:00Z"
+}

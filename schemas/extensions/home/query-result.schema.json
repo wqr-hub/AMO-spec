@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/extensions/home/query-result.schema.json",
+  "type": "object",
+  "required": ["query_id", "profile_version", "status", "outcome", "completeness", "result_sources", "items", "coverage", "generated_at"],
+  "properties": {
+    "query_id": {"$ref": "#/$defs/id"},
+    "profile_version": {"const": "0.2.0"},
+    "status": {"enum": ["SUCCEEDED", "REJECTED", "FAILED"]},
+    "outcome": {"enum": ["FOUND", "NOT_FOUND", "NOT_AUTHORIZED", "NOT_SYNCED", "UNKNOWN"]},
+    "completeness": {"enum": ["COMPLETE", "PARTIAL"]},
+    "result_sources": {
+      "type": "array",
+      "items": {"enum": ["CURRENT_STATE", "CONFIRMED_MEMORY", "SIMILARITY_CANDIDATE"]},
+      "uniqueItems": true
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_type", "object_id", "match_kind"],
+        "properties": {
+          "source_type": {"enum": ["CURRENT_STATE", "CONFIRMED_MEMORY", "SIMILARITY_CANDIDATE"]},
+          "object_id": {"$ref": "#/$defs/id"},
+          "match_kind": {"enum": ["EXACT", "SIMILAR", "MEMORY"]},
+          "object_version": {"type": "integer", "minimum": 0},
+          "observed_at": {"type": "string", "format": "date-time"},
+          "summary": {"type": "string"}
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["partial_reasons"],
+      "properties": {
+        "partial_reasons": {
+          "type": "array",
+          "items": {"enum": ["NOT_SYNCED", "AUTHORIZATION_FILTERED", "STALE_INDEX", "UNRESOLVED_REFERENCES"]},
+          "uniqueItems": true
+        },
+        "evaluated_object_count": {"type": "integer", "minimum": 0},
+        "unresolved_reference_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "next_cursor": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"completeness": {"const": "PARTIAL"}}},
+      "then": {"properties": {"coverage": {"properties": {"partial_reasons": {"minItems": 1}}}}}
+    },
+    {
+      "if": {"properties": {"outcome": {"const": "NOT_FOUND"}}},
+      "then": {"properties": {"completeness": {"const": "COMPLETE"}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

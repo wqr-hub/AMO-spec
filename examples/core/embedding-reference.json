@@ -1,0 +1,31 @@
+{
+  "embedding_id": "amo:embedding:01JEMB002",
+  "source": {
+    "source_type": "REGION",
+    "source_id": "amo:region:PHOTO001-001",
+    "source_version": "1"
+  },
+  "modality": "IMAGE",
+  "model": {
+    "provider": "example-provider",
+    "model_id": "example-vision-embedding",
+    "model_version": "1.0"
+  },
+  "dimensions": 1024,
+  "distance_metric": "COSINE",
+  "vector_space": "home-image-v1",
+  "content_hash": {
+    "algorithm": "SHA-256",
+    "value": "f1d7c0e7e5f2a3b4c8d969eef6ecad3c29a3a629280e686cff8ca7c05a1f3bad"
+  },
+  "preprocess": {
+    "spec": "crop-resize-normalize",
+    "version": "1.0"
+  },
+  "vector_reference": {
+    "storage_type": "EXTERNAL",
+    "reference": "vector://home/regions/PHOTO001-001"
+  },
+  "status": "AVAILABLE",
+  "created_at": "2026-11-12T08:00:02Z"
+}

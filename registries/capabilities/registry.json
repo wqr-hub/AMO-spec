@@ -1,0 +1,17 @@
+{
+  "registry": "capabilities",
+  "version": "0.2.0",
+  "status": "PUBLIC_PREVIEW",
+  "maintainer": "AMO project maintainers (preview responsibility)",
+  "entries": [
+    {"id": "amo.core:READ", "name": "Read", "description": "Read object information.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#83-初始-core-能力"},
+    {"id": "amo.core:UPDATE", "name": "Update", "description": "Update object state.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#83-初始-core-能力"},
+    {"id": "amo.core:DELETE", "name": "Delete", "description": "Delete an object.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#83-初始-core-能力"},
+    {"id": "amo.core:RELATE", "name": "Relate", "description": "Create or remove relations.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#83-初始-core-能力"},
+    {"id": "amo.core:OBSERVE", "name": "Observe", "description": "Record observations.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#83-初始-core-能力"},
+    {"id": "amo.core:EXPORT", "name": "Export", "description": "Export object data.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#83-初始-core-能力"},
+    {"id": "amo.core:ARCHIVE", "name": "Archive", "description": "Archive an object.", "namespace": "amo.core", "status": "ACTIVE", "since": "0.2.0", "spec": "specification/AMO-Core.md#83-初始-core-能力"},
+    {"id": "amo.home:ADJUST_INVENTORY", "name": "Adjust Inventory", "description": "Set an item's absolute inventory quantity in the existing unit.", "namespace": "amo.home", "status": "PUBLIC_PREVIEW", "since": "0.1.0", "version": "0.1.0", "spec": "extensions/home/README.md", "manifest": "extensions/home/extension.json"},
+    {"id": "amo.home:MOVE_ITEM", "name": "Move Item", "description": "Move an item to another stable space identifier.", "namespace": "amo.home", "status": "PUBLIC_PREVIEW", "since": "0.1.0", "version": "0.1.0", "spec": "extensions/home/README.md", "manifest": "extensions/home/extension.json"}
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/memory.schema.json",
+  "type": "object",
+  "required": ["memory_id", "memory_type", "scope", "content", "provenance", "confirmation", "lifecycle", "created_at", "updated_at"],
+  "properties": {
+    "memory_id": {"$ref": "#/$defs/id"},
+    "memory_type": {"enum": ["FACT", "PREFERENCE", "HABIT", "CONTEXT", "SUMMARY", "INSTRUCTION"]},
+    "scope": {
+      "type": "object",
+      "required": ["scope_type", "scope_id"],
+      "properties": {
+        "scope_type": {"enum": ["USER", "FAMILY", "ORGANIZATION", "OBJECT", "APPLICATION"]},
+        "scope_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "content": {"type": "object"},
+    "related_object_ids": {"$ref": "#/$defs/ids"},
+    "related_event_ids": {"$ref": "#/$defs/ids"},
+    "related_evidence_ids": {"$ref": "#/$defs/ids"},
+    "provenance": {
+      "type": "object",
+      "required": ["source_type"],
+      "properties": {
+        "source_type": {"enum": ["USER_STATEMENT", "MODEL_INFERENCE", "SYSTEM_RECORD", "OBJECT_STATE", "EVENT", "EVIDENCE", "EXTERNAL_SOURCE"]},
+        "source_ids": {"$ref": "#/$defs/ids"},
+        "model": {
+          "type": "object",
+          "required": ["provider", "model_id", "model_version"],
+          "properties": {
+            "provider": {"type": "string", "minLength": 1},
+            "model_id": {"type": "string", "minLength": 1},
+            "model_version": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["PROPOSED", "CONFIRMED", "REJECTED"]},
+        "confirmed_by": {"$ref": "#/$defs/actor"},
+        "confirmed_at": {"type": "string", "format": "date-time"},
+        "rejected_by": {"$ref": "#/$defs/actor"},
+        "rejected_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "from": {"type": ["string", "null"], "format": "date-time"},
+        "to": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": ["status", "changed_at"],
+      "properties": {
+        "status": {"enum": ["ACTIVE", "WITHDRAWN", "EXPIRED", "DELETED"]},
+        "changed_at": {"type": "string", "format": "date-time"},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "extensions": {"type": "object"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"confirmation": {"properties": {"status": {"const": "CONFIRMED"}}}}},
+      "then": {"properties": {"confirmation": {"required": ["confirmed_by", "confirmed_at"]}}}
+    },
+    {
+      "if": {"properties": {"lifecycle": {"properties": {"status": {"enum": ["WITHDRAWN", "DELETED"]}}}}},
+      "then": {"properties": {"lifecycle": {"required": ["reason"]}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "actor": {
+      "type": "object",
+      "required": ["actor_id", "actor_type"],
+      "properties": {
+        "actor_id": {"$ref": "#/$defs/id"},
+        "actor_type": {"enum": ["USER", "AGENT", "APPLICATION", "SERVICE", "ORGANIZATION", "SYSTEM"]}
+      }
+    }
+  }
+}

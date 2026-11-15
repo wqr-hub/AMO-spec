@@ -1,0 +1,15 @@
+{
+  "query_id": "amo:query:INVALID001",
+  "profile_version": "0.2.0",
+  "status": "SUCCEEDED",
+  "outcome": "NOT_FOUND",
+  "completeness": "PARTIAL",
+  "result_sources": ["CURRENT_STATE"],
+  "items": [],
+  "coverage": {
+    "partial_reasons": ["NOT_SYNCED"],
+    "evaluated_object_count": 0,
+    "unresolved_reference_count": 0
+  },
+  "generated_at": "2026-11-15T10:00:01Z"
+}

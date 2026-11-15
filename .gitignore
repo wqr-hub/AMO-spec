@@ -1,2 +1,8 @@
 .DS_Store
 ._*
+.obsidian/
+.venv/
+.pytest_cache/
+/internal/
+__pycache__/
+*.py[cod]

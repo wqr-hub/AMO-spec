@@ -1,0 +1,31 @@
+{
+  "amo_version": "0.2.0",
+  "object_id": "amo:home:INVALID-ITEM",
+  "object_type": "amo.home:ITEM_INSTANCE",
+  "schema_version": "0.1.0",
+  "identity": {
+    "name": "Unassigned Item"
+  },
+  "state": {
+    "status": "ACTIVE",
+    "version": 1,
+    "values": {}
+  },
+  "relations": [],
+  "capabilities": [],
+  "policy": {
+    "visibility": "PRIVATE",
+    "access_rules": []
+  },
+  "extensions": {
+    "amo.home": {
+      "extension_version": "0.1.0",
+      "inventory": {
+        "quantity": 1,
+        "unit": "pcs"
+      }
+    }
+  },
+  "created_at": "2026-11-10T00:00:00Z",
+  "updated_at": "2026-11-10T00:00:00Z"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/action-result.schema.json",
+  "type": "object",
+  "required": ["action_id", "status"],
+  "properties": {
+    "action_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["ACCEPTED", "PENDING_APPROVAL", "RUNNING", "SUCCEEDED", "FAILED", "REJECTED", "CONFLICT", "CANCELLED"]},
+    "target": {"type": "object", "required": ["object_id"], "properties": {"object_id": {"type": "string", "minLength": 1}}},
+    "result": {"type": "object", "properties": {"new_version": {"type": "integer", "minimum": 0}}},
+    "event": {"type": "object", "required": ["event_id"], "properties": {"event_id": {"type": "string", "minLength": 1}}},
+    "executed_at": {"type": "string", "format": "date-time"},
+    "error": {"type": "object", "required": ["code", "message"], "properties": {"code": {"type": "string", "minLength": 1}, "message": {"type": "string"}, "details": {"type": "object"}}}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "SUCCEEDED"}}}, "then": {"required": ["result"]}},
+    {"if": {"properties": {"status": {"enum": ["FAILED", "REJECTED", "CONFLICT"]}}}, "then": {"required": ["error"]}}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "registry": "extensions",
+  "version": "0.2.0",
+  "status": "PUBLIC_PREVIEW",
+  "maintainer": "AMO project maintainers (preview responsibility)",
+  "entries": [
+    {
+      "id": "amo.home",
+      "name": "AMO Home Extension",
+      "description": "Minimal family, storage space and inventory item extension.",
+      "namespace": "amo.home",
+      "status": "PUBLIC_PREVIEW",
+      "since": "0.1.0",
+      "version": "0.1.0",
+      "spec": "extensions/home/README.md",
+      "manifest": "extensions/home/extension.json"
+    }
+  ]
+}

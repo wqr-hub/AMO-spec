@@ -1,12 +1,12 @@
 # AMO Core Specification V0.1.1 — Normative Schema
 
-> **AMO — AI Managed Object**  
-> **Version:** 0.1.1  
-> **Status:** Draft / Normative  
+> **AMO — AI Managed Object**
+> **Version:** 0.1.1
+> **Status:** Draft / Normative
 > **Schema Draft:** `https://amo.ai/schema/0.1.1/amo.schema.json`
-> 
+>
 > 本版本开始从“概念规范”进入**可开发、可验证、可实现**的 Normative Schema 阶段。
-> 
+>
 > 以下定义优先基于现有「家里有」数据模型中的 `Family / HomeSpace / Item / ItemInstance / Inventory / FamilyMemory / Event / Embedding` 等概念，再进行跨行业抽象。现有需求文档已经明确将家庭空间、物品、行为和 AI 记忆作为长期数据资产，并采用关系数据 + 向量检索支撑 AI 查询和推理。
 
 ---

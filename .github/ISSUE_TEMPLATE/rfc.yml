@@ -1,0 +1,32 @@
+name: RFC proposal
+description: 提议修改 Core 或专题规范
+title: "[RFC] "
+labels: ["rfc"]
+body:
+  - type: input
+    id: scope
+    attributes:
+      label: 影响范围
+      placeholder: Object Identity / Action / Extension / Package / Agent / Security / Sync
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题
+      description: 说明现有条款为何不足，并链接相关章节或 RFC。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案
+      description: 包含兼容性、迁移、安全和测试影响。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案与未决问题
+    validations:
+      required: true

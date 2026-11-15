@@ -1,0 +1,7 @@
+{
+  "action_id": "amo:action:HOME001", "action_type": "amo.home:ADJUST_INVENTORY",
+  "target": {"object_id": "amo:home:ITEM001"}, "actor": {"actor_type": "AGENT", "actor_id": "home-assistant"},
+  "input": {"quantity": 1, "unit": "pcs"}, "preconditions": {"expected_version": 2},
+  "execution": {"mode": "EXECUTE", "idempotency_key": "inventory-update-001"},
+  "requested_at": "2026-11-10T00:00:00Z"
+}

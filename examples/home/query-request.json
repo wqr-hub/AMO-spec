@@ -1,0 +1,16 @@
+{
+  "query_id": "amo:query:HOME001",
+  "profile_version": "0.2.0",
+  "query_type": "SPACE_CONTENTS",
+  "scope": {
+    "family_object_id": "home-family-001",
+    "space_object_id": "amo:home:FRIDGE001",
+    "depth": "RECURSIVE"
+  },
+  "filters": {
+    "lifecycle_statuses": ["ACTIVE"],
+    "quantity_min": 1
+  },
+  "page_size": 20,
+  "requested_at": "2026-11-15T10:00:00Z"
+}

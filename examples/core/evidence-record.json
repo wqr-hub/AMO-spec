@@ -1,0 +1,25 @@
+{
+  "evidence_id": "amo:evidence:PHOTO001-001",
+  "evidence_type": "AI_INFERENCE",
+  "source": {
+    "source_type": "IMAGE",
+    "asset_id": "amo:asset:PHOTO001",
+    "region_id": "amo:region:PHOTO001-001"
+  },
+  "claim": {
+    "field": "identity.name",
+    "value": "Banana",
+    "related_object_ids": ["amo:home:ITEM001"]
+  },
+  "confidence": 0.96,
+  "model": {
+    "provider": "example-provider",
+    "model_id": "example-object-detector",
+    "model_version": "1.0"
+  },
+  "valid_time": {
+    "from": "2026-11-12T08:00:00Z",
+    "to": null
+  },
+  "recorded_at": "2026-11-12T08:00:01Z"
+}

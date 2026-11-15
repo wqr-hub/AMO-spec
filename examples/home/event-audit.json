@@ -1,0 +1,26 @@
+{
+  "event_id": "amo:event:HOME002",
+  "event_type": "amo.core:OBJECT_UPDATED",
+  "target": {
+    "target_type": "OBJECT",
+    "target_id": "amo:home:ITEM001"
+  },
+  "actor": {
+    "actor_type": "AGENT",
+    "actor_id": "home-assistant"
+  },
+  "changes": [
+    {
+      "path": "/extensions/amo.home/inventory/quantity",
+      "change_type": "UPDATE",
+      "old_value": 2,
+      "new_value": 1
+    }
+  ],
+  "object_version_before": 2,
+  "object_version_after": 3,
+  "action_id": "amo:action:HOME001",
+  "correlation_id": "inventory-update-001",
+  "occurred_at": "2026-11-10T00:00:01Z",
+  "recorded_at": "2026-11-10T00:00:01Z"
+}

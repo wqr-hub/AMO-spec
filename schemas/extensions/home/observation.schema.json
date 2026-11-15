@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/extensions/home/observation.schema.json",
+  "type": "object",
+  "required": ["observation_id", "profile_version", "family_object_id", "asset_id", "regions", "evidence_ids", "detector", "observed_at", "recorded_at"],
+  "properties": {
+    "observation_id": {"$ref": "#/$defs/id"},
+    "profile_version": {"const": "0.2.0"},
+    "family_object_id": {"$ref": "#/$defs/id"},
+    "asset_id": {"$ref": "#/$defs/id"},
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["region_id", "region_kind"],
+        "properties": {
+          "region_id": {"$ref": "#/$defs/id"},
+          "region_kind": {"enum": ["ITEM", "SPACE", "OTHER"]},
+          "object_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+          "labels": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "detector": {
+      "type": "object",
+      "required": ["provider", "model_id", "model_version"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "model_id": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "observed_at": {"type": "string", "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

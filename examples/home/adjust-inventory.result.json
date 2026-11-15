@@ -1,0 +1,5 @@
+{
+  "action_id": "amo:action:HOME001", "status": "SUCCEEDED", "target": {"object_id": "amo:home:ITEM001"},
+  "result": {"updated_fields": ["extensions.amo.home.inventory.quantity"], "new_version": 3},
+  "event": {"event_id": "amo:event:HOME001"}, "executed_at": "2026-11-10T00:00:01Z"
+}

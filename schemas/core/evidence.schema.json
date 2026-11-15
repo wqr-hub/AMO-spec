@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/evidence.schema.json",
+  "type": "object",
+  "required": ["evidence_id", "evidence_type", "source", "claim", "recorded_at"],
+  "properties": {
+    "evidence_id": {"$ref": "#/$defs/id"},
+    "evidence_type": {"enum": ["OBSERVATION", "USER_CONFIRMATION", "AI_INFERENCE", "SENSOR_DATA", "EXTERNAL_SOURCE", "SYSTEM_RECORD"]},
+    "source": {
+      "type": "object",
+      "required": ["source_type"],
+      "properties": {
+        "source_type": {"enum": ["USER", "IMAGE", "AUDIO", "VIDEO", "TEXT", "SENSOR", "EXTERNAL_SYSTEM", "SYSTEM"]},
+        "source_id": {"$ref": "#/$defs/id"},
+        "asset_id": {"$ref": "#/$defs/id"},
+        "region_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["field"],
+      "properties": {
+        "field": {"type": "string", "minLength": 1},
+        "value": {},
+        "related_object_ids": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "model": {
+      "type": "object",
+      "required": ["provider", "model_id", "model_version"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "model_id": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "valid_time": {
+      "type": "object",
+      "properties": {
+        "from": {"type": ["string", "null"], "format": "date-time"},
+        "to": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/embedding-reference.schema.json",
+  "type": "object",
+  "required": ["embedding_id", "source", "modality", "model", "dimensions", "vector_reference", "status", "created_at"],
+  "properties": {
+    "embedding_id": {"$ref": "#/$defs/id"},
+    "source": {
+      "type": "object",
+      "required": ["source_type", "source_id"],
+      "properties": {
+        "source_type": {"enum": ["OBJECT", "ASSET", "REGION"]},
+        "source_id": {"$ref": "#/$defs/id"},
+        "source_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "modality": {"enum": ["TEXT", "IMAGE", "AUDIO", "VIDEO", "MULTIMODAL", "SENSOR"]},
+    "model": {
+      "type": "object",
+      "required": ["provider", "model_id", "model_version"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "model_id": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "dimensions": {"type": "integer", "minimum": 1},
+    "distance_metric": {"enum": ["COSINE", "DOT_PRODUCT", "EUCLIDEAN", "OTHER"]},
+    "vector_space": {"type": "string", "minLength": 1},
+    "content_hash": {
+      "type": "object",
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": {"enum": ["SHA-256", "SHA-512", "OTHER"]},
+        "value": {"type": "string", "minLength": 1}
+      }
+    },
+    "preprocess": {
+      "type": "object",
+      "required": ["spec", "version"],
+      "properties": {
+        "spec": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1}
+      }
+    },
+    "vector_reference": {
+      "type": "object",
+      "required": ["storage_type", "reference"],
+      "properties": {
+        "storage_type": {"enum": ["EXTERNAL", "INLINE_REFERENCE", "PACKAGE"]},
+        "reference": {"type": "string", "minLength": 1}
+      }
+    },
+    "status": {"enum": ["AVAILABLE", "REBUILD_REQUIRED", "STALE", "INVALID"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}
