@@ -9,7 +9,10 @@
   },
   "filters": {
     "lifecycle_statuses": ["ACTIVE"],
-    "quantity_min": 1
+    "quantity_min": 1,
+    "location_status": "POSSIBLE_MOVED",
+    "include_observation_history": true,
+    "observation_history_limit": 20
   },
   "page_size": 20,
   "requested_at": "2026-11-15T10:00:00Z"

@@ -83,11 +83,13 @@ Both Actions use namespaced `action_type`, require `expected_version`, and requi
 ## Semantic Boundaries
 
 - **Memory is not inventory.** Memory is future reasoning context, not current State. A location note is a historical statement and must not create or overwrite `amo.core:LOCATED_IN`.
-- **A query is not a write.** Space contents, item location, and memory retrieval are read-only. Query results distinguish current state, confirmed memory, and similarity candidates and do not retain execution permission.
+- **An observation is not current state.** A visual, manual, or device observation can support `POSSIBLE_MOVED`, but it does not overwrite the declared `LOCATED_IN` relation. `NOT_VISIBLE` is scoped evidence, not absence or deletion.
+- **A query is not a write.** Space contents, item location, observation history, and memory retrieval are read-only. Query results distinguish current state, observation evidence, confirmed memory, and similarity candidates and do not retain execution permission.
 - **Unknown does not mean absent.** When authorization, synchronization, or indexing is incomplete, do not report "not in the household"; return an explicit partial or denial reason.
 - **Sharing revocation is not entity deletion.** Sharing access withdrawal, privacy withdrawal, synchronization tombstones, and business deletion are separate concepts.
 - **Names are not identity.** Different spaces in one family may share a name. Applications may impose narrower naming rules, but imports of valid external same-name spaces must not merge or silently drop them.
 - **Records are not Core Objects.** Memory, Event, Asset, Region, and Embedding Reference use independent record identities and explicit references. Do not create duplicate Home object types to bypass record semantics.
+- **A reminder is not object state.** Reminder creation, reading, completion, or expiry does not advance inventory version or change the target lifecycle. Proposed changes require a separate authorized Action.
 
 These interpretations do not add mandatory `amo.home 0.2.0` fields. Profile support subsets, versions, and compatibility declarations remain subject to RFC acceptance.
 

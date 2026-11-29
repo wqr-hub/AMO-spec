@@ -35,6 +35,8 @@ class RepositoryStructureTests(unittest.TestCase):
             "specification/AMO-Synchronization.md",
             "specification/AMO-Records.md",
             "schemas/core",
+            "schemas/agent",
+            "schemas/core/sync-conflict.schema.json",
             "schemas/README.md",
             "registries/object-types",
             "registries/relation-types",
@@ -47,6 +49,8 @@ class RepositoryStructureTests(unittest.TestCase):
             "extensions/home/profiles/memory-profile.md",
             "extensions/home/profiles/query-profile.md",
             "extensions/home/profiles/observation-profile.md",
+            "extensions/home/profiles/reminder-profile.md",
+            "schemas/extensions/home/reminder.schema.json",
             "extensions/README.md",
             "examples/core",
             "examples/home",
@@ -130,7 +134,6 @@ class RepositoryStructureTests(unittest.TestCase):
 
     def test_placeholder_directories_removed(self):
         removed = [
-            "schemas/agent",
             "schemas/package",
             "sdk/python",
             "sdk/typescript",

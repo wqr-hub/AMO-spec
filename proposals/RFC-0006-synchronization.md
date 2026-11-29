@@ -18,6 +18,12 @@ Multi-device and cross-application synchronization needs causal ordering, confli
 - Object version is separate from transport cursor/sequence. Expired increments do not mean entity deletion.
 - Tombstone, privacy withdrawal, sharing-access withdrawal, and business archival are separate states.
 - Full recovery declares a consistent cutoff, and sharing withdrawal cleans shared indexes and attachment access without deleting valid private copies.
+- Observation records preserve stable observation and source-event identities; retries are idempotent and do not duplicate facts.
+- Observation retry state, device identity, and vector indexing are separate from the authoritative observation fact.
+- `NOT_VISIBLE` evidence is never converted into deletion, absence, or zero inventory during synchronization.
+- Field-level conflict records may preserve target, path, base version, candidates, source IDs, time, tombstone state, and resolution outcome.
+- Delta merge, LWW, tombstone precedence, and evidence-set union are optional implementation strategies, not universal Core algorithms.
+- Unresolved or deferred conflicts remain explicit and can require user confirmation.
 
 ## Open Questions
 
@@ -26,9 +32,13 @@ Multi-device and cross-application synchronization needs causal ordering, confli
 - Policy revocation and offline Actions.
 - Authorized synchronization or encrypted backup of PRIVATE data and withdrawal propagation.
 - Encryption, key rotation, and cross-tenant boundaries.
+- Observation device attestation and trusted-source registration.
+- Standard conflict-report consumption and user-resolution APIs.
 
 ## Acceptance
 
 - Concurrent modification, deletion recovery, relation conflict, identity merge, and sharing-index cleanup have reproducible tests.
+- Observation duplicate/replay, ambiguous evidence, and partial-history recovery have reproducible tests.
+- Field-level conflict fixtures cover concurrent quantity changes, deletion versus update, unresolved outcomes, and snapshot gaps.
 - Unknown data and unresolved references are not lost.
 - Synchronization state explains conflict outcomes.

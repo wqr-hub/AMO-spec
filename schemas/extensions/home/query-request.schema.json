@@ -19,10 +19,27 @@
     "filters": {
       "type": "object",
       "properties": {
-        "lifecycle_statuses": {"type": "array", "items": {"enum": ["ACTIVE", "INACTIVE", "ARCHIVED", "DELETED", "UNKNOWN"]}},
+        "lifecycle_statuses": {
+          "type": "array",
+          "items": {"enum": ["ACTIVE", "INACTIVE", "ARCHIVED", "DELETED", "UNKNOWN"]},
+          "uniqueItems": true
+        },
         "quantity_min": {"type": "number", "minimum": 0},
         "quantity_max": {"type": "number", "minimum": 0},
-        "text": {"type": "string", "minLength": 1}
+        "space_kind": {
+          "enum": ["ROOM", "FURNITURE", "CONTAINER", "ZONE"]
+        },
+        "observed_space_object_id": {"$ref": "#/$defs/id"},
+        "location_status": {
+          "enum": ["CONSISTENT", "POSSIBLE_MOVED", "CONFLICTING", "UNVERIFIED", "UNKNOWN"]
+        },
+        "text": {"type": "string", "minLength": 1},
+        "include_observation_history": {"type": "boolean"},
+        "observation_history_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
       }
     },
     "observed_as_of": {"type": "string", "format": "date-time"},

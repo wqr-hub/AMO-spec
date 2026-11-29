@@ -13,6 +13,7 @@ Core V0.2.0 defines reference fields in the main object model, but independent E
 - Explicit references to objects, relations, Assets, and Regions.
 - Unknown-field preservation.
 - Records that are not Core Objects, Actions, or authorization bypasses.
+- Observation records that distinguish visual, manual, device, and system evidence.
 
 This document does not raise the Core version, require `amo.home 0.1.0` to implement every record type, or define Package archives, transport, or synchronization. Schema success proves only structural and limited semantic consistency.
 
@@ -108,7 +109,52 @@ Coordinate conversion, rotation, multi-page media, video timelines, and missing 
 
 A Region or whole image is not object identity. Region-to-object links use explicit records or an adopted Profile.
 
-## 7. Embedding Reference
+## 7. Observation
+
+Schema: [`schemas/extensions/home/observation.schema.json`](../schemas/extensions/home/observation.schema.json)
+
+Observation records a household-scoped fact about a subject at a time. It is not current State, inventory, a live `LOCATED_IN` relation, or a Core Object.
+
+| Field | Meaning |
+|---|---|
+| `observation_id` | Stable observation identity |
+| `observation_kind` | VISUAL, MANUAL, DEVICE, or SYSTEM |
+| `source` | Mobile photo, receipt, manual, voice, robot camera, or external device |
+| `observation_type` | Detection, reidentification, movement, quantity, non-visibility, manual confirmation, or robot verification |
+| `subject_object_ids` | Stable objects supported by the observation |
+| `match_kind` | Existing match, possible match, new instance, ambiguous, or unresolved |
+| `context_space_object_id` / `observed_space_object_id` | Context and observed location, not the declared relation |
+| `asset_id` / `regions` / `detector` | Required for visual observation, optional for manual or voice statements |
+| `evidence_ids` | Evidence records supporting the observation |
+| `observer` / `device` | Descriptive subject and device references; actual trust comes from authentication |
+| `observed_at` / `recorded_at` | Observation and record times |
+| `status` | VALID, WITHDRAWN, REJECTED, or DELETED record lifecycle |
+
+Visual observations require media, Region, and detector information. Manual, voice, and system observations may omit them and must not fabricate an Asset. `NOT_VISIBLE` means not visible in the covered observation scope; it is not absence or deletion. A receipt record cannot create a visual location observation.
+
+The subject may be `amo.home:ITEM_INSTANCE` in a Home implementation, but the record type is not limited to that object type. Device identity and authorization belong to the Security/Agent boundary, not to a client-asserted `device_id`. A 3D position requires a `frame_id` and declared coordinate interpretation.
+
+## 8. Reminder
+
+Schema: [`schemas/extensions/home/reminder.schema.json`](../schemas/extensions/home/reminder.schema.json)
+
+Reminder records user attention and follow-up for an object. It is not object State, inventory, Memory, or an Action.
+
+| Field | Meaning |
+|---|---|
+| `reminder_id` | Stable record identity |
+| `family_object_id` | Household boundary |
+| `owner_scope` | User or family audience |
+| `target_object_id` | Stable target object |
+| `trigger_type` / `priority` | Why the reminder exists and its user priority |
+| `content` / `source` | Structured content and provenance |
+| `dedupe_key` / `source_version` | Idempotent generation context |
+| `status` | ACTIVE, READ, COMPLETED, IGNORED, or EXPIRED |
+| Lifecycle timestamps | Created, updated, read, completed, and expiration times |
+
+Creating or changing a reminder does not advance the target object's state version. Private objects and reminder content must not enter shared delivery without authorization. Scheduling and local notification mechanics remain implementation details.
+
+## 9. Embedding Reference
 
 Schema: [`schemas/core/embedding-reference.schema.json`](../schemas/core/embedding-reference.schema.json)
 
@@ -116,15 +162,15 @@ Embedding Reference links retrieval vectors to source, model, and storage metada
 
 It distinguishes:
 
-- Object, Asset, or Region source.
+- Object, object-name, Asset, Region, Memory, or Conversation source.
 - Model, version, modality, dimensions, distance metric, and preprocessing.
-- Vector space, content digest, and source version.
+- Vector space, feature specification, content digest, preprocessing version, and source version.
 - Available, rebuild-required, stale, or invalid status.
 - External vector references and record metadata.
 
 Same dimensions do not imply compatibility. Model unavailability, rebuild failure, or stale index does not prove source-object absence.
 
-## 8. Security and Migration
+## 10. Security and Migration
 
 - Content hash cannot replace record identity; identical text does not always mean one Memory.
 - Import checks identity conflicts, unknown extensions, references, and size limits.
@@ -132,12 +178,14 @@ Same dimensions do not imply compatibility. Model unavailability, rebuild failur
 - Migration reports distinguish objects, relations, independent records, unresolved references, unknown fields, and data loss.
 - Package encapsulation remains governed by [RFC-0004](../proposals/RFC-0004-package-format.md).
 
-## 9. Completion Criteria
+## 11. Completion Criteria
 
 Before this document becomes Accepted:
 
-1. Cross-implementation fixtures cover Memory, Evidence, Event, Asset, Region, and Embedding Reference.
-2. Home, Package, Agent, Sync, and Security agree on field ownership.
-3. The Validator covers structure, conditional fields, and known semantics.
-4. Behavior tests cover withdrawal, deletion, tombstones, rebuild, and unknown-record fidelity.
-5. Schema versioning and compatibility rules are explicit.
+1. Cross-implementation fixtures cover Memory, Evidence, Event, Asset, Region, Observation, Reminder, and Embedding Reference.
+2. Observation fixtures cover visual, manual/voice, receipt, device, ambiguous match, and 3D frame branches.
+3. Text and image embeddings use compatible vector-space, feature, and preprocessing metadata.
+4. Home, Package, Agent, Sync, and Security agree on field ownership.
+5. The Validator covers structure, conditional fields, and known semantics.
+6. Behavior tests cover withdrawal, deletion, tombstones, rebuild, and unknown-record fidelity.
+7. Schema versioning and compatibility rules are explicit.

@@ -1,0 +1,21 @@
+{
+  "skill_id": "amo.skill:home.storage-plan",
+  "name": "Household storage plan",
+  "version": "1.0.0",
+  "trigger_summary": "Create a read-only storage recommendation for authorized household items.",
+  "allowed_tool_ids": [
+    "amo.tool:home.find_items"
+  ],
+  "knowledge_namespaces": ["amo.home.storage"],
+  "permission_scopes": ["amo.home:read"],
+  "instruction_ref": "amo:knowledge-ref:home.storage-plan.v1",
+  "output_contract": {
+    "type": "object",
+    "required": ["recommendations"],
+    "properties": {
+      "recommendations": {"type": "array"}
+    }
+  },
+  "access_mode": "READ_ONLY",
+  "status": "DRAFT"
+}

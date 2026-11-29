@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/agent/skill-manifest.schema.json",
+  "type": "object",
+  "required": ["skill_id", "name", "version", "trigger_summary", "allowed_tool_ids", "knowledge_namespaces", "permission_scopes", "instruction_ref", "output_contract", "access_mode", "status"],
+  "properties": {
+    "skill_id": {"$ref": "#/$defs/id"},
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "trigger_summary": {"type": "string", "minLength": 1},
+    "allowed_tool_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "knowledge_namespaces": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "permission_scopes": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "instruction_ref": {"$ref": "#/$defs/id"},
+    "output_contract": {"type": ["object", "boolean"]},
+    "access_mode": {"enum": ["READ_ONLY", "READ_WRITE"]},
+    "status": {"enum": ["DRAFT", "ACTIVE", "DISABLED"]},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

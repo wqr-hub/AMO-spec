@@ -1,0 +1,29 @@
+{
+  "conflict_id": "amo:sync-conflict:HOME001",
+  "target": {
+    "target_type": "OBJECT",
+    "target_id": "amo:home:ITEM001"
+  },
+  "field_path": "/extensions/amo.home/inventory/quantity",
+  "conflict_type": "FIELD_VALUE",
+  "base_version": 2,
+  "candidates": [
+    {
+      "source_id": "device-phone",
+      "version": 2,
+      "observed_at": "2026-11-30T08:00:00Z",
+      "value": 2
+    },
+    {
+      "source_id": "device-tablet",
+      "version": 2,
+      "observed_at": "2026-11-30T08:00:01Z",
+      "value": 3
+    }
+  ],
+  "resolution": {
+    "status": "DEFERRED",
+    "reason": "The application strategy requires user confirmation for conflicting quantity changes."
+  },
+  "detected_at": "2026-11-30T08:00:02Z"
+}

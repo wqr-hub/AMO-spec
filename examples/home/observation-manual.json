@@ -1,0 +1,20 @@
+{
+  "observation_id": "amo:observation:MANUAL001-001",
+  "profile_version": "0.2.0",
+  "family_object_id": "home-family-001",
+  "observation_kind": "MANUAL",
+  "source": "MANUAL",
+  "observation_type": "MANUALLY_CONFIRMED",
+  "subject_object_ids": ["amo:home:ITEM001"],
+  "match_kind": "MATCHED_INSTANCE",
+  "context_space_object_id": "amo:home:FRIDGE001",
+  "observed_space_object_id": "amo:home:FRIDGE001",
+  "evidence_ids": ["amo:evidence:MANUAL001-001"],
+  "observer": {
+    "actor_type": "USER",
+    "actor_id": "user-001"
+  },
+  "observed_at": "2026-11-12T08:05:00Z",
+  "recorded_at": "2026-11-12T08:05:01Z",
+  "status": "VALID"
+}

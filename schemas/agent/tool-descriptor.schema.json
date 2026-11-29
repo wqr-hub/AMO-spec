@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/agent/tool-descriptor.schema.json",
+  "type": "object",
+  "required": ["tool_id", "name", "version", "input_schema", "output_schema", "read_only", "requires_confirmation", "idempotent", "risk_level", "status"],
+  "properties": {
+    "tool_id": {"$ref": "#/$defs/id"},
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "version": {"$ref": "#/$defs/version"},
+    "input_schema": {"type": ["object", "boolean"]},
+    "output_schema": {"type": ["object", "boolean"]},
+    "capability_id": {"$ref": "#/$defs/id"},
+    "read_only": {"type": "boolean"},
+    "requires_confirmation": {"type": "boolean"},
+    "idempotent": {"type": "boolean"},
+    "risk_level": {"enum": ["L0", "L1", "L2", "L3"]},
+    "required_scopes": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "provider_scope": {"type": "string", "minLength": 1},
+    "timeout_seconds": {"type": "integer", "minimum": 1},
+    "result_limit": {"type": "integer", "minimum": 1},
+    "retry_policy": {
+      "type": "object",
+      "properties": {
+        "max_attempts": {"type": "integer", "minimum": 1},
+        "retryable": {"type": "boolean"}
+      }
+    },
+    "status": {"enum": ["DRAFT", "ACTIVE", "DEPRECATED", "DISABLED"]},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"}
+  }
+}

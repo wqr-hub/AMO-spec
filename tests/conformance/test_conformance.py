@@ -10,10 +10,14 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from tools.validator.validate import (ROOT, read_json, validate_action,
+                                      validate_agent_connection, validate_agent_grant,
                                       validate_asset, validate_embedding,
                                       validate_event, validate_evidence, validate_memory,
                                       validate_observation, validate_query_request,
                                       validate_query_result, validate_region,
+                                      validate_provider_capability, validate_reminder,
+                                      validate_skill_manifest, validate_sync_conflict,
+                                      validate_tool_descriptor, validate_tool_result,
                                       validate_bundle, validate_object,
                                       validate_result)
 
@@ -31,8 +35,17 @@ class ConformanceTests(unittest.TestCase):
         self.region = read_json(ROOT / "examples/core/region.json")
         self.embedding = read_json(ROOT / "examples/core/embedding-reference.json")
         self.observation = read_json(ROOT / "examples/home/observation.json")
+        self.observation_manual = read_json(ROOT / "examples/home/observation-manual.json")
         self.query_request = read_json(ROOT / "examples/home/query-request.json")
         self.query_result = read_json(ROOT / "examples/home/query-result.json")
+        self.connection = read_json(ROOT / "examples/agent/connection.json")
+        self.grant = read_json(ROOT / "examples/agent/grant.json")
+        self.tool_descriptor = read_json(ROOT / "examples/agent/tool-descriptor.json")
+        self.tool_result = read_json(ROOT / "examples/agent/tool-result.json")
+        self.provider_capability = read_json(ROOT / "examples/agent/provider-capability.json")
+        self.skill_manifest = read_json(ROOT / "examples/agent/skill-manifest.json")
+        self.reminder = read_json(ROOT / "examples/home/reminder.json")
+        self.sync_conflict = read_json(ROOT / "examples/core/sync-conflict.json")
 
     def test_schema_definitions(self):
         for path in (ROOT / "schemas").rglob("*.json"):
@@ -211,6 +224,14 @@ class ConformanceTests(unittest.TestCase):
             self.assertTrue(validate_observation(value))
             self.assertTrue(validate_query_request(value))
             self.assertTrue(validate_query_result(value))
+            self.assertTrue(validate_agent_connection(value))
+            self.assertTrue(validate_agent_grant(value))
+            self.assertTrue(validate_tool_descriptor(value))
+            self.assertTrue(validate_tool_result(value))
+            self.assertTrue(validate_provider_capability(value))
+            self.assertTrue(validate_skill_manifest(value))
+            self.assertTrue(validate_reminder(value))
+            self.assertTrue(validate_sync_conflict(value))
 
     def test_english_spec_complete_examples(self):
         text = (ROOT / "specification/AMO-Core.md").read_text(encoding="utf-8")
@@ -259,8 +280,31 @@ class ConformanceTests(unittest.TestCase):
         self.assertEqual([], validate_region(self.region))
         self.assertEqual([], validate_embedding(self.embedding))
         self.assertEqual([], validate_observation(self.observation))
+        self.assertEqual([], validate_observation(self.observation_manual))
         self.assertEqual([], validate_query_request(self.query_request))
         self.assertEqual([], validate_query_result(self.query_result))
+        self.assertEqual([], validate_embedding(read_json(ROOT / "examples/core/embedding-text.json")))
+        self.assertEqual([], validate_agent_connection(self.connection))
+        self.assertEqual([], validate_agent_grant(self.grant))
+        self.assertEqual([], validate_tool_descriptor(self.tool_descriptor))
+        self.assertEqual([], validate_tool_result(self.tool_result))
+        self.assertEqual([], validate_provider_capability(self.provider_capability))
+        self.assertEqual([], validate_skill_manifest(self.skill_manifest))
+        self.assertEqual([], validate_reminder(self.reminder))
+        self.assertEqual([], validate_sync_conflict(self.sync_conflict))
+
+    def test_agent_and_reminder_boundaries(self):
+        self.grant["expires_at"] = "2026-11-23T08:00:00Z"
+        self.assertTrue(validate_agent_grant(self.grant))
+        self.setUp()
+        self.skill_manifest["permission_scopes"].append("amo.home:write")
+        self.assertTrue(validate_skill_manifest(self.skill_manifest))
+        self.setUp()
+        self.reminder["updated_at"] = "2026-11-29T08:00:00Z"
+        self.assertTrue(validate_reminder(self.reminder))
+        self.setUp()
+        self.sync_conflict["candidates"][1]["source_id"] = self.sync_conflict["candidates"][0]["source_id"]
+        self.assertTrue(validate_sync_conflict(self.sync_conflict))
 
     def test_memory_is_not_inventory_or_storage(self):
         self.assertEqual([], validate_memory(self.memory))
@@ -289,8 +333,15 @@ class ConformanceTests(unittest.TestCase):
         self.assertEqual([], validate_query_result(self.query_result))
         invalid = read_json(ROOT / "examples/home/invalid/partial-not-found.json")
         self.assertTrue(validate_query_result(invalid))
+        self.query_result["items"][1]["match_kind"] = "EXACT"
+        self.assertTrue(validate_query_result(self.query_result))
+        self.setUp()
         self.query_result["items"][0]["match_kind"] = "SIMILAR"
         self.assertTrue(validate_query_result(self.query_result))
+        self.setUp()
+        self.query_request["filters"]["quantity_min"] = 2
+        self.query_request["filters"]["quantity_max"] = 1
+        self.assertTrue(validate_query_request(self.query_request))
 
     def test_event_time_and_version_order(self):
         self.assertEqual([], validate_event(self.event))
@@ -314,6 +365,33 @@ class ConformanceTests(unittest.TestCase):
         self.observation["regions"].append(copy.deepcopy(self.observation["regions"][0]))
         self.assertTrue(validate_observation(self.observation))
 
+    def test_observation_source_and_time_rules(self):
+        self.assertEqual([], validate_observation(self.observation_manual))
+        invalid = read_json(
+            ROOT / "examples/home/invalid/observation-visual-without-asset.json"
+        )
+        self.assertTrue(validate_observation(invalid))
+        self.observation["recorded_at"] = "2026-11-12T07:59:59Z"
+        self.assertTrue(validate_observation(self.observation))
+        self.setUp()
+        self.observation["position_3d"] = {"x": 1.2, "y": 0.8, "z": 0.6}
+        self.assertTrue(validate_observation(self.observation))
+        self.setUp()
+        self.observation["source"] = "RECEIPT"
+        self.observation["observation_kind"] = "MANUAL"
+        self.observation["observation_type"] = "MANUALLY_CONFIRMED"
+        self.observation.pop("asset_id")
+        self.observation.pop("regions")
+        self.observation.pop("detector")
+        self.assertEqual([], validate_observation(self.observation))
+        self.setUp()
+        self.observation["source"] = "ROBOT_CAMERA"
+        self.observation["observation_kind"] = "VISUAL"
+        self.observation["device"] = {"device_id": "robot-001"}
+        self.assertEqual([], validate_observation(self.observation))
+        self.observation.pop("device")
+        self.assertTrue(validate_observation(self.observation))
+
     def test_new_validator_cli_kinds(self):
         for kind, path in [
             ("memory", "examples/home/memory-record.json"),
@@ -323,8 +401,18 @@ class ConformanceTests(unittest.TestCase):
             ("region", "examples/core/region.json"),
             ("embedding", "examples/core/embedding-reference.json"),
             ("observation", "examples/home/observation.json"),
+            ("observation", "examples/home/observation-manual.json"),
             ("query-request", "examples/home/query-request.json"),
             ("query-result", "examples/home/query-result.json"),
+            ("agent-connection", "examples/agent/connection.json"),
+            ("agent-grant", "examples/agent/grant.json"),
+            ("tool-descriptor", "examples/agent/tool-descriptor.json"),
+            ("tool-result", "examples/agent/tool-result.json"),
+            ("provider-capability", "examples/agent/provider-capability.json"),
+            ("skill-manifest", "examples/agent/skill-manifest.json"),
+            ("reminder", "examples/home/reminder.json"),
+            ("sync-conflict", "examples/core/sync-conflict.json"),
+            ("embedding", "examples/core/embedding-text.json"),
         ]:
             with self.subTest(kind=kind):
                 result = subprocess.run(

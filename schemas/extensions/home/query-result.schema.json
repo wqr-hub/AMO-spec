@@ -2,7 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://amo.local/schemas/extensions/home/query-result.schema.json",
   "type": "object",
-  "required": ["query_id", "profile_version", "status", "outcome", "completeness", "result_sources", "items", "coverage", "generated_at"],
+  "required": [
+    "query_id",
+    "profile_version",
+    "status",
+    "outcome",
+    "completeness",
+    "result_sources",
+    "items",
+    "coverage",
+    "generated_at"
+  ],
   "properties": {
     "query_id": {"$ref": "#/$defs/id"},
     "profile_version": {"const": "0.2.0"},
@@ -11,7 +21,14 @@
     "completeness": {"enum": ["COMPLETE", "PARTIAL"]},
     "result_sources": {
       "type": "array",
-      "items": {"enum": ["CURRENT_STATE", "CONFIRMED_MEMORY", "SIMILARITY_CANDIDATE"]},
+      "items": {
+        "enum": [
+          "CURRENT_STATE",
+          "OBSERVATION",
+          "CONFIRMED_MEMORY",
+          "SIMILARITY_CANDIDATE"
+        ]
+      },
       "uniqueItems": true
     },
     "items": {
@@ -20,13 +37,46 @@
         "type": "object",
         "required": ["source_type", "object_id", "match_kind"],
         "properties": {
-          "source_type": {"enum": ["CURRENT_STATE", "CONFIRMED_MEMORY", "SIMILARITY_CANDIDATE"]},
+          "source_type": {
+            "enum": [
+              "CURRENT_STATE",
+              "OBSERVATION",
+              "CONFIRMED_MEMORY",
+              "SIMILARITY_CANDIDATE"
+            ]
+          },
           "object_id": {"$ref": "#/$defs/id"},
-          "match_kind": {"enum": ["EXACT", "SIMILAR", "MEMORY"]},
+          "match_kind": {
+            "enum": ["EXACT", "OBSERVED", "SIMILAR", "MEMORY"]
+          },
           "object_version": {"type": "integer", "minimum": 0},
+          "observation_id": {"$ref": "#/$defs/id"},
+          "declared_space_object_id": {"$ref": "#/$defs/id"},
+          "latest_observed_space_object_id": {"$ref": "#/$defs/id"},
+          "latest_observed_at": {"type": "string", "format": "date-time"},
+          "last_verified_at": {"type": "string", "format": "date-time"},
           "observed_at": {"type": "string", "format": "date-time"},
-          "summary": {"type": "string"}
-        }
+          "location_status": {
+            "enum": ["CONSISTENT", "POSSIBLE_MOVED", "CONFLICTING", "UNVERIFIED", "UNKNOWN"]
+          },
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "summary": {"type": "string"},
+          "observations": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/observation_ref"}
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {"source_type": {"const": "OBSERVATION"}},
+              "required": ["source_type"]
+            },
+            "then": {
+              "required": ["observation_id", "observed_at", "location_status"]
+            }
+          }
+        ]
       }
     },
     "coverage": {
@@ -35,7 +85,15 @@
       "properties": {
         "partial_reasons": {
           "type": "array",
-          "items": {"enum": ["NOT_SYNCED", "AUTHORIZATION_FILTERED", "STALE_INDEX", "UNRESOLVED_REFERENCES"]},
+          "items": {
+            "enum": [
+              "NOT_SYNCED",
+              "AUTHORIZATION_FILTERED",
+              "STALE_INDEX",
+              "UNOBSERVED",
+              "UNRESOLVED_REFERENCES"
+            ]
+          },
           "uniqueItems": true
         },
         "evaluated_object_count": {"type": "integer", "minimum": 0},
@@ -48,15 +106,69 @@
   },
   "allOf": [
     {
-      "if": {"properties": {"completeness": {"const": "PARTIAL"}}},
-      "then": {"properties": {"coverage": {"properties": {"partial_reasons": {"minItems": 1}}}}}
+      "if": {
+        "properties": {"completeness": {"const": "PARTIAL"}},
+        "required": ["completeness"]
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "properties": {"partial_reasons": {"minItems": 1}}
+          }
+        }
+      }
     },
     {
-      "if": {"properties": {"outcome": {"const": "NOT_FOUND"}}},
-      "then": {"properties": {"completeness": {"const": "COMPLETE"}}}
+      "if": {
+        "properties": {"outcome": {"const": "NOT_FOUND"}},
+        "required": ["outcome"]
+      },
+      "then": {
+        "properties": {"completeness": {"const": "COMPLETE"}}
+      }
     }
   ],
   "$defs": {
-    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "observation_ref": {
+      "type": "object",
+      "required": ["observation_id", "observed_at", "source", "observation_type"],
+      "properties": {
+        "observation_id": {"$ref": "#/$defs/id"},
+        "observed_space_object_id": {"$ref": "#/$defs/id"},
+        "observed_at": {"type": "string", "format": "date-time"},
+        "source": {
+          "enum": [
+            "MOBILE_PHOTO",
+            "RECEIPT",
+            "MANUAL",
+            "VOICE",
+            "ROBOT_CAMERA",
+            "EXTERNAL_DEVICE"
+          ]
+        },
+        "observation_type": {
+          "enum": [
+            "DETECTED",
+            "REIDENTIFIED",
+            "LOCATION_CHANGED",
+            "QUANTITY_CHANGED",
+            "NOT_VISIBLE",
+            "MANUALLY_CONFIRMED",
+            "ROBOT_VERIFIED"
+          ]
+        },
+        "match_kind": {
+          "enum": [
+            "MATCHED_INSTANCE",
+            "POSSIBLE_MATCH",
+            "NEW_INSTANCE",
+            "AMBIGUOUS",
+            "UNRESOLVED"
+          ]
+        },
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
   }
 }

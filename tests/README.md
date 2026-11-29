@@ -2,7 +2,7 @@
 
 | Directory | Scope | Status |
 |---|---|---|
-| [conformance](conformance/) | Schema, structure, Home, Draft Records/Profiles, and repository consistency | Preview |
+| [conformance](conformance/) | Schema, structure, Home, Draft Records/Profiles/Agent contracts, and repository consistency | Preview |
 | [interoperability](interoperability/) | Unknown fields, third-party relation IDs, and same-name space identity fidelity | Preview |
 | Security suite | Authorization, import, approval, isolation, and withdrawal behavior | Planned |
 

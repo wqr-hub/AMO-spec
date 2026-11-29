@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/agent/agent-connection.schema.json",
+  "type": "object",
+  "required": ["connection_id", "agent_id", "auth_method", "status", "token_storage", "created_at"],
+  "properties": {
+    "connection_id": {"$ref": "#/$defs/id"},
+    "agent_id": {"$ref": "#/$defs/id"},
+    "application_id": {"$ref": "#/$defs/id"},
+    "endpoint": {"type": "string", "minLength": 1},
+    "auth_method": {"enum": ["OAUTH2", "OIDC", "MCP_OAUTH", "OTHER"]},
+    "status": {"enum": ["ACTIVE", "REVOKED", "EXPIRED"]},
+    "token_storage": {
+      "type": "object",
+      "required": ["storage_type", "hash_algorithm"],
+      "properties": {
+        "storage_type": {"const": "HASH_ONLY"},
+        "hash_algorithm": {"type": "string", "minLength": 1},
+        "token_ref": {"$ref": "#/$defs/id"},
+        "refresh_rotation": {"type": "boolean"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "last_seen_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "revoked_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "REVOKED"}}},
+      "then": {"required": ["revoked_at"]}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "grant_id": "amo:agent-grant:FAMILY001",
+  "connection_id": "amo:agent-connection:HOME001",
+  "subject": {
+    "actor_type": "AGENT",
+    "actor_id": "homiuno-agent"
+  },
+  "resource": {
+    "resource_type": "FAMILY",
+    "resource_id": "home-family-001"
+  },
+  "scopes": [
+    {
+      "scope": "amo.home:read",
+      "access": "READ"
+    },
+    {
+      "scope": "amo.home:write",
+      "access": "WRITE",
+      "requires_confirmation": true
+    }
+  ],
+  "status": "ACTIVE",
+  "issued_at": "2026-11-24T08:00:00Z",
+  "expires_at": "2027-02-22T08:00:00Z",
+  "approval_ref": "amo:approval:HOME001"
+}

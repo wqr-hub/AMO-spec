@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/sync-conflict.schema.json",
+  "type": "object",
+  "required": ["conflict_id", "target", "field_path", "conflict_type", "candidates", "resolution", "detected_at"],
+  "properties": {
+    "conflict_id": {"$ref": "#/$defs/id"},
+    "target": {
+      "type": "object",
+      "required": ["target_type", "target_id"],
+      "properties": {
+        "target_type": {"enum": ["OBJECT", "RELATION", "RECORD"]},
+        "target_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "field_path": {"type": "string", "minLength": 1},
+    "conflict_type": {"enum": ["FIELD_VALUE", "DELETION_VS_UPDATE", "IDENTITY_MERGE", "RELATION_CHANGE"]},
+    "base_version": {"type": "integer", "minimum": 0},
+    "candidates": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "version"],
+        "properties": {
+          "source_id": {"$ref": "#/$defs/id"},
+          "version": {"type": "integer", "minimum": 0},
+          "observed_at": {"type": "string", "format": "date-time"},
+          "value": {},
+          "tombstone": {"type": "boolean"}
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["UNRESOLVED", "RESOLVED", "DEFERRED"]},
+        "strategy": {"type": "string", "minLength": 1},
+        "chosen_source_id": {"$ref": "#/$defs/id"},
+        "reason": {"type": "string"},
+        "resolved_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "detected_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"resolution": {"properties": {"status": {"const": "RESOLVED"}}}}},
+      "then": {"properties": {"resolution": {"required": ["chosen_source_id", "resolved_at"]}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

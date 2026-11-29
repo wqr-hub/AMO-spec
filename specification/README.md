@@ -7,11 +7,11 @@
 | [AMO-Core.md](AMO-Core.md) | Public Preview | Core V0.2.0 specification |
 | [implementation-baseline.md](implementation-baseline.md) | Preview Baseline | 2026-11-11 behavior supplement |
 | [AMO-Domain-Extension.md](AMO-Domain-Extension.md) | Draft | Extension boundaries and Manifest |
-| [AMO-Agent.md](AMO-Agent.md) | Draft | Action, authorization, approval, and Agent boundaries |
+| [AMO-Agent.md](AMO-Agent.md) | Draft | Actions, Connections, Grants, Tools, Skills, authorization, and approval |
 | [AMO-Package.md](AMO-Package.md) | Not specified | Open Package requirements |
 | [AMO-Security.md](AMO-Security.md) | Draft | Security, privacy, and trust boundaries |
-| [AMO-Synchronization.md](AMO-Synchronization.md) | Not specified | Synchronization and conflict questions |
-| [AMO-Records.md](AMO-Records.md) | Draft | Independent Memory, Evidence, Event, Asset, Region, and Embedding records |
+| [AMO-Synchronization.md](AMO-Synchronization.md) | Draft | Conflict records, stable identity, tombstones, recovery, and observation sync |
+| [AMO-Records.md](AMO-Records.md) | Draft | Independent Memory, Evidence, Event, Asset, Region, Observation, Reminder, and Embedding records |
 
 ## Reading Rules
 

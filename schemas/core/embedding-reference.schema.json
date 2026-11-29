@@ -2,14 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://amo.local/schemas/core/embedding-reference.schema.json",
   "type": "object",
-  "required": ["embedding_id", "source", "modality", "model", "dimensions", "vector_reference", "status", "created_at"],
+  "required": ["embedding_id", "source", "modality", "model", "dimensions", "vector_space", "vector_reference", "status", "created_at"],
   "properties": {
     "embedding_id": {"$ref": "#/$defs/id"},
     "source": {
       "type": "object",
       "required": ["source_type", "source_id"],
       "properties": {
-        "source_type": {"enum": ["OBJECT", "ASSET", "REGION"]},
+        "source_type": {"enum": ["OBJECT", "OBJECT_NAME", "ASSET", "REGION", "MEMORY", "CONVERSATION"]},
         "source_id": {"$ref": "#/$defs/id"},
         "source_version": {"type": "string", "minLength": 1}
       }
@@ -27,6 +27,7 @@
     "dimensions": {"type": "integer", "minimum": 1},
     "distance_metric": {"enum": ["COSINE", "DOT_PRODUCT", "EUCLIDEAN", "OTHER"]},
     "vector_space": {"type": "string", "minLength": 1},
+    "feature_spec": {"type": "string", "minLength": 1},
     "content_hash": {
       "type": "object",
       "required": ["algorithm", "value"],
@@ -43,6 +44,7 @@
         "version": {"type": "string", "minLength": 1}
       }
     },
+    "preprocess_version": {"type": "string", "minLength": 1},
     "vector_reference": {
       "type": "object",
       "required": ["storage_type", "reference"],

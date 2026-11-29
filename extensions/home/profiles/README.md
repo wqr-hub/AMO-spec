@@ -11,8 +11,9 @@ Home Profiles express optional household capabilities while preserving the exist
 | Profile | Document | Draft Schemas | Purpose |
 |---|---|---|---|
 | Memory | [memory-profile.md](memory-profile.md) | `schemas/extensions/home/memory.schema.json` | Household memory classification, confirmation, withdrawal, and scope |
-| Query | [query-profile.md](query-profile.md) | `schemas/extensions/home/query-request.schema.json`, `query-result.schema.json` | Read-only space contents, item location, and source distinction |
-| Observation | [observation-profile.md](observation-profile.md) | `schemas/extensions/home/observation.schema.json` | Image Asset/Region item observation |
+| Query | [query-profile.md](query-profile.md) | `schemas/extensions/home/query-request.schema.json`, `query-result.schema.json` | Read-only space contents, declared/observed item location, observation history, and source distinction |
+| Observation | [observation-profile.md](observation-profile.md) | `schemas/extensions/home/observation.schema.json` | Visual, manual, device, and system item observations with optional Asset/Region evidence |
+| Reminder | [reminder-profile.md](reminder-profile.md) | `schemas/extensions/home/reminder.schema.json` | User attention, lifecycle, deduplication, and object follow-up |
 
 ## Support Model
 
@@ -25,7 +26,10 @@ Home Profiles express optional household capabilities while preserving the exist
 ## Core Boundaries
 
 - Memory is not inventory, and location memory is not a live `LOCATED_IN` relation.
-- A query is not a write. Results distinguish current state, confirmed memory, and similarity candidates.
+- A query is not a write. Results distinguish current state, observation evidence, confirmed memory, and similarity candidates.
+- An observation is not current state. A different-space observation can support `POSSIBLE_MOVED` without changing the declared `LOCATED_IN` relation.
+- `NOT_VISIBLE` is scoped observation evidence, not absence or deletion.
 - Sharing revocation is not entity deletion. Tombstones and access withdrawal are distinct.
 - Names are not identity. Same-name spaces must not be merged by name.
 - Record references preserve stable IDs, direction, provenance, and unresolved status.
+- Reminders are independent records, not object state or inventory.

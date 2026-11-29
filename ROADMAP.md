@@ -16,6 +16,7 @@ This roadmap follows Core §25 and records current repository status. Dates and 
 - Review Core, Action Request/Result, and Home Extension schemas publicly.
 - Review the Draft companion schemas for Memory, Evidence, Event, Asset, Region, and Embedding Reference.
 - Review `amo.home 0.2.0` Memory, Query, and Observation Profiles while preserving `0.1.0` fixtures.
+- Review the Home Reminder Profile for user attention, deduplication, and lifecycle boundaries.
 - Maintain object, relation, capability, evidence, event, and extension registries.
 - Enforce invalid examples, document-link checks, and repository-structure checks.
 
@@ -25,6 +26,7 @@ This roadmap follows Core §25 and records current repository status. Dates and 
 - Define idempotency scope, payload fingerprints, retention, and recovery semantics.
 - Define `AMO-Agent.md` and Agent transport boundaries.
 - Define discovery, read-only invocation, source distinction, and completeness for Home Query.
+- Define Agent Connection, Grant/Scope, Tool, Provider Capability, and Skill contracts.
 - Add authorization-denial, version-conflict, replay, and concurrency tests.
 
 ## Phase 3: Package and Security

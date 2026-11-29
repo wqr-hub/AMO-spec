@@ -13,7 +13,8 @@ AMO (AI Managed Object) is a common object language for AI systems and Agents. T
 - [AMO Core Specification](specification/AMO-Core.md): canonical Core text.
 - [Implementation Baseline](specification/implementation-baseline.md): supplemental V0.2.0 behavior requirements.
 - [Home Extension](extensions/home/README.md): minimal `amo.home 0.1.0` extension.
-- [Home Profiles Draft](extensions/home/profiles/README.md): proposed `0.2.0` Memory, Query, and Observation Profiles.
+- [Home Profiles Draft](extensions/home/profiles/README.md): proposed `0.2.0` Memory, Query, Observation, and Reminder Profiles.
+- [Agent Contract](specification/AMO-Agent.md): Draft Connection, Grant, Tool, Provider, and Skill boundaries.
 - [Companion Record Schemas](specification/AMO-Records.md): Draft Memory, Evidence, Event, Asset, Region, and Embedding structures.
 - [Examples](examples/README.md): executable JSON fixtures.
 - [Registries](registries/README.md): preview object, relation, capability, evidence, event, and extension identifiers.
@@ -96,7 +97,8 @@ AMO（AI Managed Object，AI 管理对象）是面向 AI 系统与 Agent 的通�
 - [AMO Core 规范](specification/AMO-Core.md)：Core 正文的唯一维护版本。
 - [实施基线](specification/implementation-baseline.md)：V0.2.0 补充行为要求。
 - [Home 扩展](extensions/home/README.md)：最小 `amo.home 0.1.0` 扩展。
-- [Home Profiles 草案](extensions/home/profiles/README.md)：提议中的 `0.2.0` Memory、Query 和 Observation Profile。
+- [Home Profiles 草案](extensions/home/profiles/README.md)：提议中的 `0.2.0` Memory、Query、Observation 和 Reminder Profile。
+- [Agent 合约](specification/AMO-Agent.md)：Draft Connection、Grant、Tool、Provider 和 Skill 边界。
 - [配套记录 Schema](specification/AMO-Records.md)：Draft Memory、Evidence、Event、Asset、Region 和 Embedding 结构。
 - [示例](examples/README.md)：可执行 JSON fixtures。
 - [注册表](registries/README.md)：预览对象、关系、能力、证据、事件和扩展标识。
@@ -180,7 +182,8 @@ AMO（AI Managed Object，AI 管理物件）是面向 AI 系統與 Agent 的通�
 - [AMO Core 規範](specification/AMO-Core.md)：Core 正文的唯一維護版本。
 - [實作基線](specification/implementation-baseline.md)：V0.2.0 補充行為要求。
 - [Home 擴充](extensions/home/README.md)：最小 `amo.home 0.1.0` 擴充。
-- [Home Profiles 草案](extensions/home/profiles/README.md)：提議中的 `0.2.0` Memory、Query 與 Observation Profile。
+- [Home Profiles 草案](extensions/home/profiles/README.md)：提議中的 `0.2.0` Memory、Query、Observation 與 Reminder Profile。
+- [Agent 合約](specification/AMO-Agent.md)：Draft Connection、Grant、Tool、Provider 與 Skill 邊界。
 - [配套紀錄 Schema](specification/AMO-Records.md)：Draft Memory、Evidence、Event、Asset、Region 與 Embedding 結構。
 - [範例](examples/README.md)：可執行 JSON fixtures。
 - [登錄表](registries/README.md)：預覽物件、關係、能力、證據、事件與擴充識別碼。

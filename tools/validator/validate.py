@@ -244,18 +244,115 @@ def validate_embedding(value):
     return validate_record(value, "core/embedding-reference.schema.json")
 
 
+def validate_agent_connection(value):
+    return validate_record(value, "agent/agent-connection.schema.json")
+
+
+def validate_agent_grant(value):
+    errors = validate_record(value, "agent/agent-grant.schema.json")
+    if errors:
+        return errors
+    issued = _record_time(value["issued_at"], "issued_at")
+    expires = _record_time(value.get("expires_at"), "expires_at")
+    if issued is not None and expires is not None and expires < issued:
+        errors.append("$.expires_at: must not precede issued_at")
+    return errors
+
+
+def validate_tool_descriptor(value):
+    return validate_record(value, "agent/tool-descriptor.schema.json")
+
+
+def validate_tool_result(value):
+    return validate_record(value, "agent/tool-result.schema.json")
+
+
+def validate_provider_capability(value):
+    return validate_record(value, "agent/provider-capability.schema.json")
+
+
+def validate_skill_manifest(value):
+    errors = validate_record(value, "agent/skill-manifest.schema.json")
+    if errors:
+        return errors
+    if value["access_mode"] == "READ_ONLY":
+        write_scopes = [
+            scope for scope in value["permission_scopes"]
+            if "write" in scope.lower() or "admin" in scope.lower()
+        ]
+        if write_scopes:
+            errors.append("$.permission_scopes: READ_ONLY skill must not request write or admin scopes")
+    return errors
+
+
+def validate_reminder(value):
+    errors = validate_record(value, "extensions/home/reminder.schema.json")
+    if errors:
+        return errors
+    created = _record_time(value["created_at"], "created_at")
+    updated = _record_time(value["updated_at"], "updated_at")
+    if created is not None and updated is not None and updated < created:
+        errors.append("$.updated_at: must not precede created_at")
+    return errors
+
+
+def validate_sync_conflict(value):
+    errors = validate_record(value, "core/sync-conflict.schema.json")
+    if errors:
+        return errors
+    source_ids = [candidate["source_id"] for candidate in value["candidates"]]
+    if len(source_ids) != len(set(source_ids)):
+        errors.append("$.candidates: source_id values must be unique")
+    return errors
+
+
+def _record_time(value, label):
+    try:
+        return datetime.fromisoformat(str(value).upper().replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
 def validate_observation(value):
     errors = validate_record(value, "extensions/home/observation.schema.json")
     if errors:
         return errors
-    region_ids = [region["region_id"] for region in value["regions"]]
+    region_ids = [region["region_id"] for region in value.get("regions", [])]
     if len(region_ids) != len(set(region_ids)):
         errors.append("$.regions: duplicate region_id")
+    observed = _record_time(value["observed_at"], "observed_at")
+    recorded = _record_time(value["recorded_at"], "recorded_at")
+    if observed is None:
+        errors.append("$.observed_at: must be a valid date-time")
+    if recorded is None:
+        errors.append("$.recorded_at: must be a valid date-time")
+    if observed is not None and recorded is not None and recorded < observed:
+        errors.append("$.recorded_at: must not precede observed_at")
+    if value["source"] == "RECEIPT" and value.get("observation_type") != "MANUALLY_CONFIRMED":
+        errors.append("$.source: RECEIPT requires observation_type MANUALLY_CONFIRMED")
+    if value.get("observation_kind") == "VISUAL":
+        if not value.get("asset_id") or not value.get("regions") or not value.get("detector"):
+            errors.append("$.observation_kind: VISUAL requires asset_id, regions, and detector")
+    subject_ids = value.get("subject_object_ids", [])
+    if len(subject_ids) != len(set(subject_ids)):
+        errors.append("$.subject_object_ids: duplicate object_id")
     return errors
 
 
 def validate_query_request(value):
-    return validate_record(value, "extensions/home/query-request.schema.json")
+    errors = validate_record(value, "extensions/home/query-request.schema.json")
+    if errors:
+        return errors
+    filters = value.get("filters", {})
+    quantity_min = filters.get("quantity_min")
+    quantity_max = filters.get("quantity_max")
+    if (
+        quantity_min is not None
+        and quantity_max is not None
+        and quantity_min > quantity_max
+    ):
+        errors.append("$.filters.quantity_min: must not exceed quantity_max")
+    return errors
 
 
 def validate_query_result(value):
@@ -274,6 +371,7 @@ def validate_query_result(value):
     for index, item in enumerate(value["items"]):
         expected = {
             "CURRENT_STATE": "EXACT",
+            "OBSERVATION": "OBSERVED",
             "CONFIRMED_MEMORY": "MEMORY",
             "SIMILARITY_CANDIDATE": "SIMILAR"
         }[item["source_type"]]
@@ -293,12 +391,24 @@ VALIDATORS = {
     "asset": validate_asset,
     "region": validate_region,
     "embedding": validate_embedding,
+    "agent-connection": validate_agent_connection,
+    "agent-grant": validate_agent_grant,
+    "tool-descriptor": validate_tool_descriptor,
+    "tool-result": validate_tool_result,
+    "provider-capability": validate_provider_capability,
+    "skill-manifest": validate_skill_manifest,
+    "reminder": validate_reminder,
+    "sync-conflict": validate_sync_conflict,
     "observation": validate_observation,
     "query-request": validate_query_request,
     "query-result": validate_query_result,
 }
-KINDS = ["object", "bundle", "action", "result", "memory", "event", "evidence",
-         "asset", "region", "embedding", "observation", "query-request", "query-result"]
+KINDS = [
+    "object", "bundle", "action", "result", "memory", "event", "evidence",
+    "asset", "region", "embedding", "observation", "query-request", "query-result",
+    "agent-connection", "agent-grant", "tool-descriptor", "tool-result",
+    "provider-capability", "skill-manifest", "reminder", "sync-conflict",
+]
 
 
 def main():

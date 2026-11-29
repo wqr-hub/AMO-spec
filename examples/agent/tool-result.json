@@ -1,0 +1,19 @@
+{
+  "tool_call_id": "amo:tool-call:HOME001",
+  "tool_id": "amo.tool:home.find_items",
+  "status": "PARTIAL",
+  "authoritative": false,
+  "truncated": false,
+  "retryable": false,
+  "result_count": 1,
+  "data": {
+    "items": [
+      {
+        "object_id": "amo:home:ITEM001",
+        "match_kind": "POSSIBLE_MATCH"
+      }
+    ],
+    "partial_reasons": ["NOT_SYNCED"]
+  },
+  "executed_at": "2026-11-30T08:10:00Z"
+}

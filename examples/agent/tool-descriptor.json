@@ -1,0 +1,30 @@
+{
+  "tool_id": "amo.tool:home.find_items",
+  "name": "Find household items",
+  "description": "Read-only search over authorized household objects.",
+  "version": "1.0.0",
+  "input_schema": {
+    "type": "object",
+    "required": ["query"],
+    "properties": {
+      "query": {"type": "string", "minLength": 1}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["items"],
+    "properties": {
+      "items": {"type": "array"}
+    }
+  },
+  "capability_id": "amo.home:QUERY_ITEMS",
+  "read_only": true,
+  "requires_confirmation": false,
+  "idempotent": true,
+  "risk_level": "L0",
+  "required_scopes": ["amo.home:read"],
+  "provider_scope": "home-search",
+  "timeout_seconds": 20,
+  "result_limit": 50,
+  "status": "ACTIVE"
+}

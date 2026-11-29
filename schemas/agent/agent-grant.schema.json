@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/agent/agent-grant.schema.json",
+  "type": "object",
+  "required": ["grant_id", "connection_id", "subject", "resource", "scopes", "status", "issued_at"],
+  "properties": {
+    "grant_id": {"$ref": "#/$defs/id"},
+    "connection_id": {"$ref": "#/$defs/id"},
+    "subject": {
+      "type": "object",
+      "required": ["actor_type", "actor_id"],
+      "properties": {
+        "actor_type": {"enum": ["USER", "AGENT", "APPLICATION", "SERVICE", "ORGANIZATION", "SYSTEM"]},
+        "actor_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "resource": {
+      "type": "object",
+      "required": ["resource_type", "resource_id"],
+      "properties": {
+        "resource_type": {"enum": ["FAMILY", "TENANT", "OBJECT", "SYSTEM"]},
+        "resource_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "scopes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["scope", "access"],
+        "properties": {
+          "scope": {"type": "string", "minLength": 1},
+          "access": {"enum": ["READ", "WRITE", "ADMIN"]},
+          "requires_confirmation": {"type": "boolean"}
+        }
+      }
+    },
+    "status": {"enum": ["ACTIVE", "REVOKED", "EXPIRED"]},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "revoked_at": {"type": "string", "format": "date-time"},
+    "approval_ref": {"$ref": "#/$defs/id"},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "REVOKED"}}},
+      "then": {"required": ["revoked_at"]}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

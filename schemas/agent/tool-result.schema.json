@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/agent/tool-result.schema.json",
+  "type": "object",
+  "required": ["tool_call_id", "tool_id", "status", "authoritative", "truncated", "retryable"],
+  "properties": {
+    "tool_call_id": {"$ref": "#/$defs/id"},
+    "tool_id": {"$ref": "#/$defs/id"},
+    "status": {"enum": ["SUCCESS", "NOT_FOUND", "AMBIGUOUS", "PARTIAL", "ERROR"]},
+    "authoritative": {"type": "boolean"},
+    "truncated": {"type": "boolean"},
+    "retryable": {"type": "boolean"},
+    "result_count": {"type": "integer", "minimum": 0},
+    "next_cursor": {"type": "string", "minLength": 1},
+    "data": {"type": "object"},
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string", "minLength": 1},
+        "message": {"type": "string", "minLength": 1},
+        "details": {"type": "object"}
+      }
+    },
+    "executed_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "ERROR"}}},
+      "then": {"required": ["error"]}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

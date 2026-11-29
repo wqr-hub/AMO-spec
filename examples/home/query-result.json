@@ -4,7 +4,7 @@
   "status": "SUCCEEDED",
   "outcome": "FOUND",
   "completeness": "COMPLETE",
-  "result_sources": ["CURRENT_STATE", "CONFIRMED_MEMORY"],
+  "result_sources": ["CURRENT_STATE", "OBSERVATION", "CONFIRMED_MEMORY"],
   "items": [
     {
       "source_type": "CURRENT_STATE",
@@ -13,6 +13,30 @@
       "object_version": 2,
       "observed_at": "2026-11-15T09:59:00Z",
       "summary": "Banana is currently located in the refrigerator."
+    },
+    {
+      "source_type": "OBSERVATION",
+      "object_id": "amo:home:ITEM001",
+      "match_kind": "OBSERVED",
+      "observation_id": "amo:observation:PHOTO001-001",
+      "declared_space_object_id": "amo:home:FRIDGE001",
+      "latest_observed_space_object_id": "amo:home:COUNTER001",
+      "latest_observed_at": "2026-11-15T09:59:00Z",
+      "observed_at": "2026-11-15T09:59:00Z",
+      "location_status": "POSSIBLE_MOVED",
+      "confidence": 0.96,
+      "observations": [
+        {
+          "observation_id": "amo:observation:PHOTO001-001",
+          "observed_space_object_id": "amo:home:COUNTER001",
+          "observed_at": "2026-11-15T09:59:00Z",
+          "source": "MOBILE_PHOTO",
+          "observation_type": "DETECTED",
+          "match_kind": "MATCHED_INSTANCE",
+          "confidence": 0.96
+        }
+      ],
+      "summary": "Banana was observed on the kitchen counter; its declared location is still the refrigerator."
     },
     {
       "source_type": "CONFIRMED_MEMORY",

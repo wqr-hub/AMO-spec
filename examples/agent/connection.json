@@ -1,0 +1,17 @@
+{
+  "connection_id": "amo:agent-connection:HOME001",
+  "agent_id": "homiuno-agent",
+  "application_id": "homiuno",
+  "endpoint": "https://agent.example.invalid/mcp",
+  "auth_method": "MCP_OAUTH",
+  "status": "ACTIVE",
+  "token_storage": {
+    "storage_type": "HASH_ONLY",
+    "hash_algorithm": "SHA-256",
+    "token_ref": "amo:token-ref:HOME001",
+    "refresh_rotation": true
+  },
+  "created_at": "2026-11-24T08:00:00Z",
+  "last_seen_at": "2026-11-30T08:00:00Z",
+  "expires_at": "2027-02-22T08:00:00Z"
+}

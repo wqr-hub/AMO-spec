@@ -36,6 +36,13 @@
 - Added positive and negative fixtures for same-name spaces, Memory, Query, Observation, Event, Asset/Region, and Embedding.
 - Extended the Validator with time/version ordering, coordinate bounds, completeness, and source checks.
 - Allocated cross-domain follow-up to RFC-0001 through RFC-0007.
+- Expanded the Draft Observation Profile for visual/manual/device/system sources, match kinds, optional media, device identity boundaries, scoped `NOT_VISIBLE`, and framed 3D coordinates.
+- Extended the Draft Query Profile with Observation results, declared/observed location separation, location-status filters, and unobserved partial coverage.
+- Added Draft Sync and Records boundaries for observation idempotency, retry recovery, trust separation, and record lifecycle semantics.
+- Added Draft Agent Connection, Grant/Scope, Tool Descriptor/Result, Provider Capability, and Skill Manifest contracts.
+- Added the Home Reminder Profile and independent reminder schema without changing object state semantics.
+- Expanded Embedding Reference sources and required vector-space metadata for text/image separation.
+- Added field-level synchronization conflict records and fixtures without standardizing a merge algorithm.
 
 ## Unreleased / Repository initialization
 

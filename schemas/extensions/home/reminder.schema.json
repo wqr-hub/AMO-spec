@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/extensions/home/reminder.schema.json",
+  "type": "object",
+  "required": ["reminder_id", "profile_version", "family_object_id", "owner_scope", "target_object_id", "trigger_type", "priority", "content", "source", "dedupe_key", "status", "created_at", "updated_at"],
+  "properties": {
+    "reminder_id": {"$ref": "#/$defs/id"},
+    "profile_version": {"const": "0.2.0"},
+    "family_object_id": {"$ref": "#/$defs/id"},
+    "owner_scope": {
+      "type": "object",
+      "required": ["scope_type", "scope_id"],
+      "properties": {
+        "scope_type": {"enum": ["USER", "FAMILY"]},
+        "scope_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "target_object_id": {"$ref": "#/$defs/id"},
+    "trigger_type": {"enum": ["LOW_QUANTITY", "EXPIRATION", "LOCATION_VERIFICATION", "MAINTENANCE", "USER_DEFINED", "OTHER"]},
+    "priority": {"enum": ["LOW", "NORMAL", "HIGH", "URGENT"]},
+    "content": {"type": "object"},
+    "source": {
+      "type": "object",
+      "required": ["source_type"],
+      "properties": {
+        "source_type": {"enum": ["MODEL_INFERENCE", "SYSTEM_RULE", "USER_STATEMENT", "DEVICE_OBSERVATION", "EXTERNAL_SOURCE"]},
+        "source_id": {"$ref": "#/$defs/id"},
+        "source_version": {"type": "string", "minLength": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "dedupe_key": {"type": "string", "minLength": 1},
+    "status": {"enum": ["ACTIVE", "READ", "COMPLETED", "IGNORED", "EXPIRED"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "read_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "READ"}}},
+      "then": {"required": ["read_at"]}
+    },
+    {
+      "if": {"properties": {"status": {"const": "COMPLETED"}}},
+      "then": {"required": ["completed_at"]}
+    },
+    {
+      "if": {"properties": {"status": {"const": "EXPIRED"}}},
+      "then": {"required": ["expires_at"]}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

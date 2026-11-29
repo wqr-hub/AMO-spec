@@ -1,0 +1,16 @@
+{
+  "provider_id": "homiuno-runtime",
+  "version": "2026.11",
+  "capabilities": [
+    "TASK_UNDERSTANDING",
+    "DETERMINISTIC_FAST_PATH",
+    "AGENT_RUNTIME",
+    "TOOL_CALLING",
+    "SKILLS",
+    "FAMILY_MEMORY"
+  ],
+  "execution_modes": ["DETERMINISTIC", "AGENT", "FALLBACK", "REJECT"],
+  "status": "AVAILABLE",
+  "limitations": ["Long-running Actions remain Draft."],
+  "checked_at": "2026-11-30T08:00:00Z"
+}

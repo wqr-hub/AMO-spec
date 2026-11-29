@@ -1,0 +1,24 @@
+{
+  "observation_id": "amo:observation:INVALID001-001",
+  "profile_version": "0.2.0",
+  "family_object_id": "home-family-001",
+  "observation_kind": "VISUAL",
+  "source": "MOBILE_PHOTO",
+  "observation_type": "DETECTED",
+  "subject_object_ids": ["amo:home:ITEM001"],
+  "match_kind": "MATCHED_INSTANCE",
+  "regions": [
+    {
+      "region_id": "amo:region:INVALID001-001",
+      "region_kind": "ITEM",
+      "object_ids": ["amo:home:ITEM001"]
+    }
+  ],
+  "detector": {
+    "provider": "example-provider",
+    "model_id": "example-object-detector",
+    "model_version": "1.0"
+  },
+  "observed_at": "2026-11-12T08:00:00Z",
+  "recorded_at": "2026-11-12T08:00:01Z"
+}
