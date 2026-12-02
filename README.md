@@ -6,6 +6,18 @@
 
 AMO (AI Managed Object) is a common object language for AI systems and Agents. The project follows **Open Standard, Open Ecosystem**: Core is free for personal, team, and commercial use, while commercial value comes from enterprise tools, official certification, hosting, and technical services.
 
+AMO is an object-expression layer for AI facing the real world. An AI system should not understand a household item, vehicle, machine, document, or task only as an isolated record in one application; it should understand the object's identity, current state, relations, evidence, memory, capabilities, permissions, and possible actions through a shared semantic model.
+
+AMO is not a database schema, a UI protocol, a model vendor API, or a replacement for every application model. It is a durable language between applications and Agents: applications remain independent, models remain replaceable, and the object meaning remains legible across systems.
+
+### Why AMO
+
+- **The real object comes before the screen.** Model stable identity and world state, not only cards, pages, or local database rows.
+- **Meaning comes before storage.** Separate semantic contracts from the database, backend, model, and transport that happen to implement them.
+- **Evidence comes before belief.** Keep observation, model inference, user confirmation, and committed state distinguishable.
+- **Permission comes before action.** Capability describes what can be done; Policy, Scope, and Approval decide whether it may happen.
+- **Open extension comes before monoculture.** Keep Core small and stable while domains add their own objects, relations, capabilities, and Profiles.
+
 > Status: `AMO Core V0.2.0` Public Preview. The specification, schemas, and tests support early implementation and review, but the project has not released a formal certification suite and no application is represented as conformant.
 
 ### Start Here
@@ -89,6 +101,18 @@ Specification documents use CC BY 4.0; schemas, code, tests, and examples use Ap
 ## 简体中文
 
 AMO（AI Managed Object，AI 管理对象）是面向 AI 系统与 Agent 的通用对象语言。项目采用 **Open Standard, Open Ecosystem（开放标准、开放生态）**：Core 可免费用于个人、团队和商业产品，商业价值来自企业工具、官方认证、托管服务和技术支持。
+
+AMO 是 AI 面向现实世界的对象表达层。AI 不应只把家庭物品、车辆、机器、文档或任务理解为某个应用中的孤立记录，而应通过共享语义模型理解对象的身份、当前状态、关系、证据、记忆、能力、权限和可执行操作。
+
+AMO 不是数据库 Schema、界面协议、某个模型厂商的 API，也不是要取代所有应用模型。它更像应用与 Agent 之间的长期语言：应用保持独立，模型可以替换，而对象含义能够跨系统被理解。
+
+### 为什么需要 AMO
+
+- **现实对象先于界面。** 表达稳定身份与现实世界状态，而不只是卡片、页面或本地数据库行。
+- **语义先于存储。** 将语义契约与具体数据库、后端、模型和传输方式分开。
+- **证据先于信念。** 观察、模型推断、用户确认与已提交状态必须保持可区分。
+- **授权先于操作。** Capability 描述“能做什么”，Policy、Scope 和 Approval 决定“是否允许做”。
+- **开放扩展先于单一实现。** Core 保持小而稳定，由领域扩展对象、关系、能力和 Profile。
 
 > 状态：`AMO Core V0.2.0` 公开预览版。规范、Schema 和测试可用于早期实现与评审，但项目尚未发布正式认证套件，也不表示任何应用已经通过一致性验收。
 
@@ -174,6 +198,18 @@ python3 -m venv /tmp/amo-v02-venv
 ## 繁體中文
 
 AMO（AI Managed Object，AI 管理物件）是面向 AI 系統與 Agent 的通用物件語言。專案採用 **Open Standard, Open Ecosystem（開放標準、開放生態）**：Core 可免費用於個人、團隊與商業產品，商業價值來自企業工具、官方認證、託管服務與技術支援。
+
+AMO 是 AI 面向現實世界的物件表達層。AI 不應只把家庭物品、車輛、機器、文件或任務理解為某個應用中的孤立紀錄，而應透過共享語意模型理解物件的身份、目前狀態、關係、證據、記憶、能力、權限與可執行操作。
+
+AMO 不是資料庫 Schema、介面協定、某個模型供應商的 API，也不是要取代所有應用模型。它更像應用與 Agent 之間的長期語言：應用保持獨立，模型可以替換，而物件含義能夠跨系統被理解。
+
+### 為什麼需要 AMO
+
+- **現實物件先於介面。** 表達穩定身份與現實世界狀態，而不只是卡片、頁面或本地資料庫列。
+- **語意先於儲存。** 將語意契約與具體資料庫、後端、模型和傳輸方式分開。
+- **證據先於信念。** 觀察、模型推斷、使用者確認與已提交狀態必須保持可區分。
+- **授權先於操作。** Capability 描述「能做什麼」，Policy、Scope 與 Approval 決定「是否允許做」。
+- **開放擴充先於單一實作。** Core 保持小而穩定，由領域擴充物件、關係、能力與 Profile。
 
 > 狀態：`AMO Core V0.2.0` 公開預覽版。規範、Schema 與測試可用於早期實作與審查，但專案尚未發布正式認證套件，也不表示任何應用已通過一致性驗收。
 
