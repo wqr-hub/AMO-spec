@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/agent/time-context.schema.json",
+  "type": "object",
+  "required": ["time_context_id", "current_time", "timezone", "source", "issued_at"],
+  "properties": {
+    "time_context_id": {"$ref": "#/$defs/id"},
+    "family_object_id": {"$ref": "#/$defs/id"},
+    "current_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Server-selected instant used to resolve time-dependent requests."
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical IANA name or an alias resolvable by the implementation timezone database."
+    },
+    "source": {"const": "SERVER"},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional freshness deadline; must be later than issued_at and not precede current_time."
+    },
+    "resolved_terms": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "format": "date-time"}
+    },
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

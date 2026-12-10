@@ -1,6 +1,6 @@
 # amo.home 0.1.0 Minimal Preview Extension
 
-Compatible with Core 0.2.0 and the 2026-11-11 implementation baseline. The current AMO maintainers hold temporary responsibility; no formal namespace registry exists. This extension is not a declaration that the reference application is implemented.
+Compatible with Core 0.2.0-0.2.1 and the 2026-12-10 implementation baseline. The current AMO maintainers hold temporary responsibility; no formal namespace registry exists. This extension is not a declaration that the reference application is implemented.
 
 The `amo.home 0.1.0` Manifest and release scope remain unchanged. Memory, Query, and Observation material adopted on 2026-11-15 is in the [Profiles Draft](profiles/README.md) and [RFC-0008](../../proposals/RFC-0008-home-0.2-profiles.md) and is not a 0.1.0 capability before review.
 
@@ -95,6 +95,6 @@ These interpretations do not add mandatory `amo.home 0.2.0` fields. Profile supp
 
 ## Evolution and Validation
 
-The Manifest uses an inclusive lower and exclusive upper version range and currently tests only Core 0.2.0. An upgrade must document migration rules; changing a version constant is not sufficient.
+The Manifest uses an inclusive lower and exclusive upper version range and currently tests Core 0.2.0 and 0.2.1. An upgrade must document migration rules; changing a version constant is not sufficient.
 
 See the [object schema](../../schemas/extensions/home.schema.json), [household example](../../examples/home/household.json), [same-name fixture](../../examples/home/same-name-spaces.json), [Profiles Draft](profiles/README.md), and [implementation baseline](../../specification/implementation-baseline.md). Schemas validate field types and required values; the Validator adds relation cardinality, references, space cycles, storage projections, record time, and limited Profile semantics. Authorization, idempotency, synchronization, and transactions remain implementation requirements.

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/extensions/home/inventory-read-scope.schema.json",
+  "type": "object",
+  "required": ["scope_id", "family_object_id", "visibility", "lifecycle_statuses", "quantity_policy", "created_at"],
+  "properties": {
+    "scope_id": {"$ref": "#/$defs/id"},
+    "family_object_id": {"$ref": "#/$defs/id"},
+    "visibility": {"type": "array", "items": {"enum": ["PUBLIC", "SHARED", "PRIVATE"]}, "uniqueItems": true},
+    "lifecycle_statuses": {"type": "array", "items": {"enum": ["ACTIVE", "INACTIVE", "ARCHIVED", "DELETED", "UNKNOWN"]}, "uniqueItems": true},
+    "quantity_policy": {"enum": ["INCLUDE_ZERO", "EXCLUDE_ZERO"]},
+    "quantity_unit": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

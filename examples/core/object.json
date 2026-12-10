@@ -1,8 +1,8 @@
 {
-  "amo_version": "0.2.0",
+  "amo_version": "0.2.1",
   "object_id": "amo:core:01JXYZ123456789",
   "object_type": "amo.core:OBJECT",
-  "schema_version": "0.2.0",
+  "schema_version": "0.2.1",
   "identity": {
     "name": "Example Object",
     "aliases": [],

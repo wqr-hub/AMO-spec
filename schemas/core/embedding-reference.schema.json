@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://amo.local/schemas/core/embedding-reference.schema.json",
   "type": "object",
-  "required": ["embedding_id", "source", "modality", "model", "dimensions", "vector_space", "vector_reference", "status", "created_at"],
+  "required": ["embedding_id", "source", "embedding_identity", "modality", "model", "dimensions", "vector_space", "vector_reference", "status", "created_at"],
   "properties": {
     "embedding_id": {"$ref": "#/$defs/id"},
     "source": {
@@ -12,6 +12,21 @@
         "source_type": {"enum": ["OBJECT", "OBJECT_NAME", "ASSET", "REGION", "MEMORY", "CONVERSATION"]},
         "source_id": {"$ref": "#/$defs/id"},
         "source_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "embedding_identity": {
+      "type": "object",
+      "required": ["provider", "model_id", "model_version", "modality", "dimensions", "vector_space", "preprocess_version", "fallback_used"],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "model_id": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1},
+        "modality": {"type": "string", "minLength": 1},
+        "dimensions": {"type": "integer", "minimum": 1},
+        "vector_space": {"type": "string", "minLength": 1},
+        "preprocess_version": {"type": "string", "minLength": 1},
+        "fallback_used": {"type": "boolean"}
       }
     },
     "modality": {"enum": ["TEXT", "IMAGE", "AUDIO", "VIDEO", "MULTIMODAL", "SENSOR"]},

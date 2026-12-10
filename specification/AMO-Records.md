@@ -1,12 +1,12 @@
 # AMO Companion Record Schemas
 
 - Status: Draft
-- Applicable Core: 0.2.0
+- Applicable Core: 0.2.1
 - Related RFCs: [RFC-0003](../proposals/RFC-0003-domain-extension.md), [RFC-0004](../proposals/RFC-0004-package-format.md), [RFC-0006](../proposals/RFC-0006-synchronization.md), [RFC-0007](../proposals/RFC-0007-security-trust.md), [RFC-0008](../proposals/RFC-0008-home-0.2-profiles.md)
 
 ## 1. Purpose and Boundaries
 
-Core V0.2.0 defines reference fields in the main object model, but independent Evidence, Event, Memory, and Embedding records are not fully finalized. This document provides reviewable Draft schemas for:
+Core V0.2.1 defines reference fields in the main object model, but independent Evidence, Event, Memory, and Embedding records are not fully finalized. This document provides reviewable Draft schemas for:
 
 - Stable record identity.
 - Source, confirmation, lifecycle, and temporal separation.
@@ -109,6 +109,10 @@ Coordinate conversion, rotation, multi-page media, video timelines, and missing 
 
 A Region or whole image is not object identity. Region-to-object links use explicit records or an adopted Profile.
 
+Asset lifecycle and physical resource deletion are separate. A durable deletion task may be retried or cancelled, includes a generation and active-reference count, and must not physically remove an Asset that still has active business references.
+
+Schema: [`schemas/core/asset-deletion-task.schema.json`](../schemas/core/asset-deletion-task.schema.json)
+
 ## 7. Observation
 
 Schema: [`schemas/extensions/home/observation.schema.json`](../schemas/extensions/home/observation.schema.json)
@@ -170,7 +174,23 @@ It distinguishes:
 
 Same dimensions do not imply compatibility. Model unavailability, rebuild failure, or stale index does not prove source-object absence.
 
-## 10. Security and Migration
+Embedding write must validate the identity and preprocess metadata before inserting into a vector space. `embedding_identity` is the closed canonical compatibility object; unknown metadata belongs in record-level `extensions`, not inside the identity. `identity_hash` is the lowercase hexadecimal SHA-256 digest of its UTF-8 JSON serialization with recursively sorted object keys, no insignificant whitespace, separators `,` and `:`, and non-ASCII characters emitted directly as UTF-8 rather than escaped as `\uXXXX`. Strings are hashed exactly as supplied and MUST NOT be Unicode-normalized before hashing. An index task MUST recompute the digest from the supplied identity and reject a mismatch. A rebuild or index task is a separate operation; its failure, cancellation, or deletion does not change the source object, Evidence, or Memory fact. Cross-space rebuild must use the target vector space and must not silently copy incompatible vectors.
+
+Schema: [`schemas/core/embedding-index-task.schema.json`](../schemas/core/embedding-index-task.schema.json)
+
+## 10. Approval and Read Scope
+
+Approval records bind a content digest, resource scope, environment, approver, approval time, and validity. They support exact-input approval for aggregate or snapshot workflows without standardizing application metrics. `business_date` is optional in the structural Approval Record because not every lifecycle status is date-bound, but it is required for the complete binding check described in [AMO-Security](AMO-Security.md#5-approval-and-idempotency).
+
+Schema: [`schemas/core/approval-record.schema.json`](../schemas/core/approval-record.schema.json)
+
+Embedding read scope filters source type, modality, vector space, status, resource type, and lifecycle before vector ranking. Its required filter arrays MUST be non-empty; implementations that need an unfiltered dimension must omit optional filters or define an explicit future wildcard rather than overloading an empty array. A read scope is a retrieval constraint, not authorization. Business Policy visibility MUST be applied before distance calculation, ranking, or returning vector documents and payloads.
+
+Embedding index tasks are durable operations separate from the Embedding Reference record. A failed `REBUILD` or `DELETE` may require retry, but it must not mutate the source object or turn an existing fact into absence.
+
+Schema: [`schemas/core/embedding-read-scope.schema.json`](../schemas/core/embedding-read-scope.schema.json)
+
+## 11. Security and Migration
 
 - Content hash cannot replace record identity; identical text does not always mean one Memory.
 - Import checks identity conflicts, unknown extensions, references, and size limits.
@@ -178,7 +198,7 @@ Same dimensions do not imply compatibility. Model unavailability, rebuild failur
 - Migration reports distinguish objects, relations, independent records, unresolved references, unknown fields, and data loss.
 - Package encapsulation remains governed by [RFC-0004](../proposals/RFC-0004-package-format.md).
 
-## 11. Completion Criteria
+## 12. Completion Criteria
 
 Before this document becomes Accepted:
 

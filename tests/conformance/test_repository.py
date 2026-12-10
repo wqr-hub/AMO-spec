@@ -37,6 +37,13 @@ class RepositoryStructureTests(unittest.TestCase):
             "schemas/core",
             "schemas/agent",
             "schemas/core/sync-conflict.schema.json",
+            "schemas/core/embedding-read-scope.schema.json",
+            "schemas/core/embedding-index-task.schema.json",
+            "schemas/core/asset-deletion-task.schema.json",
+            "schemas/core/approval-record.schema.json",
+            "schemas/core/approval-context.schema.json",
+            "schemas/agent/fallback-admission.schema.json",
+            "schemas/agent/time-context.schema.json",
             "schemas/README.md",
             "registries/object-types",
             "registries/relation-types",
@@ -51,6 +58,7 @@ class RepositoryStructureTests(unittest.TestCase):
             "extensions/home/profiles/observation-profile.md",
             "extensions/home/profiles/reminder-profile.md",
             "schemas/extensions/home/reminder.schema.json",
+            "schemas/extensions/home/inventory-read-scope.schema.json",
             "extensions/README.md",
             "examples/core",
             "examples/home",
@@ -71,15 +79,41 @@ class RepositoryStructureTests(unittest.TestCase):
 
     def test_canonical_spec_only(self):
         canonical = (ROOT / "specification/AMO-Core.md").read_text(encoding="utf-8")
-        self.assertIn("# AMO Core Specification V0.2.0", canonical)
+        self.assertIn("# AMO Core Specification V0.2.1", canonical)
         self.assertGreater(len(canonical), 35_000)
         self.assertIn("# 23. Proposed GitHub Repository Structure", canonical)
         self.assertIn("# 28. Conclusion", canonical)
         self.assertFalse((ROOT / "AMO-Core-Specification-V0.2.0.zh-CN.md").exists())
 
+    def test_core_021_version_alignment(self):
+        object_schema = read_json(ROOT / "schemas/core/object.schema.json")
+        self.assertEqual(["0.2.0", "0.2.1"], object_schema["properties"]["amo_version"]["enum"])
+        example_versions = set()
+        for path in (
+            ROOT / "examples/core/object.json",
+            ROOT / "examples/home/household.json",
+            ROOT / "examples/home/same-name-spaces.json",
+        ):
+            value = read_json(path)
+            objects = value if isinstance(value, list) else [value]
+            example_versions.update(item["amo_version"] for item in objects)
+        self.assertEqual({"0.2.1"}, example_versions)
+        manifest = read_json(ROOT / "extensions/home/extension.json")
+        self.assertIn("0.2.1", manifest["tested_core_versions"])
+        for path in (ROOT / "registries").glob("*/registry.json"):
+            self.assertEqual("0.2.1", read_json(path)["version"])
+        records = (ROOT / "specification/AMO-Records.md").read_text(encoding="utf-8")
+        self.assertIn("- Applicable Core: 0.2.1", records)
+        baseline = (ROOT / "specification/implementation-baseline.md").read_text(encoding="utf-8")
+        self.assertIn("current release baseline is Core `0.2.1`", baseline)
+        self.assertIn("read compatibility", baseline)
+        rfc = (ROOT / "proposals/RFC-0008-home-0.2-profiles.md").read_text(encoding="utf-8")
+        self.assertIn("Core interoperability baseline is `0.2.1`", rfc)
+        self.assertIn("Profile target version is `amo.home 0.2.0`", rfc)
+
     def test_all_json_files_are_strict_json(self):
         for path in ROOT.rglob("*.json"):
-            if any(part in {".git", ".obsidian", "internal", ".agents"} for part in path.parts):
+            if any(part in {".git", ".obsidian", ".venv", "internal", ".agents"} for part in path.parts):
                 continue
             with self.subTest(path=path.relative_to(ROOT)):
                 read_json(path)
@@ -177,7 +211,7 @@ class RepositoryStructureTests(unittest.TestCase):
     def test_current_markdown_links_resolve(self):
         link_pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
         for path in ROOT.rglob("*.md"):
-            if path.name.startswith("._") or any(part in {".git", ".obsidian", "internal", ".agents"} for part in path.parts):
+            if path.name.startswith("._") or any(part in {".git", ".obsidian", ".venv", "internal", ".agents"} for part in path.parts):
                 continue
             for target in link_pattern.findall(path.read_text(encoding="utf-8")):
                 if "://" in target or target.startswith(("#", "/")):
@@ -217,7 +251,7 @@ class RepositoryStructureTests(unittest.TestCase):
 
     def test_public_markdown_has_no_local_absolute_paths(self):
         for path in ROOT.rglob("*.md"):
-            if path.name.startswith("._") or any(part in {".git", ".obsidian", "internal", ".agents"} for part in path.parts):
+            if path.name.startswith("._") or any(part in {".git", ".obsidian", ".venv", "internal", ".agents"} for part in path.parts):
                 continue
             text = path.read_text(encoding="utf-8")
             with self.subTest(document=path.relative_to(ROOT)):
@@ -229,7 +263,7 @@ class RepositoryStructureTests(unittest.TestCase):
         for path in ROOT.rglob("*"):
             if not path.is_file() or path.name.startswith("._"):
                 continue
-            if any(part in {".git", ".obsidian", "internal", ".agents"} for part in path.parts):
+            if any(part in {".git", ".obsidian", ".venv", "internal", ".agents"} for part in path.parts):
                 continue
             if path == ROOT / "README.md":
                 continue

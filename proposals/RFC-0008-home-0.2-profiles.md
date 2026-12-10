@@ -11,10 +11,10 @@ Household memory, space queries, observation records, reminders, timelines, imag
 
 ## Version Strategy
 
-- Core remains `0.2.0`.
+- Core interoperability baseline is `0.2.1`, with read compatibility for `0.2.0`.
 - `amo.home 0.1.0` remains valid; existing object types, inventory authority, relation rules, and write Actions do not change.
 - Profile target version is `amo.home 0.2.0`; all current Profile schemas and documents are Draft.
-- Do not update `extension.json`, `tested_core_versions`, or formal capability registries until inputs, outputs, authorization, and migration tests stabilize.
+- Profile work does not update `extension.json`, `tested_core_versions`, or formal capability registries until Profile inputs, outputs, authorization, and migration tests stabilize. Core compatibility declarations follow the separate Core baseline process.
 - Release must preserve 0.1.0 fixtures and declare Profile subsets.
 
 ## Profile A: Memory

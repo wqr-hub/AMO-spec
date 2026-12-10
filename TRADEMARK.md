@@ -8,7 +8,7 @@ This policy is independent of [LICENSE](LICENSE). CC BY 4.0 and Apache License 2
 
 When statements are accurate and do not imply official endorsement, you may:
 
-- State that a product uses AMO Core V0.2.0 or implements `amo.home 0.1.0`.
+- State that a product uses AMO Core V0.2.1 or implements `amo.home 0.1.0`.
 - Quote the AMO name and specification links in technical articles, comparisons, training, and interface documents.
 - Describe compatibility scope, tested versions, and known limitations in text.
 

@@ -23,6 +23,8 @@ AMO defines object and Action semantics but not how Agents discover capabilities
 - Provider Capability records declare supported execution modes; unsupported or incomplete tasks must not be represented as answered.
 - Skill Manifests allow only registered Tool IDs, declare knowledge namespaces and scopes, and cannot execute arbitrary Tools.
 - Knowledge and Skill instructions are non-executable data and cannot override authorization.
+- Fallback Admission must fail closed for missing authentication, family scope, Provider capability, Agent mode, or non-retryable task state.
+- Server time context supplies current date, timezone, and relative-time facts; model-generated time cannot be treated as fact.
 
 ## Open Questions
 
@@ -32,6 +34,7 @@ AMO defines object and Action semantics but not how Agents discover capabilities
 - Transport security, version negotiation, MCP mapping, and Home Query capability granularity.
 - Connection/Grant revocation propagation and provider capability negotiation.
 - Standard Tool ID namespacing and Skill output-contract versioning.
+- Fallback rollout/entitlement ownership and time-context expiry behavior.
 
 ## Acceptance
 
@@ -42,3 +45,4 @@ AMO defines object and Action semantics but not how Agents discover capabilities
 - Revoked Connections or Grants cannot execute or replay Tool calls.
 - Read-only Skills cannot request write/admin scopes or mutate household state.
 - Partial or unsupported Tool/provider results remain explicit.
+- Fallback decisions expose reasons and never silently continue after an admission failure.

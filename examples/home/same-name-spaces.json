@@ -1,6 +1,6 @@
 [
   {
-    "amo_version": "0.2.0",
+    "amo_version": "0.2.1",
     "object_id": "home-family-001",
     "object_type": "amo.home:FAMILY",
     "schema_version": "0.1.0",
@@ -14,7 +14,7 @@
     "updated_at": "2026-11-10T00:00:00Z"
   },
   {
-    "amo_version": "0.2.0",
+    "amo_version": "0.2.1",
     "object_id": "amo:home:SPACE-NORTH",
     "object_type": "amo.home:SPACE",
     "schema_version": "0.1.0",
@@ -36,7 +36,7 @@
     "updated_at": "2026-11-10T00:00:00Z"
   },
   {
-    "amo_version": "0.2.0",
+    "amo_version": "0.2.1",
     "object_id": "amo:home:SPACE-SOUTH",
     "object_type": "amo.home:SPACE",
     "schema_version": "0.1.0",

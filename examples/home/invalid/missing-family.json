@@ -1,5 +1,5 @@
 {
-  "amo_version": "0.2.0",
+  "amo_version": "0.2.1",
   "object_id": "amo:home:INVALID-ITEM",
   "object_type": "amo.home:ITEM_INSTANCE",
   "schema_version": "0.1.0",

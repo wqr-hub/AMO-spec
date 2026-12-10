@@ -1,0 +1,9 @@
+{
+  "task_id": "amo:asset-deletion-task:PHOTO001",
+  "asset_id": "amo:asset:PHOTO001",
+  "generation": 2,
+  "status": "CANCELLED",
+  "active_reference_count": 1,
+  "attempt_count": 0,
+  "requested_at": "2026-12-10T08:00:00Z"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/asset-deletion-task.schema.json",
+  "type": "object",
+  "required": ["task_id", "asset_id", "generation", "status", "active_reference_count", "attempt_count", "requested_at"],
+  "properties": {
+    "task_id": {"$ref": "#/$defs/id"},
+    "asset_id": {"$ref": "#/$defs/id"},
+    "generation": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["PENDING", "RUNNING", "CANCELLED", "COMPLETED", "FAILED"]},
+    "active_reference_count": {"type": "integer", "minimum": 0},
+    "attempt_count": {"type": "integer", "minimum": 0},
+    "requested_at": {"type": "string", "format": "date-time"},
+    "next_retry_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string", "minLength": 1},
+        "message": {"type": "string", "minLength": 1}
+      }
+    },
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"active_reference_count": {"minimum": 1}}, "required": ["active_reference_count"]},
+      "then": {"properties": {"status": {"const": "CANCELLED"}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

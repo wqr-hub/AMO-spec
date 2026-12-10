@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.1 Public Preview / 2026-12-10
+
+This patch release includes the Agent, Observation, Query, Reminder, and Sync Draft revisions previously tracked below as Unreleased.
+
+- Added Embedding Identity as the compatibility boundary for provider, model, modality, dimensions, vector space, preprocessing, and fallback state.
+- Added embedding read scopes and strict source/modality/vector-space filtering before ranking.
+- Added fail-closed Agent Fallback Admission and trusted server time context contracts.
+- Added Home Inventory Read Scope semantics for family, visibility, lifecycle, zero quantity, and authorization separation.
+- Added Asset deletion tasks with durable retry, generation, cancellation, and active-reference protection.
+- Added exact-input Approval Records for aggregate and snapshot workflows without standardizing product metrics.
+- Clarified retention, logical deletion, privacy erasure, and audit-chain separation.
+- Raised Core to `0.2.1`; `amo.home` remains `0.1.0` and Profile target versions remain `0.2.0`.
+- Added an explicit Core `0.2.0` compatibility fixture and `--core-version` exact-validation path.
+- Closed Fallback self-contradictions, strict approval digest/date/expiry binding, Embedding preprocess/index boundaries, timezone validation, and lifecycle timestamp checks.
+- Closed approval binding to require payload, trusted environment/scope/business-date context, and explicit scope-type comparison.
+- Defined non-empty embedding read scopes and canonical SHA-256 identity hashes for embedding index tasks.
+
 ## Unreleased / English-only public content and trilingual README
 
 - Converted all Git-tracked copy, templates, comments, and documentation to English.

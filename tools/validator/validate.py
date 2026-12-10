@@ -1,11 +1,13 @@
 """Offline preview conformance checks, never an authorization or Action executor."""
 
 import argparse
+import hashlib
 import json
 import math
 import re
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -68,10 +70,12 @@ def schema_errors(value, name):
             for error in validator.iter_errors(value)]
 
 
-def validate_object(value):
+def validate_object(value, core_version=None):
     errors = finite_errors(value) + schema_errors(value, "core/object.schema.json")
     if errors:
         return errors
+    if core_version is not None and value.get("amo_version") != core_version:
+        errors.append(f"$.amo_version: expected selected Core version {core_version}")
     errors.extend(schema_errors(value, "extensions/home.schema.json"))
     relations = value["relations"]
     seen = set()
@@ -98,12 +102,12 @@ def validate_object(value):
     return errors
 
 
-def validate_bundle(values, allow_unresolved=False):
+def validate_bundle(values, allow_unresolved=False, core_version=None):
     if not isinstance(values, list):
         return ["$: bundle must be an array of objects"]
     errors = []
     for index, value in enumerate(values):
-        errors.extend(f"$[{index}]: {error}" for error in validate_object(value))
+        errors.extend(f"$[{index}]: {error}" for error in validate_object(value, core_version))
     if errors:
         return errors
     objects = {o["object_id"]: o for o in values}
@@ -240,8 +244,58 @@ def validate_region(value):
     return errors
 
 
+def canonical_sha256(value):
+    return hashlib.sha256(
+        json.dumps(
+            value,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
+    ).hexdigest()
+
+
 def validate_embedding(value):
-    return validate_record(value, "core/embedding-reference.schema.json")
+    errors = validate_record(value, "core/embedding-reference.schema.json")
+    if errors:
+        return errors
+    identity = value["embedding_identity"]
+    comparisons = {
+        "provider": value["model"]["provider"],
+        "model_id": value["model"]["model_id"],
+        "model_version": value["model"]["model_version"],
+        "modality": value["modality"],
+        "dimensions": value["dimensions"],
+        "vector_space": value["vector_space"],
+    }
+    for field, expected in comparisons.items():
+        if identity[field] != expected:
+            errors.append(f"$.embedding_identity.{field}: must match the top-level embedding metadata")
+    if "preprocess" in value and identity["preprocess_version"] != value["preprocess"]["version"]:
+        errors.append("$.embedding_identity.preprocess_version: must match preprocess.version")
+    if "preprocess_version" in value and identity["preprocess_version"] != value["preprocess_version"]:
+        errors.append("$.embedding_identity.preprocess_version: must match preprocess_version")
+    return errors
+
+
+def validate_embedding_read_scope(value):
+    return validate_record(value, "core/embedding-read-scope.schema.json")
+
+
+def validate_embedding_index_task(value):
+    errors = validate_record(value, "core/embedding-index-task.schema.json")
+    if errors:
+        return errors
+    requested = _record_time(value["requested_at"], "requested_at")
+    completed = _record_time(value.get("completed_at"), "completed_at")
+    if requested is not None and completed is not None and completed < requested:
+        errors.append("$.completed_at: must not precede requested_at")
+    identity = value["embedding_identity"]
+    if value["vector_space"] != identity["vector_space"]:
+        errors.append("$.vector_space: must match embedding_identity.vector_space")
+    if value["identity_hash"] != canonical_sha256(identity):
+        errors.append("$.identity_hash: must be the lowercase canonical SHA-256 of embedding_identity")
+    return errors
 
 
 def validate_agent_connection(value):
@@ -269,6 +323,40 @@ def validate_tool_result(value):
 
 def validate_provider_capability(value):
     return validate_record(value, "agent/provider-capability.schema.json")
+
+
+def validate_fallback_admission(value):
+    errors = validate_record(value, "agent/fallback-admission.schema.json")
+    if errors:
+        return errors
+    if value["decision"] == "ALLOW" and (
+        value["write_intent"]
+        or value["side_effect"]
+        or not value["eligible"]
+        or value["task_status"] == "NON_RETRYABLE_ERROR"
+    ):
+        errors.append("$.decision: ALLOW requires no write intent or side effect, eligibility, and a retryable task")
+    return errors
+
+
+def validate_time_context(value):
+    errors = validate_record(value, "agent/time-context.schema.json")
+    if errors:
+        return errors
+    issued = _record_time(value["issued_at"], "issued_at")
+    expires = _record_time(value.get("expires_at"), "expires_at")
+    current = _record_time(value["current_time"], "current_time")
+    if issued is not None and expires is not None and expires <= issued:
+        errors.append("$.expires_at: must be later than issued_at")
+    if issued is not None and current is not None and current < issued:
+        errors.append("$.current_time: must not precede issued_at")
+    if expires is not None and current is not None and current > expires:
+        errors.append("$.current_time: must not be later than expires_at")
+    try:
+        ZoneInfo(value["timezone"])
+    except (ZoneInfoNotFoundError, ValueError):
+        errors.append("$.timezone: must resolve in the runtime timezone database")
+    return errors
 
 
 def validate_skill_manifest(value):
@@ -303,6 +391,82 @@ def validate_sync_conflict(value):
     source_ids = [candidate["source_id"] for candidate in value["candidates"]]
     if len(source_ids) != len(set(source_ids)):
         errors.append("$.candidates: source_id values must be unique")
+    return errors
+
+
+def validate_asset_deletion_task(value):
+    errors = validate_record(value, "core/asset-deletion-task.schema.json")
+    if errors:
+        return errors
+    if value["status"] == "COMPLETED" and "completed_at" not in value:
+        errors.append("$.completed_at: required when status is COMPLETED")
+    if value["status"] == "FAILED" and "error" not in value:
+        errors.append("$.error: required when status is FAILED")
+    requested = _record_time(value["requested_at"], "requested_at")
+    completed = _record_time(value.get("completed_at"), "completed_at")
+    if requested is not None and completed is not None and completed < requested:
+        errors.append("$.completed_at: must not precede requested_at")
+    return errors
+
+
+def validate_inventory_read_scope(value):
+    errors = validate_record(value, "extensions/home/inventory-read-scope.schema.json")
+    if errors:
+        return errors
+    created = _record_time(value["created_at"], "created_at")
+    expires = _record_time(value.get("expires_at"), "expires_at")
+    if created is not None and expires is not None and expires <= created:
+        errors.append("$.expires_at: must be later than created_at")
+    return errors
+
+
+def validate_approval_record(value):
+    errors = validate_record(value, "core/approval-record.schema.json")
+    if errors:
+        return errors
+    approved = _record_time(value["approved_at"], "approved_at")
+    expires = _record_time(value.get("expires_at"), "expires_at")
+    if approved is not None and expires is not None and expires <= approved:
+        errors.append("$.expires_at: must be later than approved_at")
+    if value["status"] == "APPROVED" and "expires_at" not in value:
+        errors.append("$.expires_at: required when status is APPROVED")
+    if "business_date" in value:
+        try:
+            date.fromisoformat(value["business_date"])
+        except (TypeError, ValueError):
+            errors.append("$.business_date: must be a valid calendar date")
+    return errors
+
+
+def validate_approval_context(value):
+    errors = validate_record(value, "core/approval-context.schema.json")
+    if errors:
+        return errors
+    try:
+        date.fromisoformat(value["business_date"])
+    except (KeyError, TypeError, ValueError):
+        errors.append("$.business_date: must be a valid calendar date")
+    return errors
+
+
+def validate_approval_binding(value, payload, context):
+    errors = validate_approval_record(value)
+    errors.extend(f"context: {error}" for error in validate_approval_context(context))
+    if errors:
+        return errors
+    if value["status"] != "APPROVED":
+        errors.append("$.status: binding requires APPROVED status")
+    expected_hash = canonical_sha256(payload)
+    if value["content_hash"]["value"].lower() != expected_hash:
+        errors.append("$.content_hash.value: does not match canonical payload digest")
+    if value["environment"] != context["environment"]:
+        errors.append("$.environment: does not match requested environment")
+    if value["scope"]["scope_type"] != context["scope"]["scope_type"]:
+        errors.append("$.scope.scope_type: does not match requested scope type")
+    if value["scope"]["scope_id"] != context["scope"]["scope_id"]:
+        errors.append("$.scope.scope_id: does not match requested scope")
+    if value.get("business_date") != context["business_date"]:
+        errors.append("$.business_date: does not match requested business date")
     return errors
 
 
@@ -391,14 +555,22 @@ VALIDATORS = {
     "asset": validate_asset,
     "region": validate_region,
     "embedding": validate_embedding,
+    "embedding-read-scope": validate_embedding_read_scope,
+    "embedding-index-task": validate_embedding_index_task,
     "agent-connection": validate_agent_connection,
     "agent-grant": validate_agent_grant,
     "tool-descriptor": validate_tool_descriptor,
     "tool-result": validate_tool_result,
     "provider-capability": validate_provider_capability,
+    "fallback-admission": validate_fallback_admission,
+    "time-context": validate_time_context,
     "skill-manifest": validate_skill_manifest,
     "reminder": validate_reminder,
     "sync-conflict": validate_sync_conflict,
+    "asset-deletion-task": validate_asset_deletion_task,
+    "inventory-read-scope": validate_inventory_read_scope,
+    "approval-record": validate_approval_record,
+    "approval-binding": validate_approval_binding,
     "observation": validate_observation,
     "query-request": validate_query_request,
     "query-result": validate_query_result,
@@ -408,6 +580,9 @@ KINDS = [
     "asset", "region", "embedding", "observation", "query-request", "query-result",
     "agent-connection", "agent-grant", "tool-descriptor", "tool-result",
     "provider-capability", "skill-manifest", "reminder", "sync-conflict",
+    "embedding-read-scope", "fallback-admission", "time-context",
+    "asset-deletion-task", "inventory-read-scope", "approval-record",
+    "approval-binding", "embedding-index-task",
 ]
 
 
@@ -415,21 +590,40 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kind", required=True, choices=KINDS)
     parser.add_argument("--allow-unresolved", action="store_true")
+    parser.add_argument("--core-version", choices=["0.2.0", "0.2.1"])
     parser.add_argument("--request", help="Match a result to its Action Request (Home write checks)")
+    parser.add_argument("--approval-payload", help="Canonical payload for --kind approval-binding")
+    parser.add_argument("--approval-context", help="Trusted binding context for --kind approval-binding")
     parser.add_argument("path")
     args = parser.parse_args()
     if args.request and args.kind != "result":
         parser.error("--request is only valid with --kind result")
     if args.allow_unresolved and args.kind != "bundle":
         parser.error("--allow-unresolved is only valid with --kind bundle")
+    if args.core_version and args.kind not in {"object", "bundle"}:
+        parser.error("--core-version is only valid with --kind object or bundle")
+    approval_options = (args.approval_payload, args.approval_context)
+    if args.kind == "approval-binding" and not all(approval_options):
+        parser.error(
+            "--approval-payload and --approval-context are required with --kind approval-binding; "
+            "the context must include environment, scope, and business_date"
+        )
+    if any(approval_options) and args.kind != "approval-binding":
+        parser.error("approval options are only valid with --kind approval-binding")
     try:
         value = read_json(args.path)
         if args.kind == "bundle":
-            errors = validate_bundle(value, args.allow_unresolved)
+            errors = validate_bundle(value, args.allow_unresolved, args.core_version)
         elif args.kind == "result":
             errors = validate_result(value, read_json(args.request) if args.request else None)
+        elif args.kind == "approval-binding":
+            errors = validate_approval_binding(
+                value,
+                read_json(args.approval_payload),
+                read_json(args.approval_context),
+            )
         else:
-            errors = VALIDATORS[args.kind](value)
+            errors = VALIDATORS[args.kind](value, args.core_version) if args.kind == "object" else VALIDATORS[args.kind](value)
     except (ValueError, OSError) as error:
         errors = [str(error)]
     for error in errors:
@@ -437,7 +631,14 @@ def main():
     if args.allow_unresolved:
         print("WARNING: unresolved references permitted; this does not establish graph completeness or write safety.")
     if not errors:
-        print("PASS: preview static checks only; authorization, execution and transaction behavior not verified.")
+        if args.kind == "approval-binding":
+            print(
+                "PASS: approval digest, environment, scope, and business date match the supplied "
+                "binding context; context provenance, approver authority, current validity, and "
+                "execution authorization are not verified."
+            )
+        else:
+            print("PASS: preview static checks only; authorization, execution and transaction behavior not verified.")
     return 1 if errors else 0
 
 

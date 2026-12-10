@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/approval-context.schema.json",
+  "type": "object",
+  "required": ["environment", "scope", "business_date"],
+  "properties": {
+    "environment": {"type": "string", "minLength": 1},
+    "scope": {
+      "type": "object",
+      "required": ["scope_type", "scope_id"],
+      "properties": {
+        "scope_type": {"enum": ["FAMILY", "TENANT", "OBJECT", "SYSTEM"]},
+        "scope_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "business_date": {"type": "string", "format": "date"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

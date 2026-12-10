@@ -19,6 +19,8 @@ Portability requires a verifiable archive, Manifest, resource references, integr
 - A Package can carry independent Memory, Evidence, Event, Asset, Region, and Embedding Reference records and reports object, relation, and record counts separately.
 - Asset uses content addressing and explicit resource references. Region must not be disguised as a Relation field intended only for object IDs.
 - Missing assets or partial resources produce unresolved-reference and data-loss reports; schema success alone cannot prove portability.
+- Import/export reports distinguish missing Assets, deletion tasks, active-reference blocks, and unresolved business references.
+- Approved snapshots bind the exact content digest, scope, environment, business date, and approval validity.
 
 ## Open Questions
 
@@ -26,6 +28,7 @@ Portability requires a verifiable archive, Manifest, resource references, integr
 - Manifest paths, media addressing, deduplication, and Asset/Region coordinate conversion.
 - Signatures, encryption, key rotation, and algorithm deprecation.
 - Partial import, chunking, resumable import, and repeated import.
+- Deletion-task portability and approved-snapshot evidence.
 
 ## Acceptance
 

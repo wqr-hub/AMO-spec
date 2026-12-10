@@ -6,7 +6,7 @@
 
 ## 1. Current Status
 
-AMO Core V0.2.0 does not mandate CRDTs, operation logs, vector clocks, or any synchronization algorithm. `state.version` expresses object state revision but does not define cross-device ordering, merge, or conflict resolution.
+AMO Core V0.2.1 does not mandate CRDTs, operation logs, vector clocks, or any synchronization algorithm. `state.version` expresses object state revision but does not define cross-device ordering, merge, or conflict resolution.
 
 ## 2. Information to Preserve
 

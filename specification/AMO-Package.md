@@ -6,7 +6,7 @@
 
 ## 1. Current Status
 
-AMO Core V0.2.0 does not define a formal `.amo` Package. `examples/home/household.json` is only an object collection fixture, not a Package, transport protocol, or archive.
+AMO Core V0.2.1 does not define a formal `.amo` Package. `examples/home/household.json` is only an object collection fixture, not a Package, transport protocol, or archive.
 
 An application's existing `.amo` 2.0 format is not an AMO Package merely because its version constant changed.
 
@@ -21,12 +21,16 @@ An application's existing `.amo` 2.0 format is not an AMO Package merely because
 - Import transaction, zero-write or compensating results, retry, and recovery.
 - Identity, relation, unknown-field, unknown-extension, and original-time fidelity.
 - Migration reports, data-loss disclosure, and privacy filtering.
+- Missing Assets, active-reference blocks, deletion tasks, and unresolved references.
+- Approval records that identify exact input digests, scope, environment, and validity.
 
 ## 3. Import Security Baseline
 
 Implementations must defend against path traversal, malformed JSON, archive bombs, oversized files, hostile extensions, and identifier conflicts. Object data MUST be treated as untrusted and cannot execute automatically.
 
 A checksum detects accidental change but cannot prove publisher identity. Without signature verification, a package cannot be claimed as publisher-authenticated.
+
+Export and import must distinguish a missing Asset, a pending or failed deletion task, and an unresolved business reference. An approved aggregate or snapshot can be packaged only with an approval bound to the same content digest and scope.
 
 ## 4. Completion Criteria
 

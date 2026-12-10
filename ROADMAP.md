@@ -12,10 +12,10 @@ This roadmap follows Core §25 and records current repository status. Dates and 
 
 ## Phase 1: Unify the Core Standard
 
-- Maintain `AMO Core V0.2.0` and the implementation baseline.
+- Maintain `AMO Core V0.2.1` and the implementation baseline.
 - Review Core, Action Request/Result, and Home Extension schemas publicly.
 - Review the Draft companion schemas for Memory, Evidence, Event, Asset, Region, and Embedding Reference.
-- Review `amo.home 0.2.0` Memory, Query, and Observation Profiles while preserving `0.1.0` fixtures.
+- Review `amo.home 0.2.0` Memory, Query, Observation, and Reminder Profiles while preserving `0.1.0` fixtures.
 - Review the Home Reminder Profile for user attention, deduplication, and lifecycle boundaries.
 - Maintain object, relation, capability, evidence, event, and extension registries.
 - Enforce invalid examples, document-link checks, and repository-structure checks.
@@ -27,6 +27,7 @@ This roadmap follows Core §25 and records current repository status. Dates and 
 - Define `AMO-Agent.md` and Agent transport boundaries.
 - Define discovery, read-only invocation, source distinction, and completeness for Home Query.
 - Define Agent Connection, Grant/Scope, Tool, Provider Capability, and Skill contracts.
+- Add fail-closed fallback admission and trusted server time context.
 - Add authorization-denial, version-conflict, replay, and concurrency tests.
 
 ## Phase 3: Package and Security

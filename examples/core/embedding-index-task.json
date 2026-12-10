@@ -1,0 +1,22 @@
+{
+  "task_id": "amo:embedding-index-task:01",
+  "embedding_id": "amo:embedding:01JEMB001",
+  "operation": "REBUILD",
+  "vector_space": "home-image-v1",
+  "embedding_identity": {
+    "provider": "example-provider",
+    "model_id": "example-vision-embedding",
+    "model_version": "1.0",
+    "modality": "IMAGE",
+    "dimensions": 1024,
+    "vector_space": "home-image-v1",
+    "preprocess_version": "1.0",
+    "fallback_used": false
+  },
+  "identity_hash_algorithm": "SHA-256",
+  "identity_hash": "46d52328fc9b7ab19bbefcdc804bcb88a94ac6505c77f2d6400f665704110f67",
+  "status": "FAILED",
+  "attempt_count": 1,
+  "requested_at": "2026-12-10T08:00:00Z",
+  "failure": "INDEX_REBUILD_UNAVAILABLE"
+}

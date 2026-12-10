@@ -70,6 +70,10 @@ These values are not Core object lifecycle statuses and must not be written into
 
 `NOT_VISIBLE` in an Observation does not establish absence, zero quantity, or a moved item. A query may return `UNOBSERVED` coverage when the current scope is not covered; it must not return a complete `NOT_FOUND` for an unauthorized, unsynchronized, or unobserved scope.
 
+Inventory reads should use a server-side read scope for family, visibility, lifecycle, and quantity policy. The Draft scope can include or exclude zero inventory. `EXCLUDE_ZERO` is an application/query policy, not proof that an item is absent. "Not visible" and "zero quantity" remain distinct outcomes.
+
+Schema: [`inventory-read-scope.schema.json`](../../../schemas/extensions/home/inventory-read-scope.schema.json)
+
 ## 5. Completeness and Misses
 
 Results distinguish:
@@ -94,3 +98,4 @@ Future registered names may cover space contents, item location, observation his
 - What consistency guarantees apply to cursors, observation snapshots, and object versions?
 - How should similarity thresholds, model identity, and rebuild status be exposed?
 - Does recursive space scope follow `LOCATED_IN`, and how are unresolved spaces handled?
+- Should inventory read scope be returned in result metadata or remain an internal execution record?

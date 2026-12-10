@@ -1,15 +1,15 @@
-# AMO Core Specification V0.2.0
+# AMO Core Specification V0.2.1
 
 ## Public Preview - Open Standard for AI-Managed Objects
 
 - **Document Status:** Public Preview / Draft
-- **Version:** 0.2.0
-- **Release Date:** 2026-11-10
+- **Version:** 0.2.1
+- **Release Date:** 2026-12-10
 - **Project:** AMO - AI Managed Object
 - **Specification Type:** Core Data Model Specification
 - **License:** Specification documents use CC BY 4.0; schemas, code, tests, and examples use Apache-2.0. See [`LICENSE`](../LICENSE)
 - **Repository Name Proposal:** `amo-standard`
-- **Baseline Revision:** 2026-11-11. See [`implementation-baseline.md`](implementation-baseline.md)
+- **Baseline Revision:** 2026-12-10. See [`implementation-baseline.md`](implementation-baseline.md)
 
 ---
 
@@ -286,10 +286,10 @@ Additional fields MAY be supplied by extensions.
 
 ```
 {
-  "amo_version": "0.2.0",
+  "amo_version": "0.2.1",
   "object_id": "amo:core:01JXYZ123456789",
   "object_type": "amo.core:OBJECT",
-  "schema_version": "0.2.0",
+  "schema_version": "0.2.1",
 
   "identity": {
     "name": "Example Object",
@@ -1279,7 +1279,7 @@ Example:
 
 ```
 {
-  "amo_version": "0.2.0",
+  "amo_version": "0.2.1",
   "object_id": "amo:core:01JXYZ123456789",
   "object_type": "amo.home:ITEM_INSTANCE",
 
@@ -1830,7 +1830,7 @@ Example:
   },
   "amo_compatibility": {
     "core": [
-      "0.2.0"
+      "0.2.1"
     ],
     "extensions": {
       "amo.home": [
@@ -1996,7 +1996,7 @@ These types are proposed for the Home Extension and are not universal AMO Core t
 
 ```
 {
-  "amo_version": "0.2.0",
+  "amo_version": "0.2.1",
   "object_id": "amo:home:ITEM001",
   "object_type": "amo.home:ITEM_INSTANCE",
   "schema_version": "0.1.0",
@@ -2223,7 +2223,7 @@ After:
 
 ```
 {
-  "amo_version": "0.2.0",
+  "amo_version": "0.2.1",
   "object_id": "amo:home:ITEM001",
   "object_type": "amo.home:ITEM_INSTANCE",
   "schema_version": "0.1.0",
@@ -2743,7 +2743,7 @@ Release goal:
 
 # 26. Public Preview Release Checklist
 
-Before publishing AMO Core V0.2.0 Public Preview, the project SHOULD verify the following.
+Before publishing AMO Core V0.2.1 Public Preview, the project SHOULD verify the following.
 
 ## Specification
 
@@ -3014,4 +3014,4 @@ Recommended implementation order:
 10. Collect feedback before freezing the V1.0 architecture.
 
 
-**End of AMO Core Specification V0.2.0 - Public Preview.**
+**End of AMO Core Specification V0.2.1 - Public Preview.**

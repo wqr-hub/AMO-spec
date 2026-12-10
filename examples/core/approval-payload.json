@@ -1,0 +1,7 @@
+{
+  "snapshot_id": "amo:snapshot:HOME001",
+  "scope_id": "home-family-001",
+  "environment": "preview",
+  "business_date": "2026-12-10",
+  "aggregate_digest": "sha256:4a969eef6ecad3c29a3a629280e686cff8ca7c05a1f3badf1d7c0e7e5f2a3b4c"
+}

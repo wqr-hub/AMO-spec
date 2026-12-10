@@ -1,6 +1,6 @@
-# V0.2.0 Preview Implementation Baseline
+# V0.2.1 Preview Implementation Baseline
 
-Revision identifier: `0.2.0-preview-baseline-2026-11-11`.
+Revision identifier: `0.2.1-preview-baseline-2026-12-10`.
 
 This document supplements the Core clauses using the same MUST/SHOULD/MAY semantics. It does not require refactoring application databases and does not define a transport protocol or archive format.
 
@@ -13,7 +13,7 @@ This document supplements the Core clauses using the same MUST/SHOULD/MAY semant
 - Timestamps MUST be RFC 3339 values with an offset, preferably UTC. Date-only fields must not replace record timestamps. Numbers MUST be finite JSON values; NaN and Infinity are invalid.
 - A Core Reader may read any non-empty, unknown object type. Known Home types MUST use namespaced identifiers. Core does not use a closed type enum to block other domains.
 
-The current schemas constrain Core to `0.2.0`. This does not imply that later `0.2.x` versions have passed testing. Compatibility declarations and fixtures MUST be updated together on upgrade.
+The current release baseline is Core `0.2.1`. The canonical object schema accepts both `0.2.0` and `0.2.1` for read compatibility, while exact validation uses `--core-version`. The repository includes `examples/home/household-0.2.0.json`. The migration from `0.2.0` to `0.2.1` is additive: update `amo_version` and the applicable schema version, then run both the selected-version fixture and the current fixture. Supporting `0.2.0` for reading does not mean its behavior is the current baseline, and later `0.2.x` versions have not passed testing merely because they share a prefix.
 
 ## 2. Identity and Migration Fidelity
 

@@ -18,12 +18,12 @@ AMO is not a database schema, a UI protocol, a model vendor API, or a replacemen
 - **Permission comes before action.** Capability describes what can be done; Policy, Scope, and Approval decide whether it may happen.
 - **Open extension comes before monoculture.** Keep Core small and stable while domains add their own objects, relations, capabilities, and Profiles.
 
-> Status: `AMO Core V0.2.0` Public Preview. The specification, schemas, and tests support early implementation and review, but the project has not released a formal certification suite and no application is represented as conformant.
+> Status: `AMO Core V0.2.1` Public Preview. The specification, schemas, and tests support early implementation and review, but the project has not released a formal certification suite and no application is represented as conformant.
 
 ### Start Here
 
 - [AMO Core Specification](specification/AMO-Core.md): canonical Core text.
-- [Implementation Baseline](specification/implementation-baseline.md): supplemental V0.2.0 behavior requirements.
+- [Implementation Baseline](specification/implementation-baseline.md): supplemental V0.2.1 behavior requirements.
 - [Home Extension](extensions/home/README.md): minimal `amo.home 0.1.0` extension.
 - [Home Profiles Draft](extensions/home/profiles/README.md): proposed `0.2.0` Memory, Query, Observation, and Reminder Profiles.
 - [Agent Contract](specification/AMO-Agent.md): Draft Connection, Grant, Tool, Provider, and Skill boundaries.
@@ -85,7 +85,7 @@ python3 -m venv /tmp/amo-v02-venv
 ### Current Boundaries
 
 - `.amo` Package, Agent transport, synchronization algorithms, formal certification, and complete independent record schemas are not finalized.
-- Memory, Query, and Observation Profiles adopted from reference-implementation feedback are Draft and do not raise `amo.home` from `0.1.0`.
+- Memory, Query, Observation, and Reminder Profiles adopted from reference-implementation feedback are Draft and do not raise `amo.home` from `0.1.0`.
 - JSON schemas preserve unknown fields and extensions, but readable data is not executable data.
 - The `amo.home` policy examples are not production authorization configurations.
 - The project does not currently publish plan prices or open paid certification enrollment. See [COMMERCIAL.md](COMMERCIAL.md).
@@ -114,12 +114,12 @@ AMO 不是数据库 Schema、界面协议、某个模型厂商的 API，也不�
 - **授权先于操作。** Capability 描述“能做什么”，Policy、Scope 和 Approval 决定“是否允许做”。
 - **开放扩展先于单一实现。** Core 保持小而稳定，由领域扩展对象、关系、能力和 Profile。
 
-> 状态：`AMO Core V0.2.0` 公开预览版。规范、Schema 和测试可用于早期实现与评审，但项目尚未发布正式认证套件，也不表示任何应用已经通过一致性验收。
+> 状态：`AMO Core V0.2.1` 公开预览版。规范、Schema 和测试可用于早期实现与评审，但项目尚未发布正式认证套件，也不表示任何应用已经通过一致性验收。
 
 ### 从这里开始
 
 - [AMO Core 规范](specification/AMO-Core.md)：Core 正文的唯一维护版本。
-- [实施基线](specification/implementation-baseline.md)：V0.2.0 补充行为要求。
+- [实施基线](specification/implementation-baseline.md)：V0.2.1 补充行为要求。
 - [Home 扩展](extensions/home/README.md)：最小 `amo.home 0.1.0` 扩展。
 - [Home Profiles 草案](extensions/home/profiles/README.md)：提议中的 `0.2.0` Memory、Query、Observation 和 Reminder Profile。
 - [Agent 合约](specification/AMO-Agent.md)：Draft Connection、Grant、Tool、Provider 和 Skill 边界。
@@ -182,7 +182,7 @@ python3 -m venv /tmp/amo-v02-venv
 ### 当前边界
 
 - `.amo` Package、Agent 传输、同步算法、正式认证和完整独立记录 Schema 尚未定稿。
-- 从参考实现反馈采纳的 Memory、Query 和 Observation Profiles 仍为 Draft，未将 `amo.home` 从 `0.1.0` 升级。
+- 从参考实现反馈采纳的 Memory、Query、Observation 和 Reminder Profiles 仍为 Draft，未将 `amo.home` 从 `0.1.0` 升级。
 - JSON Schema 会保留未知字段和扩展，但“可读取”不等于“可执行”。
 - `amo.home` 策略示例不是生产授权配置。
 - 当前不公布套餐价格，也不开放付费认证报名。见 [COMMERCIAL.md](COMMERCIAL.md)。
@@ -211,12 +211,12 @@ AMO 不是資料庫 Schema、介面協定、某個模型供應商的 API，也�
 - **授權先於操作。** Capability 描述「能做什麼」，Policy、Scope 與 Approval 決定「是否允許做」。
 - **開放擴充先於單一實作。** Core 保持小而穩定，由領域擴充物件、關係、能力與 Profile。
 
-> 狀態：`AMO Core V0.2.0` 公開預覽版。規範、Schema 與測試可用於早期實作與審查，但專案尚未發布正式認證套件，也不表示任何應用已通過一致性驗收。
+> 狀態：`AMO Core V0.2.1` 公開預覽版。規範、Schema 與測試可用於早期實作與審查，但專案尚未發布正式認證套件，也不表示任何應用已通過一致性驗收。
 
 ### 從這裡開始
 
 - [AMO Core 規範](specification/AMO-Core.md)：Core 正文的唯一維護版本。
-- [實作基線](specification/implementation-baseline.md)：V0.2.0 補充行為要求。
+- [實作基線](specification/implementation-baseline.md)：V0.2.1 補充行為要求。
 - [Home 擴充](extensions/home/README.md)：最小 `amo.home 0.1.0` 擴充。
 - [Home Profiles 草案](extensions/home/profiles/README.md)：提議中的 `0.2.0` Memory、Query、Observation 與 Reminder Profile。
 - [Agent 合約](specification/AMO-Agent.md)：Draft Connection、Grant、Tool、Provider 與 Skill 邊界。
@@ -279,7 +279,7 @@ python3 -m venv /tmp/amo-v02-venv
 ### 目前邊界
 
 - `.amo` Package、Agent 傳輸、同步演算法、正式認證與完整獨立紀錄 Schema 尚未定稿。
-- 從參考實作回饋採納的 Memory、Query 與 Observation Profiles 仍為 Draft，未將 `amo.home` 從 `0.1.0` 升級。
+- 從參考實作回饋採納的 Memory、Query、Observation 與 Reminder Profiles 仍為 Draft，未將 `amo.home` 從 `0.1.0` 升級。
 - JSON Schema 會保留未知欄位與擴充，但「可讀取」不等於「可執行」。
 - `amo.home` 策略範例不是正式授權設定。
 - 目前不公布方案價格，也不開放付費認證報名。見 [COMMERCIAL.md](COMMERCIAL.md)。

@@ -1,0 +1,14 @@
+{
+  "admission_id": "amo:fallback-admission:HOME001",
+  "authenticated": true,
+  "family_scope": true,
+  "provider_available": true,
+  "agent_mode_enabled": true,
+  "task_status": "PARTIAL",
+  "write_intent": false,
+  "side_effect": false,
+  "eligible": true,
+  "decision": "ALLOW",
+  "reasons": ["Authenticated read-only fallback with family scope."],
+  "decided_at": "2026-12-10T08:00:00Z"
+}

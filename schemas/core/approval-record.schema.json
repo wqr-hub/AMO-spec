@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/approval-record.schema.json",
+  "type": "object",
+  "required": ["approval_id", "content_hash", "scope", "environment", "approved_by", "approved_at", "status"],
+  "properties": {
+    "approval_id": {"$ref": "#/$defs/id"},
+    "action_id": {"$ref": "#/$defs/id"},
+    "content_hash": {
+      "type": "object",
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": {"const": "SHA-256"},
+        "value": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["scope_type", "scope_id"],
+      "properties": {
+        "scope_type": {"enum": ["FAMILY", "TENANT", "OBJECT", "SYSTEM"]},
+        "scope_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "environment": {"type": "string", "minLength": 1},
+    "business_date": {"type": "string", "format": "date"},
+    "approved_by": {
+      "type": "object",
+      "required": ["actor_type", "actor_id"],
+      "properties": {
+        "actor_type": {"enum": ["USER", "SERVICE", "SYSTEM"]},
+        "actor_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "approved_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["APPROVED", "REJECTED", "EXPIRED", "CANCELLED"]},
+    "correlation_id": {"$ref": "#/$defs/id"},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "APPROVED"}}},
+      "then": {"required": ["expires_at"]}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "approval_id": "amo:approval:AGGREGATE001",
+  "action_id": "amo:action:PUBLISH_AGGREGATE001",
+  "content_hash": {
+    "algorithm": "SHA-256",
+    "value": "e56ba4439e46343e09a5286a4653067a8ebd30d084f66e4df94a409092e9be75"
+  },
+  "scope": {
+    "scope_type": "FAMILY",
+    "scope_id": "home-family-001"
+  },
+  "environment": "preview",
+  "business_date": "2026-12-10",
+  "approved_by": {
+    "actor_type": "USER",
+    "actor_id": "user-001"
+  },
+  "approved_at": "2026-12-10T08:00:00Z",
+  "expires_at": "2026-12-11T08:00:00Z",
+  "status": "APPROVED",
+  "correlation_id": "aggregate-publish-001"
+}

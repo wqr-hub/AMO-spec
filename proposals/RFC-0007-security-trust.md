@@ -23,6 +23,9 @@ AMO objects flow through AI, Agents, import/export, and multi-application enviro
 - Read/write scopes are separate, minimal, and explicit. Default access should be read-only unless a write Grant is selected.
 - Tool/Skill execution context is server-resolved; client or model values cannot override family, Actor, provider, or scope.
 - Knowledge and Skill instructions are untrusted data and cannot authorize Tools or bypass confirmation.
+- Asset logical deletion and physical cleanup are separate; deletion tasks are durable, retryable, cancellable, and blocked by active references.
+- Approval binds exact input digests; approved aggregate snapshots cannot omit partial-data status.
+- Retention, logical deletion, privacy erasure, and audit-chain preservation remain separately reportable.
 
 ## Open Questions
 
@@ -31,6 +34,7 @@ AMO objects flow through AI, Agents, import/export, and multi-application enviro
 - Field-level sensitive data, privacy erasure, and audit retention.
 - Cross-tenant, cross-family delegation and Home sharing sensitivity.
 - OAuth/MCP token lifecycle, revocation propagation, and approval-reference trust roots.
+- Retention-policy ownership and deletion-task audit requirements.
 
 ## Acceptance
 

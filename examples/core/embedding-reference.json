@@ -5,6 +5,16 @@
     "source_id": "amo:region:PHOTO001-001",
     "source_version": "1"
   },
+  "embedding_identity": {
+    "provider": "example-provider",
+    "model_id": "example-vision-embedding",
+    "model_version": "1.0",
+    "modality": "IMAGE",
+    "dimensions": 1024,
+    "vector_space": "home-image-v1",
+    "preprocess_version": "1.0",
+    "fallback_used": false
+  },
   "modality": "IMAGE",
   "model": {
     "provider": "example-provider",

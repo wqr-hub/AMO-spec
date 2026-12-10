@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/agent/fallback-admission.schema.json",
+  "type": "object",
+  "required": ["admission_id", "authenticated", "family_scope", "provider_available", "agent_mode_enabled", "task_status", "write_intent", "side_effect", "eligible", "decision", "reasons", "decided_at"],
+  "properties": {
+    "admission_id": {"$ref": "#/$defs/id"},
+    "authenticated": {"type": "boolean"},
+    "family_scope": {"type": "boolean"},
+    "provider_available": {"type": "boolean"},
+    "agent_mode_enabled": {"type": "boolean"},
+    "task_status": {"enum": ["FAST_PATH_MISS", "PARTIAL", "AMBIGUOUS", "NOT_APPLICABLE", "RETRYABLE_ERROR", "NON_RETRYABLE_ERROR"]},
+    "write_intent": {"type": "boolean"},
+    "side_effect": {"type": "boolean"},
+    "eligible": {"type": "boolean"},
+    "decision": {"enum": ["ALLOW", "DENY"]},
+    "reasons": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "decided_at": {"type": "string", "format": "date-time"},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decision": {"const": "DENY"}}},
+      "then": {"properties": {"reasons": {"minItems": 1}}}
+    },
+    {
+      "if": {
+        "anyOf": [
+          {"properties": {"authenticated": {"const": false}}},
+          {"properties": {"family_scope": {"const": false}}},
+          {"properties": {"provider_available": {"const": false}}},
+          {"properties": {"agent_mode_enabled": {"const": false}}},
+          {"properties": {"task_status": {"const": "NON_RETRYABLE_ERROR"}}},
+          {"properties": {"write_intent": {"const": true}}},
+          {"properties": {"side_effect": {"const": true}}},
+          {"properties": {"eligible": {"const": false}}}
+        ]
+      },
+      "then": {"properties": {"decision": {"const": "DENY"}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}

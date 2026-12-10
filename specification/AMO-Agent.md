@@ -102,7 +102,27 @@ An unsupported complex task MUST NOT be represented as answered. Missing paramet
 
 Schema: [`provider-capability.schema.json`](../schemas/agent/provider-capability.schema.json)
 
-## 8. Skills and Knowledge
+## 8. Fallback Admission
+
+An Agent fallback is permitted only after a server-side admission decision. The decision considers authentication, family/resource scope, Provider capability, Agent mode, task result status, write intent, and possible side effects.
+
+Fallback admission MUST fail closed when authentication or family scope is missing, the Provider is unavailable, Agent mode is disabled, the task is non-retryable, write intent or side effect is present, eligibility is false, or the execution boundary cannot be determined. An `ALLOW` decision is invalid when any of those conditions holds.
+
+An admission record states `ALLOW` or `DENY`, the input conditions, reasons, and decision time. Rollout groups, entitlement plans, and feature flags remain implementation controls and are not Core enums.
+
+Schema: [`fallback-admission.schema.json`](../schemas/agent/fallback-admission.schema.json)
+
+## 9. Server Time Context
+
+Current date, timezone, and relative phrases such as "today", "yesterday", or "this year" MUST come from a trusted server time context when they affect a query or answer. A model-generated date is not a time fact.
+
+The time context may be Agent run metadata and MUST NOT be written into Core object state. It should identify the current instant, timezone, server source, issuance time, and optional family scope. `current_time` MUST be at or after `issued_at` and at or before `expires_at` when expiration is present. `expires_at`, when present, MUST be later than `issued_at`. Application defaults are not universal AMO timezone rules.
+
+Canonical `Area/Location` IANA names are preferred. Timezone aliases such as `CET` or `NZ` are accepted only when the validating runtime resolves them. Implementations claiming portable timezone behavior MUST declare and test their timezone database and alias support; acceptance by one runtime does not guarantee portable alias resolution.
+
+Schema: [`time-context.schema.json`](../schemas/agent/time-context.schema.json)
+
+## 10. Skills and Knowledge
 
 Skill instructions and retrieved knowledge are data supplied to the Agent, not executable authorization. A Skill Manifest SHOULD declare:
 
@@ -118,7 +138,7 @@ Plans and recommendations may be stored as records, but proposed operations requ
 
 Schema: [`skill-manifest.schema.json`](../schemas/agent/skill-manifest.schema.json)
 
-## 9. Execution and Idempotency
+## 11. Execution and Idempotency
 
 Version check and write MUST share an atomic commit boundary or equivalent race protection. A successful write advances the target version and produces a related Event.
 
@@ -128,17 +148,18 @@ Version check and write MUST share an atomic commit boundary or equivalent race 
 - Replay still checks current caller authorization.
 - Scope, payload fingerprint, TTL, and recovery behavior are public.
 
-## 10. Results and Errors
+## 12. Results and Errors
 
 An Action Result expresses at least `action_id`, status, and target. A successful Home write also contains `new_version`, `event_id`, execution time, and a target matching the request. Failure, denial, and conflict return structured error codes.
 
 Standard error codes are defined in Core §15.11. Unknown Actions, unknown conditions, unavailable Capabilities, or indeterminate authorization must not execute.
 
-## 11. Current Limitations
+## 13. Current Limitations
 
 - Agent discovery, capability negotiation, connection transport, and provider selection remain Draft.
 - Connection/Grant/Tool/Skill schemas are preview contracts and do not implement authentication or secret storage.
+- Fallback admission and server time context are Draft contracts and require implementation tests.
 - Long-running Action polling, cancellation, and recovery remain open.
-- Approval records have no independent JSON Schema.
+- Approval records have a Draft JSON Schema, but the Validator cannot prove the approver's trust or business authority.
 - Idempotency TTL and cross-device behavior remain under RFC-0002.
 - The offline Validator cannot verify real authorization or concurrency behavior.

@@ -4,10 +4,10 @@
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AMO-Core.md](AMO-Core.md) | Public Preview | Core V0.2.0 specification |
-| [implementation-baseline.md](implementation-baseline.md) | Preview Baseline | 2026-11-11 behavior supplement |
+| [AMO-Core.md](AMO-Core.md) | Public Preview | Core V0.2.1 specification |
+| [implementation-baseline.md](implementation-baseline.md) | Preview Baseline | 2026-12-10 behavior supplement |
 | [AMO-Domain-Extension.md](AMO-Domain-Extension.md) | Draft | Extension boundaries and Manifest |
-| [AMO-Agent.md](AMO-Agent.md) | Draft | Actions, Connections, Grants, Tools, Skills, authorization, and approval |
+| [AMO-Agent.md](AMO-Agent.md) | Draft | Actions, Connections, Grants, Tools, Skills, fallback, server time, authorization, and approval |
 | [AMO-Package.md](AMO-Package.md) | Not specified | Open Package requirements |
 | [AMO-Security.md](AMO-Security.md) | Draft | Security, privacy, and trust boundaries |
 | [AMO-Synchronization.md](AMO-Synchronization.md) | Draft | Conflict records, stable identity, tombstones, recovery, and observation sync |

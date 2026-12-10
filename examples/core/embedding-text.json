@@ -5,6 +5,16 @@
     "source_id": "amo:home:ITEM001",
     "source_version": "2"
   },
+  "embedding_identity": {
+    "provider": "example-provider",
+    "model_id": "example-text-embedding",
+    "model_version": "1.0",
+    "modality": "TEXT",
+    "dimensions": 768,
+    "vector_space": "home-name-v1",
+    "preprocess_version": "1.0",
+    "fallback_used": false
+  },
   "modality": "TEXT",
   "model": {
     "provider": "example-provider",

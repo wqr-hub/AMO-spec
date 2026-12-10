@@ -1,11 +1,11 @@
 {
   "extension_id": "amo.home",
   "name": "AMO Home Extension",
-  "description": "Minimal household inventory, space and family extension for AMO Core 0.2.0.",
+  "description": "Minimal household inventory, space and family extension for AMO Core 0.2.x.",
   "version": "0.1.0",
   "status": "PUBLIC_PREVIEW",
   "amo_core_compatibility": {"minimum": "0.2.0", "maximum_exclusive": "0.3.0"},
-  "tested_core_versions": ["0.2.0"],
+  "tested_core_versions": ["0.2.0", "0.2.1"],
   "maintainer": "AMO project maintainers (preview responsibility)",
   "license": "Component licenses: CC-BY-4.0 documentation, Apache-2.0 schema/examples; trademarks excluded",
   "object_types": ["amo.home:FAMILY", "amo.home:SPACE", "amo.home:ITEM_INSTANCE"],

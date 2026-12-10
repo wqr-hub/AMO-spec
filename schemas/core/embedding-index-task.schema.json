@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amo.local/schemas/core/embedding-index-task.schema.json",
+  "type": "object",
+  "required": ["task_id", "embedding_id", "operation", "vector_space", "embedding_identity", "identity_hash_algorithm", "identity_hash", "status", "attempt_count", "requested_at"],
+  "properties": {
+    "task_id": {"$ref": "#/$defs/id"},
+    "embedding_id": {"$ref": "#/$defs/id"},
+    "operation": {"enum": ["UPSERT", "REBUILD", "DELETE"]},
+    "vector_space": {"type": "string", "minLength": 1},
+    "embedding_identity": {
+      "type": "object",
+      "required": ["provider", "model_id", "model_version", "modality", "dimensions", "vector_space", "preprocess_version", "fallback_used"],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "model_id": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1},
+        "modality": {"type": "string", "minLength": 1},
+        "dimensions": {"type": "integer", "minimum": 1},
+        "vector_space": {"type": "string", "minLength": 1},
+        "preprocess_version": {"type": "string", "minLength": 1},
+        "fallback_used": {"type": "boolean"}
+      }
+    },
+    "identity_hash_algorithm": {
+      "const": "SHA-256",
+      "description": "Hash algorithm for the canonical Embedding Identity serialization."
+    },
+    "identity_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase SHA-256 of the canonical Embedding Identity JSON."
+    },
+    "status": {"enum": ["PENDING", "RUNNING", "SUCCEEDED", "FAILED", "CANCELLED"]},
+    "attempt_count": {"type": "integer", "minimum": 0},
+    "requested_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "failure": {"type": "string", "minLength": 1},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "SUCCEEDED"}}},
+      "then": {"required": ["completed_at"]}
+    },
+    {
+      "if": {"properties": {"status": {"const": "FAILED"}}},
+      "then": {"required": ["failure"]}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}
