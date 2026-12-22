@@ -10,9 +10,14 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    env:
+      # Use the pinned Python tzdata instead of the runner's zoneinfo files.
+      PYTHONTZPATH: ""
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5

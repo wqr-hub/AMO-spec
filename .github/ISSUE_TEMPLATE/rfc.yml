@@ -3,6 +3,10 @@ description: Propose a change to Core or a topic specification
 title: "[RFC] "
 labels: ["rfc"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        A proposal is not a standards decision. Link related discussions and use synthetic examples only. Follow SECURITY.md for private reports.
   - type: input
     id: scope
     attributes:

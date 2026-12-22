@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased / Public participation
+
+- Defined direct fixes, compatible additions, and incompatible changes, with separate RFC, merge, and release decisions.
+- Documented public feedback triage and private reporting readiness; added a synthetic interoperability report form.
+- Used Homiuno as the public product name for the Home reference implementation candidate.
+- Pinned the CI timezone database so time-context validation does not depend on runner image aliases.
+- Added GitHub Discussion templates for general questions, Q&A, ideas, and implementation experience.
+
 ## 0.2.1 Public Preview / 2026-12-10
 
 This patch release includes the Agent, Observation, Query, Reminder, and Sync Draft revisions previously tracked below as Unreleased.
@@ -20,7 +28,7 @@ This patch release includes the Agent, Observation, Query, Reminder, and Sync Dr
 ## Unreleased / English-only public content and trilingual README
 
 - Converted all Git-tracked copy, templates, comments, and documentation to English.
-- Added a `Homiuno (Home Inventory AI)` reference implementation section to `amo.home` with application scenarios, Core mapping, end-to-end flow, and non-certification boundaries.
+- Added a `Homiuno` reference implementation section to `amo.home` with application scenarios, Core mapping, end-to-end flow, and non-certification boundaries.
 - Kept English, Simplified Chinese, and Traditional Chinese only in `README.md`.
 - Promoted the English Core V0.2.0 text to the canonical `specification/AMO-Core.md`.
 - Removed obsolete archive copies; V0.1.1 remains available in Git history.

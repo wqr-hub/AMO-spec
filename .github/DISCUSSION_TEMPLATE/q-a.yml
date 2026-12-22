@@ -1,0 +1,21 @@
+title: ""
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask a focused question. Use synthetic examples only and follow SECURITY.md for private reports.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What do you need help understanding?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant context
+      description: Link the specification section, schema, or example if possible.
+    validations:
+      required: false

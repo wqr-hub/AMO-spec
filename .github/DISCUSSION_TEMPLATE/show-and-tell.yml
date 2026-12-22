@@ -1,0 +1,21 @@
+title: ""
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share implementation experience with synthetic data only. Do not upload private household data or credentials.
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Implementation or result
+      description: What did you build or learn while using AMO?
+    validations:
+      required: true
+  - type: textarea
+    id: lessons
+    attributes:
+      label: Lessons and interoperability notes
+      description: What should other implementers know?
+    validations:
+      required: false

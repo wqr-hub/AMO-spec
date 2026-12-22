@@ -71,6 +71,11 @@ class RepositoryStructureTests(unittest.TestCase):
             "proposals/RFC-0007-security-trust.md",
             "proposals/RFC-0008-home-0.2-profiles.md",
             ".github/workflows/validate.yml",
+            ".github/ISSUE_TEMPLATE/interoperability.yml",
+            ".github/DISCUSSION_TEMPLATE/general.yml",
+            ".github/DISCUSSION_TEMPLATE/q-a.yml",
+            ".github/DISCUSSION_TEMPLATE/ideas.yml",
+            ".github/DISCUSSION_TEMPLATE/show-and-tell.yml",
             "tools/check_public_repo.py",
         ]
         for relative in expected:
@@ -162,9 +167,23 @@ class RepositoryStructureTests(unittest.TestCase):
     def test_home_reference_implementation_is_documented(self):
         home = (ROOT / "extensions/home/README.md").read_text(encoding="utf-8")
         self.assertIn("Reference Implementation Example: Homiuno", home)
-        self.assertIn("first production-oriented reference implementation candidate", home)
+        self.assertIn("**Homiuno** is a production-oriented reference implementation candidate", home)
+        self.assertNotIn("`home-ai`", home)
         self.assertIn("not a certified implementation", home)
         self.assertIn("amo.home:ADJUST_INVENTORY", home)
+
+    def test_public_feedback_templates_and_links(self):
+        for name in ("general.yml", "q-a.yml", "ideas.yml", "show-and-tell.yml"):
+            template = (ROOT / ".github/DISCUSSION_TEMPLATE" / name).read_text(
+                encoding="utf-8"
+            )
+            self.assertIn("body:", template)
+            self.assertIn("type: textarea", template)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("github.com/wqr-hub/AMO-spec/discussions", readme)
+        self.assertIn("github.com/wqr-hub/AMO-spec/issues/new/choose", readme)
+        security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+        self.assertIn("private vulnerability reporting", security.lower())
 
     def test_placeholder_directories_removed(self):
         removed = [

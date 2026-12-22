@@ -5,8 +5,9 @@ The AMO specification, schemas, examples, and tests evolve together. Before subm
 ## Before You Start
 
 1. Read [AMO Core](specification/AMO-Core.md), the [implementation baseline](specification/implementation-baseline.md), and [governance](GOVERNANCE.md).
-2. Open an Issue describing the problem, affected clauses, expected behavior, and compatibility impact.
-3. Propose an RFC under `proposals/` before changing Core structure, Action semantics, version rules, security boundaries, or extension mechanisms.
+2. For an obvious non-normative correction or tooling fix, open a PR directly. Otherwise open an Issue describing the problem, affected versions and clauses, expected behavior, and compatibility impact. Use the interoperability form for a difference between implementations and provide only synthetic data.
+3. For new normative behavior or incompatible changes, propose or update an RFC under `proposals/` before implementation. Changes to Core structure, Action semantics, version rules, security boundaries, or extension mechanisms require an RFC. See the [change and review paths](GOVERNANCE.md#versions-and-compatibility).
+4. Use Discussions for questions and early ideas when enabled; otherwise use Issues. For potential vulnerabilities or privacy incidents, follow [SECURITY.md](SECURITY.md) and do not open a public thread.
 
 ## Change Requirements
 
@@ -53,7 +54,7 @@ Before internal material becomes public, obtain an explicit adoption decision an
 
 ## RFC Lifecycle
 
-RFCs move through draft, community review, maintainer review, acceptance or rejection, implementation, and release. Status and decisions are recorded in the proposal. Major disagreements cannot be resolved by a code merge without public discussion.
+RFCs move through draft, community review, maintainer review, acceptance or rejection, implementation, and release. Link the review Issue and record the decision and rationale in the proposal. Acceptance does not merge implementation work or publish a release. Major disagreements cannot be resolved by a code merge without public discussion.
 
 ## License and Provenance
 

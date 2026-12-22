@@ -6,7 +6,7 @@ The `amo.home 0.1.0` Manifest and release scope remain unchanged. Memory, Query,
 
 ## Reference Implementation Example: Homiuno
 
-The `home-ai` engineering project powers **Homiuno (Home Inventory AI)**, the first production-oriented reference implementation candidate for `amo.home`. Homiuno is a household inventory and storage assistant that helps a family capture, understand, find, and manage the items in their home through text, images, and Agent workflows.
+**Homiuno** is a production-oriented reference implementation candidate for `amo.home`. Homiuno is a household inventory and storage assistant that helps a family capture, understand, find, and manage the items in their home through text, images, and Agent workflows.
 
 Homiuno is not the AMO standard and is not itself a certification authority. This section describes the intended adoption model for the application, not a claim that the current application already passes Core, Home, or Agent conformance.
 

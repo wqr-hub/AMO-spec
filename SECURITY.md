@@ -4,7 +4,9 @@
 
 Do not disclose exploitable vulnerabilities, private household data, credentials, unresolved import bypasses, or reproducible attack payloads in a public Issue.
 
-After the repository is public, prefer GitHub Security Advisory for private reporting. The preview currently has no dedicated security mailbox. Maintainers must add a contact channel and response expectations before public release.
+Use GitHub's [private vulnerability reporting form](https://github.com/wqr-hub/AMO-spec/security/advisories/new) when it is enabled. If the form is unavailable, contact a maintainer through the verified private channel published for the preview. Do not fall back to a public Issue or Discussion, even to request help with a sensitive report.
+
+Before making the repository public, maintainers must enable and verify that form, publish a verified backup private contact, and document an acknowledgment target they can maintain. An acknowledgment is not a fix deadline. Until these channels are verified, the presence of the form link does not mean private submissions are available.
 
 A report should include affected versions, attack prerequisites, impact, minimal reproduction, and whether it involves data exposure or unauthorized Actions. Remove real personal information and access credentials.
 

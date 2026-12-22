@@ -25,6 +25,7 @@ AMO is not a database schema, a UI protocol, a model vendor API, or a replacemen
 - [AMO Core Specification](specification/AMO-Core.md): canonical Core text.
 - [Implementation Baseline](specification/implementation-baseline.md): supplemental V0.2.1 behavior requirements.
 - [Home Extension](extensions/home/README.md): minimal `amo.home 0.1.0` extension.
+- [Homiuno](extensions/home/README.md#reference-implementation-example-homiuno): a Home reference implementation candidate, not a certified implementation.
 - [Home Profiles Draft](extensions/home/profiles/README.md): proposed `0.2.0` Memory, Query, Observation, and Reminder Profiles.
 - [Agent Contract](specification/AMO-Agent.md): Draft Connection, Grant, Tool, Provider, and Skill boundaries.
 - [Companion Record Schemas](specification/AMO-Records.md): Draft Memory, Evidence, Event, Asset, Region, and Embedding structures.
@@ -94,7 +95,7 @@ Known limitations are recorded in [Core §27](specification/AMO-Core.md#27-known
 
 ### Participation
 
-Discuss problems and compatibility before proposing an RFC through the [governance process](GOVERNANCE.md#rfc-process). Schemas, examples, and tests change together. Report security issues according to [SECURITY.md](SECURITY.md).
+Report specification and interoperability problems through [GitHub Issues](https://github.com/wqr-hub/AMO-spec/issues/new/choose). Use [GitHub Discussions](https://github.com/wqr-hub/AMO-spec/discussions) for questions and early ideas. Open a direct PR for non-normative fixes, and use the [RFC process](GOVERNANCE.md#rfc-process) for new normative rules or incompatible changes. Report security and privacy issues privately according to [SECURITY.md](SECURITY.md).
 
 Specification documents use CC BY 4.0; schemas, code, tests, and examples use Apache License 2.0. Both permit commercial use. AMO names, logos, and certification marks follow the separate [TRADEMARK.md](TRADEMARK.md). Commercial service boundaries are in [COMMERCIAL.md](COMMERCIAL.md).
 
@@ -121,6 +122,7 @@ AMO 不是数据库 Schema、界面协议、某个模型厂商的 API，也不�
 - [AMO Core 规范](specification/AMO-Core.md)：Core 正文的唯一维护版本。
 - [实施基线](specification/implementation-baseline.md)：V0.2.1 补充行为要求。
 - [Home 扩展](extensions/home/README.md)：最小 `amo.home 0.1.0` 扩展。
+- [Homiuno（中国大陆：家里有AI）](extensions/home/README.md#reference-implementation-example-homiuno)：Home 参考实现候选，未获认证。
 - [Home Profiles 草案](extensions/home/profiles/README.md)：提议中的 `0.2.0` Memory、Query、Observation 和 Reminder Profile。
 - [Agent 合约](specification/AMO-Agent.md)：Draft Connection、Grant、Tool、Provider 和 Skill 边界。
 - [配套记录 Schema](specification/AMO-Records.md)：Draft Memory、Evidence、Event、Asset、Region 和 Embedding 结构。
@@ -174,7 +176,7 @@ python3 -m venv /tmp/amo-v02-venv
   --kind result --request examples/home/adjust-inventory.action.json \
   examples/home/adjust-inventory.result.json
 /tmp/amo-v02-venv/bin/python -m unittest discover -s tests -v
-/tmp/amo-v02-venv/bin/python .agents/skills/amo-project-maintainer/scripts/check_public_repo.py
+/tmp/amo-v02-venv/bin/python tools/check_public_repo.py
 ```
 
 `tools/validate.py` 保留为兼容入口。静态校验只覆盖结构、版本、关系和有限 Home 语义；授权、并发、事务、幂等恢复和迁移保真仍由实现方负责。
@@ -191,7 +193,7 @@ python3 -m venv /tmp/amo-v02-venv
 
 ### 参与方式
 
-规范变更应先说明问题和兼容性，再通过[治理流程](GOVERNANCE.md#rfc-process)提交 RFC。Schema、示例和测试必须同步更新。安全问题按 [SECURITY.md](SECURITY.md) 报告。
+规范和互操作问题请提交 [GitHub Issue](https://github.com/wqr-hub/AMO-spec/issues/new/choose)。[GitHub Discussions](https://github.com/wqr-hub/AMO-spec/discussions) 可用于问答和早期建议。不改变规范语义的修正可直接提交 PR；新增规范要求或不兼容变更走 [RFC 流程](GOVERNANCE.md#rfc-process)。安全和隐私问题按 [SECURITY.md](SECURITY.md) 私下报告。
 
 规范文档采用 CC BY 4.0；Schema、代码、测试和示例采用 Apache License 2.0，两者均允许商业使用。AMO 名称、Logo 和认证标识适用独立的 [TRADEMARK.md](TRADEMARK.md)，商业服务边界见 [COMMERCIAL.md](COMMERCIAL.md)。
 
@@ -218,6 +220,7 @@ AMO 不是資料庫 Schema、介面協定、某個模型供應商的 API，也�
 - [AMO Core 規範](specification/AMO-Core.md)：Core 正文的唯一維護版本。
 - [實作基線](specification/implementation-baseline.md)：V0.2.1 補充行為要求。
 - [Home 擴充](extensions/home/README.md)：最小 `amo.home 0.1.0` 擴充。
+- [Homiuno（中國大陸：家里有AI）](extensions/home/README.md#reference-implementation-example-homiuno)：Home 參考實作候選，未獲認證。
 - [Home Profiles 草案](extensions/home/profiles/README.md)：提議中的 `0.2.0` Memory、Query、Observation 與 Reminder Profile。
 - [Agent 合約](specification/AMO-Agent.md)：Draft Connection、Grant、Tool、Provider 與 Skill 邊界。
 - [配套紀錄 Schema](specification/AMO-Records.md)：Draft Memory、Evidence、Event、Asset、Region 與 Embedding 結構。
@@ -288,6 +291,6 @@ python3 -m venv /tmp/amo-v02-venv
 
 ### 參與方式
 
-規範變更應先說明問題與相容性，再透過[治理流程](GOVERNANCE.md#rfc-process)提交 RFC。Schema、範例與測試必須同步更新。安全問題依 [SECURITY.md](SECURITY.md) 回報。
+規範與互通性問題請提交 [GitHub Issue](https://github.com/wqr-hub/AMO-spec/issues/new/choose)。[GitHub Discussions](https://github.com/wqr-hub/AMO-spec/discussions) 可用於問答和早期建議。不改變規範語意的修正可直接提交 PR；新增規範要求或不相容變更走 [RFC 流程](GOVERNANCE.md#rfc-process)。安全與隱私問題依 [SECURITY.md](SECURITY.md) 私下回報。
 
 規範文件採用 CC BY 4.0；Schema、程式碼、測試與範例採用 Apache License 2.0，兩者均允許商業使用。AMO 名稱、Logo 與認證標識適用獨立的 [TRADEMARK.md](TRADEMARK.md)，商業服務邊界見 [COMMERCIAL.md](COMMERCIAL.md)。

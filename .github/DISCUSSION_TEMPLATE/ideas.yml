@@ -1,0 +1,21 @@
+title: ""
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Discuss early ideas here. Actionable proposals should become an Issue or RFC with compatibility and migration impact.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: Describe the proposed direction and the problem it solves.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Trade-offs and evidence
+      description: What compatibility, security, or implementation questions need discussion?
+    validations:
+      required: false

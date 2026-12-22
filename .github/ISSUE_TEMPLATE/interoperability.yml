@@ -1,0 +1,36 @@
+name: Interoperability report
+description: Report a difference between AMO implementations or validation paths
+title: "[Interop] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data only. Do not upload a real household export, private media, or credentials. Follow SECURITY.md for private reports.
+  - type: input
+    id: contracts
+    attributes:
+      label: Affected contracts
+      description: Include the Core, extension, Profile, or Package version and the relevant clause or schema.
+    validations:
+      required: true
+  - type: textarea
+    id: implementations
+    attributes:
+      label: Implementations and versions
+      description: Identify the producer, consumer, and Validator versions involved, where applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed behavior
+      description: Describe the disagreement and its compatibility impact.
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Minimal synthetic fixture or steps
+      description: Provide a small JSON example or describe the steps needed to reproduce the difference.
+    validations:
+      required: true

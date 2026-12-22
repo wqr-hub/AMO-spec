@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Do not disclose security vulnerabilities, real household data, credentials, or private media links here. Use Security Advisory for security issues.
+        This form is public once the repository is public. Use synthetic fixtures only. Follow SECURITY.md for private security and privacy reports.
   - type: textarea
     id: summary
     attributes:
@@ -18,7 +18,7 @@ body:
     id: version
     attributes:
       label: Affected version
-      placeholder: Core 0.2.0 / amo.home 0.1.0 / commit
+      placeholder: Core version / extension or Profile version / tag or commit
     validations:
       required: true
   - type: textarea
@@ -31,5 +31,5 @@ body:
   - type: textarea
     id: impact
     attributes:
-      label: Compatibility and security impact
+      label: Compatibility impact
       description: Does this affect identity, unknown fields, Actions, authorization, or migration fidelity?
